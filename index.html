@@ -2011,8 +2011,9 @@ async function previewWebCoupon(mode) {
     const data = await res.json();
     if (!res.ok || !data.valid || !data.card) throw new Error(data.error || data.message || 'Geçersiz kupon kodu');
     const c = data.card;
+    const discLbl = c.discount_label || (c.discount_type === 'amount' && c.discount_amount ? '-' + c.discount_amount : (c.discount_percent ? '-%' + c.discount_percent : ''));
     prevEl.className = 'coupon-prev-web';
-    prevEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>${esc(c.plan_name)}</strong><span class="tag green">${esc(c.coupon_code)} (-%${c.discount_percent})</span></div>
+    prevEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>${esc(c.plan_name)}</strong><span class="tag green">${esc(c.coupon_code)}${discLbl ? ' (' + esc(discLbl) + ')' : ''}</span></div>
       <div style="margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Normal Ücret: <span style="text-decoration:line-through;color:var(--muted)">${esc(c.base_price)}</span></span><span>İndirimli Ücret: <strong style="color:#6ee7b7">${esc(c.final_price)}</strong></span></div>`;
   } catch (e) {
     prevEl.className = 'coupon-prev-web err';
@@ -2069,9 +2070,10 @@ function showActiveChatUI(thread) {
 
 function renderOrderCardWeb(card) {
   if (!card) return '';
-  const cpn = card.coupon_code ? `<span class="tag green">${esc(card.coupon_code)} (-%${card.discount_percent})</span>` : '<span class="tag blue">Kuponsuz</span>';
+  const discLbl = card.discount_label || (card.discount_type === 'amount' && card.discount_amount ? '-' + card.discount_amount : (card.discount_percent ? '-%' + card.discount_percent : ''));
+  const cpn = card.coupon_code ? `<span class="tag green">${esc(card.coupon_code)}${discLbl ? ' (' + esc(discLbl) + ')' : ''}</span>` : '<span class="tag blue">Kuponsuz</span>';
   const orig = card.original_price ? `<span style="text-decoration:line-through;color:var(--muted);margin-right:5px">${esc(card.original_price)}</span>` : '';
-  const base = card.discount_percent ? `<span style="text-decoration:line-through;color:var(--muted)">${esc(card.base_price)}</span>` : esc(card.base_price);
+  const base = (card.coupon_code && discLbl) ? `<span style="text-decoration:line-through;color:var(--muted)">${esc(card.base_price)}</span>` : esc(card.base_price);
   return `<div class="order-card-web">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:#6ee7b7;margin-bottom:4px"><span>Paket: ${esc(card.plan_name)}</span>${cpn}</div>
     <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#e2e8f0"><span>Normal: ${orig}${base}</span><span>Çıkan Ücret: <strong style="color:#6ee7b7">${esc(card.final_price)}</strong></span></div>
