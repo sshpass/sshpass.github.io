@@ -417,6 +417,7 @@
       <a href="#indir">İndir &amp; Rehber</a>
       <a href="#kurallar">Kurallar</a>
       <a href="#planlar">Planlar</a>
+      <a href="#iade-kosullari">İade &amp; Koşullar</a>
       <a href="#sorgula">Durum Sorgula</a>
       <a href="#sss">SSS</a>
       <a href="#sohbet">Destek</a>
@@ -433,6 +434,7 @@
     <a href="#indir" onclick="closeMobileMenu()">İndir &amp; Rehber</a>
     <a href="#kurallar" onclick="closeMobileMenu()">Kurallar</a>
     <a href="#planlar" onclick="closeMobileMenu()">Planlar</a>
+    <a href="#iade-kosullari" onclick="closeMobileMenu()">İade &amp; Koşullar</a>
     <a href="#sorgula" onclick="closeMobileMenu()">Durum Sorgula</a>
     <a href="#sss" onclick="closeMobileMenu()">Sık Sorulan Sorular (SSS)</a>
     <a href="#sohbet" onclick="closeMobileMenu()">Satın Al &amp; Canlı Destek</a>
@@ -815,14 +817,14 @@
       </div>
     </div>
     <div class="editorial-banner">
-      <img src="/assets/photo-workspace.jpg" alt="Tek Dosya Windows İstemcisi Donanım Mimarisi" loading="lazy">
+      <img src="/assets/photo-security.jpg" alt="Adil Kullanım ve Güvenlik Politikası" loading="lazy">
       <div class="editorial-banner-content">
         <div>
-          <span class="sec-kicker" style="margin-bottom:2px">KURULUMSUZ MİMARİ</span>
-          <h3>Tek Dosya, Gömülü Sürücü, Sıfır Bağımlılık</h3>
-          <p><code>wintun.dll</code> doğrudan <code>SSHPass.exe</code> içine gömülüdür. Ne arşiv açma ne de ek araç kurulumu gerekir; indirip doğrudan çalıştırın.</p>
+          <span class="sec-kicker" style="margin-bottom:2px">ADİL KULLANIM &amp; GÜVENLİK POLİTİKASI</span>
+          <h3>Tek Cihaz Koruması, Şeffaf Kısıtlama Kuralları</h3>
+          <p>Tüm kullanıcıların kesintisiz ve yüksek hızda erişim alması için eşzamanlı oturum, HWID cihaz kilidi ve ağ suistimal kuralları otomatik uygulanır.</p>
         </div>
-        <span class="tag green">Windows 10 / 11 x64</span>
+        <span class="tag amber">Otomatik Koruma</span>
       </div>
     </div>
 
@@ -898,6 +900,15 @@
     </div>
     <div id="planCompareWrap" class="cmp-wrap hidden"></div>
 
+    <div class="card" style="margin-top:16px;padding:14px 18px;border-color:rgba(245,158,11,0.42);background:rgba(245,158,11,0.08);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:250px">
+        <span class="tag amber" style="margin-bottom:4px">SATIN ALMADAN ÖNCE ÖNEMLİ</span>
+        <div style="font-size:13px;font-weight:700;color:#fef3c7">Tüm paketler anında ifa edilen dijital hizmettir — teslimat/aktivasyon sonrası iade yapılmaz.</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">6502 sayılı Kanun &amp; Mesafeli Sözleşmeler Yönetmeliği m.15/1-ğ uyarınca Shopier dahil tüm siparişlerde cayma hakkı ve ücret iadesi bulunmaz. Satın almadan önce kendi ağınızı <strong>1 Günlük Deneme</strong> paketi ile test etmenizi öneririz.</div>
+      </div>
+      <a href="#iade-kosullari" class="btn amber sm">İade &amp; Satış Koşullarını İncele &darr;</a>
+    </div>
+
     <div id="paymentBox" class="card hidden" style="margin-top:20px;padding:22px;border-color:rgba(139,92,246,0.35);background:linear-gradient(135deg,rgba(139,92,246,0.10),rgba(59,130,246,0.06))">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <div>
@@ -917,6 +928,150 @@
         </div>
       </div>
       <div id="paymentMethodsGrid" class="grid-2" style="gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- İade Politikası, Mesafeli Satış & Kullanım Koşulları -->
+  <section id="iade-kosullari">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">YASAL BİLGİLENDİRME &amp; SATIN ALMA ŞARTLARI</span>
+        <h2>İade Politikası, Dijital Teslimat ve Kullanım Koşulları</h2>
+        <p>SSH Pass üzerinden (Shopier, Papara veya diğer ödeme kanalları aracılığıyla) sipariş oluşturan her kullanıcı aşağıdaki dijital hizmet ve iadesizlik koşullarını önceden okuyup kabul etmiş sayılır.</p>
+      </div>
+    </div>
+
+    <div class="editorial-banner" style="min-height:200px">
+      <img src="/assets/photo-terms.jpg" alt="Mesafeli Satış ve Dijital Hizmet İade Koşulları" loading="lazy">
+      <div class="editorial-banner-content">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:3px;color:#fde68a">6502 SAYILI KANUN &amp; MESAFELİ SÖZLEŞMELER YÖNETMELİĞİ M.15/1-Ğ</span>
+          <h3>Elektronik Ortamda Anında İfa Edilen Hizmetlerde İade Yapılmaz</h3>
+          <p>Kullanıcı hesabı, lisans anahtarı (KEY) ve VPS sunucu slot tahsisi sipariş onayıyla anında elektronik olarak tanımlanır. Tüketici mevzuatı gereği bu tür dijital hizmetlerin geri alınması mümkün olmadığından cayma hakkı ve ücret iadesi uygulanmaz.</p>
+        </div>
+        <span class="tag red">İade Yoktur</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+      <div class="grid-2" style="gap:0;align-items:stretch">
+        <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:auto;min-height:210px">
+          <img src="/assets/photo-digital-delivery.jpg" alt="Anında Dijital Teslimat ve Sunucu Slot Tahsisi" loading="lazy">
+          <div class="photo-cap">
+            <span class="photo-kicker">ELEKTRONİK TESLİMAT AKIŞI</span>
+            <strong>Siparişiniz Dakikalar İçinde Kullanıma Açılır</strong>
+            <span>Hesap aktivasyonu, lisans kullanımı ve veri sayacı sunucu tarafında objektif olarak kayıtlıdır.</span>
+          </div>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+          <strong style="font-size:14px;color:#fafafa">Dijital Sipariş &amp; İade Süreci Özeti</strong>
+          <svg viewBox="0 0 560 112" width="100%" style="background:#09090b;border:1px solid var(--border);border-radius:9px;padding:6px">
+            <rect x="8" y="18" width="118" height="76" rx="8" fill="#111318" stroke="#3f3f46"/>
+            <text x="67" y="42" fill="#6ee7b7" font-size="11" font-weight="800" text-anchor="middle">1. SİPARİŞ</text>
+            <text x="67" y="60" fill="#fafafa" font-size="10.5" font-weight="600" text-anchor="middle">Shopier / Papara</text>
+            <text x="67" y="76" fill="#a1a1aa" font-size="9" text-anchor="middle">Şartların Onayı</text>
+
+            <line x1="126" y1="56" x2="150" y2="56" stroke="#10b981" stroke-width="2"/>
+
+            <rect x="150" y="18" width="122" height="76" rx="8" fill="#111318" stroke="#3f3f46"/>
+            <text x="211" y="42" fill="#6ee7b7" font-size="11" font-weight="800" text-anchor="middle">2. TAHSİS</text>
+            <text x="211" y="60" fill="#fafafa" font-size="10.5" font-weight="600" text-anchor="middle">Hesap / KEY Üretimi</text>
+            <text x="211" y="76" fill="#a1a1aa" font-size="9" text-anchor="middle">VPS Slot Ayrılır</text>
+
+            <line x1="272" y1="56" x2="296" y2="56" stroke="#f59e0b" stroke-width="2"/>
+
+            <rect x="296" y="18" width="122" height="76" rx="8" fill="#1d1407" stroke="#f59e0b"/>
+            <text x="357" y="42" fill="#fde68a" font-size="11" font-weight="800" text-anchor="middle">3. İFA TAMAM</text>
+            <text x="357" y="60" fill="#fef3c7" font-size="10.5" font-weight="700" text-anchor="middle">İade Hakkı Sona Erer</text>
+            <text x="357" y="76" fill="#fcd34d" font-size="9" text-anchor="middle">m.15/1-ğ Kapsamında</text>
+
+            <line x1="418" y1="56" x2="442" y2="56" stroke="#10b981" stroke-width="2"/>
+
+            <rect x="442" y="18" width="110" height="76" rx="8" fill="#0d1f18" stroke="#10b981"/>
+            <text x="497" y="42" fill="#6ee7b7" font-size="11" font-weight="800" text-anchor="middle">4. DESTEK</text>
+            <text x="497" y="60" fill="#fafafa" font-size="10.5" font-weight="600" text-anchor="middle">Canlı Teknik Yardım</text>
+            <text x="497" y="76" fill="#a7f3d0" font-size="9" text-anchor="middle">Kurulum &amp; Failover</text>
+          </svg>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.55">
+            Herhangi bir teknik aksaklık veya bağlantı sorununda iade talebi açmak yerine doğrudan <a href="#sohbet" style="color:#6ee7b7;font-weight:700;border-bottom:1px dotted #10b981">Canlı Destek</a> üzerinden bizimle iletişime geçiniz; ekibimiz yapılandırma ve sunucu yönlendirmesiyle sorunu hızlıca çözer.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:14px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 1 — Dijital Hizmet &amp; Cayma Hakkı İstisnası</strong>
+          <span class="tag red">Kesin Kural</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          SSH Pass bir fiziksel ürün değil; kişiye özel kullanıcı hesabı, tek kullanımlık lisans anahtarı (KEY) ve ayrılmış sunucu bant genişliğinden oluşan <strong>anında ifa edilen dijital bir hizmettir</strong>. 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve <strong>Mesafeli Sözleşmeler Yönetmeliği Madde 15/1-ğ</strong> uyarınca elektronik ortamda anında ifa edilen hizmetler ile tüketiciye anında teslim edilen gayrimaddi mallarda <strong>cayma hakkı kullanılamaz ve ücret iadesi yapılmaz</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 2 — Shopier Siparişleri &amp; Teslimat Kanıtı</strong>
+          <span class="tag amber">Shopier Politikası</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          <strong>Shopier güvencesiyle</strong> ödeme yapan kullanıcı, sipariş notuna/sohbete ilettiği kullanıcı adına tanımlama veya lisans kodu teslimi yapıldığı anda hizmetin eksiksiz ifa edildiğini kabul eder. Olası bir Shopier iade/itiraz başvurusunda <strong>hesap oluşturma ve aktivasyon tarihi, lisans kodu kullanım kaydı, ilk giriş zamanı ve veri kotası sayacı</strong> teslimatın nesnel kanıtı olarak sunulur. Hizmet teslim edildikten sonra açılan haksız chargeback/itiraz durumunda hesap kalıcı olarak kapatılır.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 3 — Deneme Paketi &amp; Sistem Uyumluluğu</strong>
+          <span class="tag blue">Ön Test Zorunlu</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          Satın alma öncesinde kendi bilgisayarınızın ve okul/ofis/yurt/ISS ağınızın uyumluluğunu test etmeniz için <strong>Deneme (1 Gün)</strong> paketi sunulmaktadır. Uzun süreli paket almadan önce bu paketle test yapma sorumluluğu kullanıcıya aittir. <strong>Windows 10/11 64-bit</strong> dışındaki işletim sistemleri, yönetici izni olmayan cihazlarda TUN modu kullanılamaması (Proxy modu çalışır), yerel antivirüs/SmartScreen uyarıları veya kurum güvenlik politikaları <strong>iade gerekçesi değildir</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 4 — Ban, Timeout &amp; Kullanılmayan Süre</strong>
+          <span class="tag red">İade / Kıst Yok</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          Eşzamanlı çift bilgisayar girişi nedeniyle uygulanan <strong>kalıcı ban</strong>, HWID cihaz kilidi ihlalinden doğan <strong>geçici timeout</strong>, hesap/lisans paylaşımı, kötüye kullanım (DDoS, tarama, spam vb.) sonucu kapatılan hesaplar ile kullanılmayan günler, harcanmayan GB kotası veya kullanıcının kendi isteğiyle hizmeti bırakması durumlarında <strong>tam ya da kısmi ücret iadesi yapılmaz</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 5 — Hizmet Sürekliliği, Bakım &amp; Telafi</strong>
+          <span class="tag green">Teknik Destek</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          SSH Pass çoklu çıkış VPS altyapısı ve otomatik failover mekanizmasıyla hizmet verir. Planlı bakım pencereleri, kısa süreli yönlendirme geçişleri veya kullanıcının yerel internet kesintileri iade sebebi sayılmaz. Sunucu kaynaklı nadir ve uzun süreli kesintilerde ücret iadesi yerine <strong>yönetici değerlendirmesiyle ek süre telafisi</strong> tanımlanır; çözüm için öncelikle Canlı Destek kanalına başvurulmalıdır.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14.5px;color:#fff">Madde 6 — Kişisel Lisans, Tek Cihaz &amp; Değişiklikler</strong>
+          <span class="tag purple">Kullanım Hakkı</span>
+        </div>
+        <p style="margin:0;font-size:12.8px;color:var(--text2);line-height:1.65">
+          Satın alınan hesap ve lisans kodları tamamen <strong>kişiseldir; üçüncü kişilere devredilemez, satılamaz veya kiralanamaz</strong>. Her lisans tek bir donanım kimliğine (HWID) bağlanır; bilgisayar değişikliğinde <em>Reset HWID</em> ek hizmeti veya yönetici onayı gerekir. Yanlış paket seçimi, kullanılmış lisans kodu değişimi veya sonradan yapılan indirim/kampanya farkları için geriye dönük iade talep edilemez.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="tag green">&#10003; Windows 10/11 (64-bit) Gerektirir</span>
+        <span class="tag blue">&#10003; Önce 1 Günlük Deneme ile Test Edin</span>
+        <span class="tag amber">&#10003; Dijital Hizmette İade Yoktur (m.15/1-ğ)</span>
+        <span class="tag purple">&#10003; Sorunda Önce Canlı Desteğe Yazın</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="#planlar" class="btn ghost sm">Planlara Dön</a>
+        <a href="#sohbet" class="btn green sm">Satın Alma Öncesi Soru Sor</a>
+      </div>
     </div>
   </section>
 
@@ -1099,7 +1254,7 @@
   </div>
   <footer>
     <span>&copy; 2026 SSH Pass &mdash; <span id="footDomain">sshpass</span></span>
-    <span>Yüksek Hızlı Güvenli Tünel &bull; Akıllı Yük Dengeleme &bull; Canlı Destek</span>
+    <span><a href="#iade-kosullari" style="color:inherit;text-decoration:underline">İade &amp; Satış Koşulları (m.15/1-ğ)</a> &bull; <a href="#guvenlik-dogrulama" style="color:inherit;text-decoration:underline">VirusTotal &amp; Sıfır Kayıt</a> &bull; Canlı Destek</span>
   </footer>
 </div>
 
