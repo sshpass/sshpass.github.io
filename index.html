@@ -1565,8 +1565,8 @@ async function loadPlans() {
     if (sig === lastPlansSig) return;
     lastPlansSig = sig;
     plansCache = data || [];
-    renderPlans(plansCache);
     populatePlanSelect(plansCache);
+    renderPlans(plansCache);
   } catch (e) {
     if (!lastPlansSig) {
       document.getElementById('plansGrid').innerHTML = '<div class="card">Planlar şu an yüklenemedi, lütfen canlı sohbetten bilgi alın.</div>';
@@ -1581,12 +1581,15 @@ function setPlanFilter(mode, btn) {
   renderPlans(plansCache);
 }
 
+function isResetPlan(p) {
+  return !!(p && ((p.name || '').toLowerCase().includes('reset hwid') || (!p.allow_tun && !p.allow_proxy)));
+}
+
 function renderPlans(plans) {
   if (!plans || !plans.length) {
     document.getElementById('plansGrid').innerHTML = '<div class="card">Henüz yayınlanmış plan yok.</div>';
     return;
   }
-  const isResetPlan = p => p.name.toLowerCase().includes('reset hwid') || (!p.allow_tun && !p.allow_proxy);
   const filtered = plans.filter(p => {
     const isR = isResetPlan(p);
     if (planFilterMode === 'service') return isR;
@@ -1658,7 +1661,7 @@ function renderPlans(plans) {
       ${actionBtn}
     </div>`;
   }).join('');
-  renderPlanComparison(filtered);
+  try { renderPlanComparison(filtered); } catch (_) {}
 }
 
 function renderPlanComparison(plans) {
