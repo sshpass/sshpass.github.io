@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSH Pass | Şifreli Tünel &amp; Yüksek Hızlı Proxy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090b;
+    --bg2: #0c0c0f;
+    --panel: #111113;
+    --panel-solid: #111113;
+    --panel2: #09090b;
+    --surface-hover: #18181b;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #fafafa;
+    --text2: #d4d4d8;
+    --muted: #a1a1aa;
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --blue: #e4e4e7;
+    --cyan: #d4d4d8;
+    --green: #10b981;
+    --purple: #fafafa;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, pre, .mono { font-family: var(--mono); font-size: 0.9em; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+  /* Navbar */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(9, 9, 11, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--border-strong);
+    display: grid; place-items: center; color: var(--accent);
+  }
+  .brand small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a.active { position: relative; }
+  .nav-links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -22px; height: 2px; background: var(--accent); }
+  .nav-cta { display: flex; align-items: center; gap: 8px; }
+  .nav-burger { display: none; background: var(--panel); border: 1px solid var(--border-strong); color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 15px; cursor: pointer; }
+  .mobile-drawer { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 12px 22px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .mobile-drawer a { padding: 9px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text2); }
+
+  #scrollProg { position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 60; background: var(--accent); transition: width .08s linear; }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .plan-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .plan-filters button { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s; }
+  .plan-filters button:hover { color: var(--text); border-color: var(--border-strong); }
+  .plan-filters button.active { background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.42); }
+
+  .guide-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .guide-pane { animation: webFade .18s ease; }
+  @keyframes webFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color .15s; }
+  .faq-item.open { border-color: var(--border-strong); }
+  .faq-q { width: 100%; background: none; border: none; color: var(--text); padding: 15px 18px; text-align: left; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; }
+  .faq-q span.chev { color: var(--muted); transition: transform .18s; font-size: 11px; }
+  .faq-item.open .faq-q span.chev { transform: rotate(180deg); color: var(--accent); }
+  .faq-a { display: none; padding: 12px 18px 16px; color: var(--text2); font-size: 13px; line-height: 1.65; border-top: 1px solid var(--border); }
+  .faq-item.open .faq-a { display: block; }
+
+  .web-toast-stack { position: fixed; left: 22px; bottom: 22px; z-index: 80; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .web-toast { background: var(--panel); border: 1px solid var(--border-strong); border-left: 3px solid var(--green); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+
+  #btnBackTop { position: fixed; right: 22px; bottom: 76px; z-index: 44; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text2); font-size: 15px; font-weight: 700; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s, border-color .15s; }
+  #btnBackTop.show { opacity: 1; pointer-events: auto; }
+  #btnBackTop:hover { border-color: var(--accent); color: var(--text); }
+
+  /* Buttons — flat architectural fills, zero neon gradients */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: 1px solid transparent; border-radius: 8px; padding: 10px 17px;
+    font-size: 13px; font-weight: 700; cursor: pointer; color: #0b0c0f;
+    background: var(--text);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn:hover { background: #ffffff; }
+  .btn.green { background: var(--accent); color: #0b0c0f; border-color: var(--accent); }
+  .btn.green:hover { background: var(--accent-hover); }
+  .btn.purple { background: #1c202a; color: var(--text); border-color: var(--border-strong); }
+  .btn.purple:hover { background: #242936; border-color: rgba(255,255,255,0.26); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border-strong); color: var(--text2); }
+  .btn.ghost:hover { background: var(--panel); color: var(--text); }
+  .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 7px; }
+
+  /* Hero */
+  .hero { padding: 52px 0 42px; display: grid; grid-template-columns: 1.08fr 1.02fr; gap: 38px; align-items: center; border-bottom: 1px solid var(--border); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text2);
+    background: var(--panel); border: 1px solid var(--border-strong);
+    padding: 5px 11px; border-radius: 6px; margin-bottom: 18px;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  h1 { margin: 0 0 16px; font-size: clamp(28px, 3.8vw, 44px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; color: #fff; }
+  .grad { color: var(--accent); }
+  .hero p { margin: 0 0 24px; color: var(--text2); font-size: 15px; max-width: 530px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .metric { padding: 12px 14px; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: none; }
+  .metric strong { display: block; font-size: 13.5px; color: #fff; font-family: var(--mono); }
+  .metric span { font-size: 11.5px; color: var(--muted); }
+
+  .shot-card {
+    background: var(--panel); border: 1px solid var(--border-strong);
+    border-radius: 12px; padding: 8px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .shot-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 9px; font-size: 11px; font-family: var(--mono); color: var(--muted); }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: rgba(255,255,255,0.16); }
+  .shot-card img { width: 100%; display: block; border-radius: 7px; border: 1px solid var(--border); }
+
+  /* Sections */
+  section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .sec-kicker { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+  .sec-head h2 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.025em; font-weight: 800; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+    transition: border-color .15s ease;
+  }
+  .card:hover { border-color: var(--border-strong); }
+  .icon-box {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--accent); margin-bottom: 10px; letter-spacing: 0.04em;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15.5px; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 13px; color: var(--text2); }
+
+  /* Architecture Pipeline & Technical Spec Table */
+  .arch-flow {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; margin-bottom: 20px;
+  }
+  .arch-stage { background: var(--panel); padding: 18px 16px; }
+  .arch-stage .st-num { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 6px; display: block; }
+  .arch-stage h4 { margin: 0 0 6px; font-size: 14px; color: #fff; }
+  .arch-stage p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .spec-table th, .spec-table td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .spec-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--panel2); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td:first-child { font-weight: 700; color: #fff; white-space: nowrap; }
+  .spec-table td { color: var(--text2); }
+
+  /* Rules */
+  .rule-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .rule-card.ban { border-left: 3px solid var(--red); }
+  .rule-card.timeout { border-left: 3px solid var(--amber); }
+  .rule-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rule-list li {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 11px 13px; font-size: 13px;
+  }
+  .rule-list li strong { display: block; color: #fff; margin-bottom: 3px; font-size: 13px; }
+  .rule-list li span { color: var(--muted); font-size: 12.5px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; font-family: var(--mono); border: 1px solid transparent; }
+  .tag.red { background: rgba(239,68,68,.12); color: #fca5a5; border-color: rgba(239,68,68,.28); }
+  .tag.amber { background: rgba(234,179,8,.12); color: #fde047; border-color: rgba(234,179,8,.28); }
+  .tag.green { background: rgba(34,197,94,.12); color: #86efac; border-color: rgba(34,197,94,.28); }
+  .tag.blue { background: rgba(88,148,244,.12); color: #93c5fd; border-color: rgba(88,148,244,.28); }
+  .tag.purple { background: rgba(16,185,129,.12); color: #6ee7b7; border-color: rgba(16,185,129,.34); }
+
+  /* Plans */
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
+  .plan-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color .15s ease;
+  }
+  .plan-card:hover { border-color: var(--border-strong); }
+  .plan-card.featured { border-color: rgba(16, 185, 129, 0.5); box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.28); }
+  .plan-price { font-size: 25px; font-weight: 800; font-family: var(--mono); margin: 10px 0 6px; color: #fff; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .plan-orig-price { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
+  .coupon-box-web {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .coupon-prev-web {
+    margin-top: 8px; padding: 9px 11px; border-radius: 7px; font-size: 12px;
+    background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35); color: #dcfce7;
+  }
+  .coupon-prev-web.err { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+  .order-card-web {
+    margin-top: 8px; padding: 9px 11px; border-radius: 8px; font-size: 12px;
+    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.36); color: var(--text);
+  }
+  .plan-specs { list-style: none; padding: 0; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  .plan-specs li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .plan-specs li:last-child { border-bottom: none; }
+  .plan-specs li span { color: var(--muted); }
+
+  /* Payment Banner */
+  .papara-box {
+    margin-top: 18px; background: var(--panel);
+    border: 1px solid var(--border-strong); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 18px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+
+  /* Live Chat Section */
+  .chat-shell { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 16px; align-items: stretch; }
+  .chat-box {
+    background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; min-height: 460px;
+  }
+  .chat-head {
+    padding: 13px 16px; background: var(--panel2); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .chat-body { padding: 15px 16px; flex: 1; overflow-y: auto; max-height: 360px; display: flex; flex-direction: column; gap: 10px; }
+  .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+  .msg-row.visitor { align-self: flex-end; align-items: flex-end; }
+  .msg-row.admin { align-self: flex-start; align-items: flex-start; }
+  .bubble { padding: 9px 12px; border-radius: 8px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+  .msg-row.visitor .bubble { background: var(--accent); color: #0b0c0f; font-weight: 600; border-bottom-right-radius: 2px; }
+  .msg-row.admin .bubble { background: var(--surface-hover); border: 1px solid var(--border-strong); color: var(--text); border-bottom-left-radius: 2px; }
+  .msg-meta { font-size: 10px; color: var(--muted); margin-top: 3px; font-family: var(--mono); }
+  .chat-form { padding: 13px 16px; border-top: 1px solid var(--border); background: var(--panel2); }
+  input, select, textarea {
+    width: 100%; background: var(--panel2); border: 1px solid var(--border-strong);
+    color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 13px;
+    font-family: inherit; outline: none; margin-bottom: 10px;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .err { color: #f87171; font-size: 12px; min-height: 16px; margin-bottom: 6px; }
+  .hidden { display: none !important; }
+
+  .fab-chat {
+    position: fixed; right: 22px; bottom: 22px; z-index: 45;
+    border-radius: 8px; padding: 11px 16px;
+    background: var(--accent); color: #0b0c0f; font-weight: 800; font-size: 12.5px;
+    border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+  }
+  .fab-chat:hover { background: var(--accent-hover); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 24px 0; margin-top: 24px;
+    color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  .photo-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0;
+  }
+  .photo-card {
+    position: relative; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10;
+    transition: border-color .2s var(--ease);
+  }
+  .photo-card:hover { border-color: var(--border-strong); }
+  .photo-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(28%) contrast(1.08) brightness(0.72);
+    transition: filter .28s var(--ease), transform .45s var(--ease);
+  }
+  .photo-card:hover img { filter: grayscale(0%) contrast(1.06) brightness(0.86); transform: scale(1.03); }
+  .photo-cap {
+    position: absolute; inset: auto 0 0 0; padding: 34px 14px 13px;
+    background: linear-gradient(to top, rgba(9,9,11,0.94), rgba(9,9,11,0.32) 60%, transparent);
+    font-size: 12px; color: var(--text2);
+  }
+  .photo-cap .photo-kicker {
+    display: block; font-family: var(--mono); font-size: 10px; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px;
+  }
+  .photo-cap strong { display: block; color: #fff; font-size: 13.5px; margin-bottom: 2px; }
+  .editorial-banner {
+    position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+    margin-bottom: 18px; min-height: 168px; display: flex; align-items: flex-end; background: var(--panel);
+  }
+  .editorial-banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(35%) contrast(1.08) brightness(0.44);
+  }
+  .editorial-banner-content {
+    position: relative; z-index: 1; padding: 20px 22px; width: 100%;
+    background: linear-gradient(to right, rgba(9,9,11,0.92), rgba(9,9,11,0.52) 65%, rgba(9,9,11,0.22));
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .editorial-banner-content h3 { margin: 2px 0 4px; font-size: 18px; color: #fff; }
+  .editorial-banner-content p { margin: 0; font-size: 13px; color: var(--text2); max-width: 560px; }
+  @media (max-width: 780px) { .photo-strip { grid-template-columns: 1fr; } }
+
+  @media (max-width: 900px) {
+    .hero, .chat-shell { grid-template-columns: 1fr; }
+    .arch-flow { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .nav-burger { display: inline-flex; align-items: center; justify-content: center; }
+  }
+  @media (max-width: 560px) {
+    .arch-flow, .hero-metrics { grid-template-columns: 1fr; }
+    .metric { border-right: none; border-bottom: 1px solid var(--border); }
+    .metric:last-child { border-bottom: none; }
+  }
+  /* v1.8.0 live pulse dot on Hero */
+  #infraPill .dot { animation: heroPulse 2s infinite; }
+  @keyframes heroPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); } 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+  /* Top Center Limited-Time Offer Banner */
+  .top-promo {
+    position: relative; z-index: 45; width: 100%;
+    padding: 9px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+    text-align: center; font-size: 12.5px; line-height: 1.35;
+  }
+  .top-promo.tone-emerald { background: rgba(16, 185, 129, 0.14); border-bottom-color: rgba(16, 185, 129, 0.32); color: #ecfdf5; }
+  .top-promo.tone-amber { background: rgba(245, 158, 11, 0.15); border-bottom-color: rgba(245, 158, 11, 0.34); color: #fef3c7; }
+  .top-promo.tone-rose { background: rgba(244, 63, 94, 0.15); border-bottom-color: rgba(244, 63, 94, 0.34); color: #ffe4e6; }
+  .top-promo.tone-zinc { background: #18181b; border-bottom-color: #3f3f46; color: #fafafa; }
+  .top-promo-badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+    background: rgba(255,255,255,0.12); color: #fff;
+  }
+  .top-promo.tone-emerald .top-promo-badge { background: #10b981; color: #09090b; }
+  .top-promo.tone-amber .top-promo-badge { background: #f59e0b; color: #09090b; }
+  .top-promo.tone-rose .top-promo-badge { background: #f43f5e; color: #fff; }
+  .top-promo-timer { font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; padding: 2px 7px; border-radius: 4px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.14); }
+  .top-promo-link { font-size: 11.5px; font-weight: 700; text-decoration: none; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  .top-promo-link:hover { background: rgba(255,255,255,0.24); }
+  /* v1.9.0 3-step setup flow, comparison matrix, mirrors bar, FAQ search, refined card hover */
+  .card, .plan-card { transition: border-color .18s ease, transform .18s ease; }
+  .plan-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .setup-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .setup-step { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; display: flex; gap: 11px; align-items: flex-start; }
+  .setup-num { font-family: var(--mono); font-size: 11px; font-weight: 800; color: #09090b; background: #10b981; border-radius: 6px; padding: 4px 7px; flex-shrink: 0; }
+  .setup-step strong { display: block; font-size: 13px; color: #fff; margin-bottom: 2px; }
+  .setup-step span { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .cmp-wrap { margin-top: 22px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .cmp-tbl th, .cmp-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+  .cmp-tbl th:first-child, .cmp-tbl td:first-child { text-align: left; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .cmp-tbl tr:last-child td { border-bottom: none; }
+  .cmp-tbl thead th { color: #fff; background: rgba(255,255,255,0.03); font-size: 12.5px; }
+  .mirrors-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 15px; margin: 22px 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+  .mirror-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.02); font-family: var(--mono); font-size: 11.5px; color: #fafafa; text-decoration: none; }
+  .mirror-chip:hover { border-color: #10b981; }
+  .mirror-chip button { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 10.5px; padding: 0 2px; }
+  .mirror-chip button:hover { color: #fff; }
+  @media (max-width: 720px) { .setup-steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="scrollProg"></div>
+<div id="topPromoBanner" class="top-promo hidden"></div>
+
+<div class="nav-wrap">
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <div class="brand-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        SSH Pass
+        <small id="brandDomain">Yüksek Hızlı Güvenli Erişim</small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#mimari">Güvenlik &amp; Mimari</a>
+      <a href="#indir">İndir &amp; Rehber</a>
+      <a href="#kurallar">Kurallar</a>
+      <a href="#planlar">Planlar</a>
+      <a href="#sorgula">Durum Sorgula</a>
+      <a href="#sss">SSS</a>
+      <a href="#sohbet">Destek</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#indir" class="btn ghost sm">.exe İndir</a>
+      <a href="#sohbet" class="btn green sm">Canlı Destek</a>
+      <button type="button" class="nav-burger" onclick="toggleMobileMenu()" aria-label="Menü">&#9776;</button>
+    </div>
+  </div>
+  <div id="mobileDrawer" class="mobile-drawer hidden">
+    <a href="#mimari" onclick="closeMobileMenu()">Güvenlik &amp; Mimari</a>
+    <a href="#indir" onclick="closeMobileMenu()">İndir &amp; Rehber</a>
+    <a href="#kurallar" onclick="closeMobileMenu()">Kurallar</a>
+    <a href="#planlar" onclick="closeMobileMenu()">Planlar</a>
+    <a href="#sorgula" onclick="closeMobileMenu()">Durum Sorgula</a>
+    <a href="#sss" onclick="closeMobileMenu()">Sık Sorulan Sorular (SSS)</a>
+    <a href="#sohbet" onclick="closeMobileMenu()">Satın Al &amp; Canlı Destek</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <div id="infraPill" class="pill"><span class="dot"></span> <span id="infraText">Altyapı Durumu: Kontrol ediliyor...</span></div>
+      <h1>Tek Tıkla Hızlı, Akıllı ve <span class="grad">Kesintisiz Bağlantı</span></h1>
+      <p>
+        Kurulum gerektirmeyen tek dosya Windows istemcisiyle saniyeler içinde bağlanın. Yönetici yetkisiyle
+        tüm sistem trafiğinizi <strong>Wintun TUN (10.233.0.2)</strong> üzerinden koruma altına alın ya da yönetici
+        izni gerekmeden otomatik <strong>Sistem Proxy</strong> modunda anında kullanmaya başlayın.
+      </p>
+      <div class="hero-actions">
+        <a href="#indir" class="btn green">Windows İstemciyi İndir (.exe)</a>
+        <a href="#planlar" class="btn">Planları İncele</a>
+        <a href="#sohbet" class="btn ghost">Canlı Sohbet ile Satın Al</a>
+        <button type="button" id="btnShareSite" class="btn ghost sm" onclick="copyShareLink(this)" title="Site bağlantısını kopyala">Paylaş / Link Kopyala</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><strong>TUN + Proxy</strong><span>Kill-Switch &amp; Split Tunnel</span></div>
+        <div class="metric"><strong>Maks. 3 Kişi / VPS</strong><span>Düşük gecikme, kararlı hız</span></div>
+        <div class="metric"><strong>Hızlı Aktivasyon</strong><span>Canlı destekten anında teslim</span></div>
+      </div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>SSH Pass &mdash; Modern Masaüstü İstemcisi</span>
+        <span class="tag green">Bağlantı Aktif</span>
+      </div>
+      <img src="/assets/app-screenshot.jpg?v=147" alt="SSH Pass Uygulama Arayüzü">
+    </div>
+  </div>
+
+  <!-- Mimari, Sifreleme & Guvenlik -->
+  <section id="mimari">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">TEKNİK MİMARİ &amp; KRİPTOGRAFİ</span>
+        <h2>Şifreleme, Ağ Güvenliği ve Tünel İşleyişi</h2>
+        <p>SSH Pass, kısıtlı ve denetlenen ağlarda dahi düşük gecikme ve tam gizlilik sağlamak için çok katmanlı kimlik doğrulamalı şifreleme ile izole çıkış düğümleri kullanır.</p>
+      </div>
+      <span class="tag green">AEAD + HKDF-SHA256</span>
+    </div>
+
+    <div class="arch-flow">
+      <div class="arch-stage">
+        <span class="st-num">AŞAMA 01</span>
+        <h4>Yerel Trafik Yakalama</h4>
+        <p>Yönetici modunda sanal <code>Wintun (L3)</code> sürücüsü tüm TCP + DNS trafiğini yakalar; standart modda yerel <code>SOCKS5/HTTP</code> dinleyici yalnızca tarayıcı ve seçili uygulamaları tüneller.</p>
+      </div>
+      <div class="arch-stage">
+        <span class="st-num">AŞAMA 02</span>
+        <h4>AEAD Şifreleme &amp; Dolgu</h4>
+        <p>Her oturum 128-bit tek kullanımlık nonce ve <code>HKDF-SHA256</code> ile yeni anahtar üretir. Paket boyutu imzasını gizleyen rastgele dolgu ve çoklu akış çoğullama (multiplexing) uygulanır.</p>
+      </div>
+      <div class="arch-stage">
+        <span class="st-num">AŞAMA 03</span>
+        <h4>Akıllı Yük Dağıtımı</h4>
+        <p>Ana yönlendirici oturumu doğruladıktan sonra anlık gecikme ve yoğunluğa göre en sağlıklı çıkış düğümünü arka planda otomatik atar; kullanıcı manuel sunucu seçmek zorunda kalmaz.</p>
+      </div>
+      <div class="arch-stage">
+        <span class="st-num">AŞAMA 04</span>
+        <h4>İzole Çıkış (Maks. 3 Kişi)</h4>
+        <p>Her çıkış düğümünde standart olarak en fazla 3 eşzamanlı kullanıcı bulunur. Düğüm arızasında aktif oturumlar otomatik yedek düğüme taşınır.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card">
+        <span class="icon-box">KRİPTOGRAFİ &amp; OTURUM</span>
+        <h3>Tek Kullanımlık Anahtarlar ve Tekrar Saldırı Koruması</h3>
+        <p>İstemci ve sunucu el sıkışması zaman damgalı <code>HMAC-SHA256</code> doğrulamasıyla korunur (&plusmn;5 dakika pencere). Her bağlantıda gönderim ve alım yönleri için ayrı simetrik AEAD anahtarları türetilir; eski bir oturumun anahtarı yeni oturumlarda asla tekrar kullanılmaz.</p>
+      </div>
+      <div class="card">
+        <span class="icon-box">ZERO-LEAK KILL-SWITCH</span>
+        <h3>IPv4 + IPv6 Sızıntı Kilidi ve Kesintisiz Geçiş</h3>
+        <p>Yönetici TUN modunda Kill-Switch açıkken hem IPv4 (<code>0.0.0.0/1</code>, <code>128.0.0.0/1</code>) hem IPv6 (<code>::/1</code>, <code>8000::/1</code>) rotaları sanal adaptöre kilitlenir. Bağlantı kopsa dahi rota düşürülmeden oturum yenilenir; böylece gerçek IP veya DNS sorgusu dışarı sızmaz.</p>
+      </div>
+      <div class="card">
+        <span class="icon-box">KURUMSAL AĞ DAYANIKLILIĞI</span>
+        <h3>Uyarlanabilir Taşıma &amp; Aktif Canlılık Denetimi</h3>
+        <p>Paket inceleme (DPI) yapan güvenlik duvarlarına karşı istemci uyumlu şifreli taşıma katmanını otomatik seçer. 10 saniyelik aktif canlılık (keepalive) kontrolleri ve kopma algılaması sayesinde kesinti anında otomatik rotasyon devreye girer.</p>
+      </div>
+      <div class="card">
+        <span class="icon-box">GİZLİLİK &amp; NO-TRAFFIC-LOG</span>
+        <h3>İçerik Kaydı Tutulmaz, Asgari Hesap Metadatası</h3>
+        <p>Şifreli tünel içinden geçen sayfa içerikleri, mesajlar veya dosya aktarımları kaydedilmez. Sistem yalnızca hesap güvenliği (HWID cihaz eşleşmesi, kota/süre kontrolü ve çift giriş koruması) için zorunlu oturum durumunu işler.</p>
+      </div>
+    </div>
+
+    <div class="photo-strip">
+      <div class="photo-card">
+        <img src="/assets/photo-datacenter.jpg" alt="Veri Merkezi Altyapısı" loading="lazy">
+        <div class="photo-cap"><span class="photo-kicker">01 &bull; DÜĞÜM İZOLASYONU</span><strong>İzole Sunucu Altyapısı</strong>Düğüm başına maksimum 3 eşzamanlı oturum sınırı.</div>
+      </div>
+      <div class="photo-card">
+        <img src="/assets/photo-network.jpg" alt="Yüksek Hızlı Fiber Ağ" loading="lazy">
+        <div class="photo-cap"><span class="photo-kicker">02 &bull; YÜK DAĞITIMI</span><strong>Düşük Gecikmeli Çıkış</strong>Sağlık kontrolü ve otomatik yük devretme (failover).</div>
+      </div>
+      <div class="photo-card">
+        <img src="/assets/photo-security.jpg" alt="Kriptografik Oturum Güvenliği" loading="lazy">
+        <div class="photo-cap"><span class="photo-kicker">03 &bull; KRİPTOGRAFİ</span><strong>Uçtan Uca AEAD Şifreleme</strong>HKDF-SHA256 anahtar türetme ve replay koruması.</div>
+      </div>
+    </div>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Özellik</th>
+          <th>Yönetici Modu (Wintun TUN)</th>
+          <th>Standart Mod (Sistem Proxy)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Windows Yetkisi</td>
+          <td>Yönetici izni gerekir (sanal ağ sürücüsü)</td>
+          <td>Yönetici izni gerekmez (UAC istemez)</td>
+        </tr>
+        <tr>
+          <td>Trafik Kapsamı</td>
+          <td>Tüm sistem, oyunlar, masaüstü uygulamaları ve tarayıcılar</td>
+          <td>Chrome, Edge, Firefox ve Windows sistem proxy kullanan uygulamalar</td>
+        </tr>
+        <tr>
+          <td>DNS &amp; IPv6 Koruması</td>
+          <td>Tünel içi DNS çözümleme + IPv6 sızıntı kilidi (<code>::/1</code>)</td>
+          <td>Uzak DNS çözümleme (tarayıcı proxy üzerinden)</td>
+        </tr>
+        <tr>
+          <td>Kill-Switch &amp; Split Tunnel</td>
+          <td>Tam OS seviyesi rota kilidi + LAN / özel CIDR hariç tutma</td>
+          <td>Fail-closed yerel proxy kilidi + alan adı istisna listesi</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Indir & Kurulum Rehberi -->
+  <section id="indir">
+    <div class="sec-head">
+      <div>
+        <h2>Windows İstemci İndir &amp; Kurulum Rehberi</h2>
+        <p>Ek bir programa veya ek dosyaya ihtiyaç duymadan tek dosya halinde çalışan <code>SSHPass.exe</code> istemcisini indirin.</p>
+      </div>
+      <span id="dlVerBadge" class="tag green">v1.3.0 Hazır</span>
+    </div>
+
+    <div class="setup-steps">
+      <div class="setup-step"><span class="setup-num">01</span><div><strong>İndir &amp; Aç</strong><span>Tek dosya <code>SSHPass.exe</code> indirilir, kurulum veya arşiv açma gerekmez.</span></div></div>
+      <div class="setup-step"><span class="setup-num">02</span><div><strong>Giriş / Lisans</strong><span>Kullanıcı bilgilerinizle giriş yapın veya lisans kodunuzu tek tıkla etkinleştirin.</span></div></div>
+      <div class="setup-step"><span class="setup-num">03</span><div><strong>Tek Tıkla Bağlan</strong><span>Üstteki <code>Proxy / TUN</code> anahtarından modunuzu seçip anında bağlanın.</span></div></div>
+    </div>
+
+    <div class="editorial-banner">
+      <img src="/assets/photo-workspace.jpg" alt="Tek Dosya Windows İstemcisi Donanım Mimarisi" loading="lazy">
+      <div class="editorial-banner-content">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:2px">KURULUMSUZ MİMARİ</span>
+          <h3>Tek Dosya, Gömülü Sürücü, Sıfır Bağımlılık</h3>
+          <p><code>wintun.dll</code> doğrudan <code>SSHPass.exe</code> içine gömülüdür. Ne arşiv açma ne de ek araç kurulumu gerekir; indirip doğrudan çalıştırın.</p>
+        </div>
+        <span class="tag green">Windows 10 / 11 x64</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="tag blue" style="margin-bottom:10px">DOĞRUDAN İNDİRME</span>
+          <h3>SSH Pass (Windows 64-bit)</h3>
+          <p style="margin-bottom:14px">
+            Harici bir araca veya karmaşık ayara gerek kalmadan doğrudan güvenli bağlantı kurar.
+            Tek dosya <code>.exe</code> halinde çalışır; Yönetici Modu (TUN) için gereken <code>wintun.dll</code> sürücüsü doğrudan uygulamanın içine gömülüdür ve otomatik hazırlanır.
+          </p>
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:12px;font-size:12px;margin-bottom:14px">
+            <div><strong>Sürüm / Boyut:</strong> <span id="dlMeta">Yükleniyor...</span></div>
+            <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <div style="word-break:break-all;color:var(--muted);flex:1"><strong>SHA-256:</strong> <span id="dlSha" style="font-family:monospace">-</span></div>
+              <button type="button" class="btn ghost sm" onclick="copyPayValue(document.getElementById('dlSha').textContent, this)">Kopyala</button>
+              <button type="button" class="btn ghost sm" onclick="copyPayValue('Get-FileHash .\\user_client.exe -Algorithm SHA256', this)" title="PowerShell doğrulama komutunu kopyala">PS Komutu</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a id="btnDlExe" href="/download/SSHPass.exe" class="btn green" style="flex:1">SSHPass.exe İndir</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag purple" style="margin-bottom:10px">SİSTEM GEREKSİNİMLERİ</span>
+        <h3>Çalıştırma Gereksinimleri &amp; Notlar</h3>
+        <ul class="rule-list">
+          <li>
+            <strong>1. İşletim Sistemi &amp; Arayüz Altyapısı</strong>
+            <span>Windows 10 / 11 (64-bit) ve <strong>Microsoft Edge WebView2 Runtime</strong> gerektirir (Windows 10/11 sistemlerde dahili gelir; eksikse Microsoft Edge WebView2 yükleyicisi yeterlidir).</span>
+          </li>
+          <li>
+            <strong>2. Yönetici Modu (TUN) İçin Wintun Sürücüsü</strong>
+            <span><code>wintun.dll</code> dosyası <code>SSHPass.exe</code> içerisine gömülüdür; ek bir dosya indirmenize gerek kalmadan yönetici modunda otomatik hazırlanır.</span>
+          </li>
+          <li>
+            <strong>3. Windows SmartScreen Uyarısı Çıkarsa</strong>
+            <span>İmzasız yeni dosya uyarısında <em>"Ek Bilgi &rarr; Yine de çalıştır"</em> adımıyla güvenle başlatabilirsiniz.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;border-top:3px solid var(--green)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h3 style="margin:0">Adım Adım Kurulum &amp; Kullanım Rehberi</h3>
+        <div id="guideTabs" class="guide-tabs" style="margin:0">
+          <button id="gtBtnTun" type="button" class="btn green sm" onclick="switchGuideTab('tun')">Yönetici / TUN Modu</button>
+          <button id="gtBtnProxy" type="button" class="btn ghost sm" onclick="switchGuideTab('proxy')">Yönetici Olmadan / Proxy Modu</button>
+          <button id="gtBtnLic" type="button" class="btn ghost sm" onclick="switchGuideTab('license')">Lisans &amp; İlk Giriş</button>
+        </div>
+      </div>
+      <div id="guidePaneTun" class="guide-pane">
+        <ul class="rule-list" style="margin-top:4px">
+          <li><strong>Adım 1 — Yönetici Olarak Başlatın:</strong> <span><code>SSHPass.exe</code> dosyasına sağ tıklayıp <strong>Yönetici olarak çalıştır</strong> seçeneğine basın. <code>wintun.dll</code> otomatik hazırlanır.</span></li>
+          <li><strong>Adım 2 — Tek Tıkla TUN Bağlantısı:</strong> <span>Giriş yaptıktan sonra <strong>PROXY AÇ</strong> deyin; sanal <code>Wintun (10.233.0.2)</code> adaptörü tarayıcı, oyun ve tüm sistem trafiğini tünele alır.</span></li>
+          <li><strong>Adım 3 — Gelişmiş Koruma:</strong> <span>İsterseniz <strong>Kill-Switch</strong> (kopmada IP sızıntısını kilitler) ve <strong>Split Tunnel</strong> (yerel ağı hariç tutar) ayarlarını açabilirsiniz.</span></li>
+        </ul>
+      </div>
+      <div id="guidePaneProxy" class="guide-pane hidden">
+        <ul class="rule-list" style="margin-top:4px">
+          <li><strong>Adım 1 — Normal Çift Tıklama (Admin İstemez):</strong> <span><code>SSHPass.exe</code> dosyasına normal şekilde çift tıklayın; yönetici şifresi veya UAC izni gerekmez.</span></li>
+          <li><strong>Adım 2 — Hesap Girişi:</strong> <span>Kullanıcı adı ve şifrenizle giriş yapın. Hesabınız otomatik hatırlanır, her seferinde şifre girmeniz gerekmez.</span></li>
+          <li><strong>Adım 3 — Otomatik Yerel Proxy:</strong> <span><strong>PROXY AÇ</strong> butonuna basın. Boş yerel port (varsayılan <code>10808</code>, doluysa otomatik boş port) ve Windows Sistem Proxy anında aktif olur.</span></li>
+        </ul>
+      </div>
+      <div id="guidePaneLic" class="guide-pane hidden">
+        <ul class="rule-list" style="margin-top:4px">
+          <li><strong>Adım 1 — Lisans Kodu Alın:</strong> <span>Planınızı seçip ödeme yaptıktan sonra Canlı Destek sohbetinden <code>XXXX-XXXX-XXXX-XXXX</code> formatında kodunuzu alın.</span></li>
+          <li><strong>Adım 2 — Uygulamadan Etkinleştirin:</strong> <span>Yeni hesap açmak için giriş ekranındaki <em>Lisans Kodu ile Kayıt</em> sekmesini, mevcut hesabınızı yenilemek için üstteki <strong>Lisans</strong> butonunu kullanın.</span></li>
+          <li><strong>Adım 3 — Cihaz Kilidi (HWID):</strong> <span>Lisans koduyla açılan hesaplara güvenlik için otomatik HWID kilidi atanır. Aynı anda iki bilgisayardan giriş yapmak yasaktır.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nasil Calisir -->
+  <section id="nasil-calisir">
+    <div class="sec-head">
+      <div>
+        <h2>Sistem Nasıl Çalışır?</h2>
+        <p>Karmaşık ayarlarla uğraşmadan, yüksek kararlılık ve otomatik yedekleme ile sade bağlantı deneyimi.</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon-box">01</div>
+        <h3>Akıllı Uyumlu Tünel</h3>
+        <p>Çok katmanlı modern bağlantı mimarisi sayesinde ağ koşullarına anında uyum sağlar ve kararlı veri akışı sunar.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">02</div>
+        <h3>Çift Mod: TUN &amp; Proxy</h3>
+        <p>Yönetici olarak açıldığında sanal <strong>Wintun TUN (10.233.0.2)</strong> adaptörü, Kill-Switch ve LAN Split-Tunnel devreye girer. Yönetici olmadan otomatik boş portlu Sistem Proxy çalışır.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">03</div>
+        <h3>Akıllı Yük Dengeleme</h3>
+        <p>Ana sunucu arka planda en boş ve sağlıklı çıkış sunucusunu seçer (sunucu başı standart maks. 3 kullanıcı). Kesinti anında oturumunuz otomatik yedek sunucuya aktarılır.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">04</div>
+        <h3>Anında Kod Aktivasyonu</h3>
+        <p>Ödeme sonrası sohbet üzerinden teslim edilen <code>XXXX-XXXX-XXXX-XXXX</code> lisans kodunu uygulamadaki <strong>Lisans</strong> bölümüne girerek hesabınızı hemen başlatabilirsiniz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurallar: Ban ve Timeout -->
+  <section id="kurallar">
+    <div class="sec-head">
+      <div>
+        <h2>Ban ve Timeout Kuralları</h2>
+        <p>Sistem güvenliği ve adil hız paylaşımı için uygulanan otomatik ve yönetici kuralları aşağıdadır.</p>
+      </div>
+    </div>
+    <div class="editorial-banner">
+      <img src="/assets/photo-workspace.jpg" alt="Tek Dosya Windows İstemcisi Donanım Mimarisi" loading="lazy">
+      <div class="editorial-banner-content">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:2px">KURULUMSUZ MİMARİ</span>
+          <h3>Tek Dosya, Gömülü Sürücü, Sıfır Bağımlılık</h3>
+          <p><code>wintun.dll</code> doğrudan <code>SSHPass.exe</code> içine gömülüdür. Ne arşiv açma ne de ek araç kurulumu gerekir; indirip doğrudan çalıştırın.</p>
+        </div>
+        <span class="tag green">Windows 10 / 11 x64</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="rule-card ban">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Kalıcı (Sınırsız) Ban Sebepleri</h3>
+          <span class="tag red">Kalıcı Engel</span>
+        </div>
+        <ul class="rule-list">
+          <li>
+            <strong>1. Eşzamanlı Çift Bilgisayar Girişi (Farklı HWID)</strong>
+            <span>Aynı hesap bilgileriyle <u>aynı anda iki farklı cihazdan (farklı HWID)</u> bağlantı açılması tespit edildiğinde mevcut oturum kapatılır ve hesap süresiz banlanır. <em>Not: Aynı bilgisayarda Proxy aç/kapat yapmak HWID doğrulaması sayesinde ban oluşturmaz.</em></span>
+          </li>
+          <li>
+            <strong>2. Kötüye Kullanım / Ağ Saldırıları</strong>
+            <span>DDoS, port tarama, brute-force, spam veya yasa dışı ağ trafiği oluşturulması tespit edilirse hesap kalıcı olarak kapatılır.</span>
+          </li>
+          <li>
+            <strong>3. Hesap veya Lisans Paylaşımı</strong>
+            <span>Tek kullanıcıya tanımlanan erişimin başkalarıyla paylaşılması veya satılması kalıcı ban sebebidir.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rule-card timeout">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Geçici Kısıtlama (Timeout) Sebepleri</h3>
+          <span class="tag amber">Süreli Kısıtlama</span>
+        </div>
+        <ul class="rule-list">
+          <li>
+            <strong>1. HWID Cihaz Kilidi İhlali (Otomatik 1 Saat Timeout)</strong>
+            <span>Lisans kodu (KEY) ile açılan veya HWID kilidi açık olan hesaba <u>kayıtlı olmayan farklı bir PC'den</u> giriş denenirse ban atılmaz; güvenlik için <strong>1 saat geçici timeout</strong> uygulanır. Kendi PC'nize geçtiğinizde hata detayını görebilir, PC değiştirdiyseniz Admin'den HWID sıfırlama isteyebilirsiniz.</span>
+          </li>
+          <li>
+            <strong>2. Yönetici Süreli Kısıtlamaları</strong>
+            <span>Kural veya kullanım ihlallerinde yönetici tarafından Gün / Saat / Dakika bazlı timeout uygulanabilir; kalan süre ve nedeni istemcide anlık gösterilir.</span>
+          </li>
+          <li>
+            <strong>3. Süre, Kota veya Mod Kısıtı</strong>
+            <span>Plan süresi veya GB kotası dolduğunda ya da yalnızca Proxy izinli planda Yönetici (TUN) modunda bağlanılmak istendiğinde yönlendirme durdurulur ve istemcide uyarı verilir.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planlar -->
+  <section id="planlar">
+    <div class="sec-head">
+      <div>
+        <h2>Güncel Planlar ve Fiyatlandırma</h2>
+        <p>Planlar ana sunucudaki canlı ayarlarla senkronizedir. Size uygun paketi seçip satın alabilir veya canlı destekten kod talep edebilirsiniz.</p>
+      </div>
+    </div>
+    <div class="plan-filters">
+      <button type="button" class="active" onclick="setPlanFilter('all', this)">Tümü</button>
+      <button type="button" onclick="setPlanFilter('tun', this)">TUN + Proxy</button>
+      <button type="button" onclick="setPlanFilter('proxy', this)">Sadece Proxy</button>
+      <button type="button" onclick="setPlanFilter('service', this)">Ek Hizmet</button>
+    </div>
+    <div class="card" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px">
+      <div><strong style="font-size:13px">Hangi Mod Bana Uygun?</strong><div id="modeAdvisorOut" style="font-size:11.5px;color:var(--muted)">Kullanım senaryonuza göre en uygun modu tek tıkla görün.</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn ghost sm" onclick="showModeAdvice('corp')">Kurum / İzinsiz PC</button>
+        <button type="button" class="btn ghost sm" onclick="showModeAdvice('all')">Oyun &amp; Tüm Uygulamalar</button>
+        <button type="button" class="btn ghost sm" onclick="showModeAdvice('web')">Sadece Tarayıcı</button>
+      </div>
+    </div>
+    <div id="plansGrid" class="plans-grid">
+      <div class="card" style="color:var(--muted)">Planlar yükleniyor...</div>
+    </div>
+    <div id="planCompareWrap" class="cmp-wrap hidden"></div>
+
+    <div id="paymentBox" class="card hidden" style="margin-top:20px;padding:22px;border-color:rgba(139,92,246,0.35);background:linear-gradient(135deg,rgba(139,92,246,0.10),rgba(59,130,246,0.06))">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <span class="tag purple" style="margin-bottom:6px">ÖDEME YÖNTEMLERİ</span>
+          <h3 style="margin:4px 0 4px">Tanımlı Ödeme Kanalları</h3>
+          <p style="margin:0;color:#fde68a;font-size:13px;font-weight:600">
+            Açıklama kısmına yalnızca kullanıcı adınızı yazın (ekstra kelime eklemeyin). İşlem sonrası Canlı Destek / Sohbet üzerinden iletişime geçin; onay sonrası kodunuz sohbetten teslim edilir.
+          </p>
+          <div id="commissionBannerBox" style="margin-top:8px;padding:8px 11px;border-radius:9px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);color:#fde68a;font-size:12.5px;font-weight:700">
+            Önemli Komisyon Bilgisi: Papara dışındaki tüm ödeme yöntemlerinde (USDT, LTC, XMR, harici ödeme vb.) +30 TL ek komisyon uygulanmaktadır.
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input id="payCopyUser" placeholder="Kullanıcı adınız" style="margin:0;width:155px;padding:7px 10px;font-size:12px">
+          <button class="btn ghost sm" onclick='copyPayValue(document.getElementById("payCopyUser").value.trim(), this)'>Kullanıcı Adını Kopyala</button>
+          <a href="#sohbet" class="btn green sm">Destek / Sohbete Git</a>
+        </div>
+      </div>
+      <div id="paymentMethodsGrid" class="grid-2" style="gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- Hesap & Lisans Durumu Sorgulama -->
+  <section id="sorgula">
+    <div class="sec-head">
+      <div>
+        <h2>Hesap ve Lisans Kodu Durumu Sorgula</h2>
+        <p>Kalan sürenizi, veri kotanızı, mod izinlerinizi veya olası ban/timeout nedeninizi tarayıcıdan anında kontrol edin.</p>
+      </div>
+    </div>
+
+    <div class="editorial-banner">
+      <img src="/assets/photo-workspace.jpg" alt="Tek Dosya Windows İstemcisi Donanım Mimarisi" loading="lazy">
+      <div class="editorial-banner-content">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:2px">KURULUMSUZ MİMARİ</span>
+          <h3>Tek Dosya, Gömülü Sürücü, Sıfır Bağımlılık</h3>
+          <p><code>wintun.dll</code> doğrudan <code>SSHPass.exe</code> içine gömülüdür. Ne arşiv açma ne de ek araç kurulumu gerekir; indirip doğrudan çalıştırın.</p>
+        </div>
+        <span class="tag green">Windows 10 / 11 x64</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button id="chkTabAcct" class="btn sm" onclick="switchChkTab('account')">Hesap Bilgileri İle</button>
+          <button id="chkTabLic" class="btn ghost sm" onclick="switchChkTab('license')">Lisans Kodu (KEY) İle</button>
+        </div>
+        <div id="chkErr" class="err"></div>
+        <div id="chkAcctFields">
+          <label>Kullanıcı Adı</label>
+          <input id="chkUser" placeholder="Kullanıcı adınız">
+          <label>Şifre</label>
+          <input id="chkPass" type="password" placeholder="Şifreniz" onkeydown="if(event.key==='Enter') submitAccountCheck()">
+        </div>
+        <div id="chkLicFields" class="hidden">
+          <label>Lisans Kodu (KEY)</label>
+          <input id="chkCode" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase" onkeydown="if(event.key==='Enter') submitAccountCheck()">
+        </div>
+        <button class="btn green" style="width:100%" onclick="submitAccountCheck()">Durumu Sorgula</button>
+      </div>
+
+      <div class="card" id="chkResultCard">
+        <span class="tag info" style="margin-bottom:8px">SORGULAMA SONUCU</span>
+        <div id="chkResultBody" style="color:var(--muted);font-size:13px">
+          Soldaki alandan kullanıcı adı/şifre veya lisans kodu girerek durumunuzu görebilirsiniz.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sik Sorulan Sorular (SSS) -->
+  <section id="sss">
+    <div class="sec-head">
+      <div>
+        <h2>Sık Sorulan Sorular (SSS)</h2>
+        <p>Kurulum, cihaz kilidi, ödeme ve kullanım kuralları hakkında en çok merak edilenler.</p>
+      </div>
+      <input id="faqSearchInp" placeholder="Sorularda ara..." style="width:230px;margin:0;padding:8px 11px" oninput="filterFaqList()">
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>TUN Modu ile Proxy Modu arasındaki fark nedir?</span><span class="chev">&#9660;</span></button>
+        <div class="faq-a">Yönetici yetkisiyle açıldığında <strong>TUN Modu</strong> sanal Wintun ağ adaptörü üzerinden bilgisayardaki tüm uygulamaları ve oyunları tünele alır. Yönetici yetkisi olmayan bilgisayarlarda <strong>Proxy Modu</strong> tarayıcılar ve sistem proxy destekli uygulamalar için otomatik yerel port üzerinden çalışır.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>HWID Cihaz Kilidi nedir ve bilgisayar değiştirirsem ne yapmalıyım?</span><span class="chev">&#9660;</span></button>
+        <div class="faq-a">HWID kilidi hesabınızı tek bilgisayara bağlar. Farklı bir cihazdan giriş denenirse hesap banlanmaz, güvenlik amacıyla <strong>1 saat timeout</strong> uygulanır. Bilgisayar değiştirdiyseniz mevcut süreniz ve kotanız korunarak <strong>Reset HWID (50 TL)</strong> hizmeti veya canlı destek üzerinden cihaz kilidinizi sıfırlatabilirsiniz.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Aynı hesabı iki bilgisayarda aynı anda kullanabilir miyim?</span><span class="chev">&#9660;</span></button>
+        <div class="faq-a">Hayır. Aynı hesap bilgileriyle aynı anda iki farklı bilgisayardan giriş tespit edildiğinde oturum anında kapatılır, hesaba <strong>kalıcı (sınırsız) ban</strong> uygulanır ve bu ihlal durumunda <strong>ücret iadesi yapılmaz</strong>. Aynı bilgisayarda bağlantıyı kapatıp açmak ban oluşturmaz.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Ödeme yöntemleri ve komisyon farkı nasıl işler?</span><span class="chev">&#9660;</span></button>
+        <div class="faq-a"><strong>Papara</strong> ile yapılan işlemlerde ek komisyon alınmaz. Papara dışındaki tüm ödeme yöntemlerinde (USDT, LTC, XMR veya harici ödeme bağlantısı) <strong>+30 TL ek komisyon</strong> uygulanır. İşlem açıklamasına yalnızca kullanıcı adınızı yazmanız ve ardından canlı sohbetten bilgi vermeniz yeterlidir.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Windows SmartScreen veya WebView2 uyarısı alırsam ne yapmalıyım?</span><span class="chev">&#9660;</span></button>
+        <div class="faq-a">Windows SmartScreen uyarısı çıktığında <em>"Ek Bilgi &rarr; Yine de çalıştır"</em> seçeneğiyle devam edebilirsiniz. Arayüz Windows 10/11'de yerleşik bulunan <strong>Microsoft Edge WebView2</strong> ile çalışır; eksik sistemlerde Microsoft'un resmi WebView2 çalışma zamanını kurmak yeterlidir.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canli Satin Alma Sohbeti -->
+  <section id="sohbet">
+    <div class="sec-head">
+      <div>
+        <h2>Canlı Satın Alma &amp; Destek Sohbeti</h2>
+        <p>Doğrudan sistem yöneticisi ile canlı sohbet edin. Mesajlar Admin paneline anlık düşer.</p>
+      </div>
+    </div>
+
+    <div class="chat-shell">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="tag green" style="margin-bottom:10px">ADIM ADIM SATIN ALMA</span>
+          <h3>Nasıl Satın Alınır?</h3>
+          <ul class="rule-list" style="margin-top:12px">
+            <li><strong>1. Planınızı Seçin</strong><span>Sağdaki sohbet formunda ilgilendiğiniz planı ve adınızı/rumuzunuzu girerek sohbeti başlatın.</span></li>
+            <li><strong>2. Ödeme Yapın</strong><span>Admin size canlı sohbet üzerinden ödeme bilgilerini iletir. <strong>Not: Papara dışındaki tüm yöntemlerde +30 TL ek komisyon uygulanır.</strong></span></li>
+            <li><strong>3. Lisans Kodunu Kullanın</strong><span>Ödeme onaylandıktan sonra sohbetten gelen Lisans Kodunu <code>SSHPass.exe</code> &rarr; <strong>Lisans</strong> kısmına girip bağlanın.</span></li>
+          </ul>
+        </div>
+        <div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--panel2);border:1px solid var(--border);font-size:12px;color:var(--muted)">
+          <strong style="color:#fff;display:block;margin-bottom:3px">Bilgi:</strong>
+          Lisans kodu (KEY) ile kayıt olduğunuzda cihaz güvenliğiniz için hesabınıza otomatik <strong>HWID Kilidi</strong> tanımlanır.
+        </div>
+      </div>
+
+      <div class="chat-box">
+        <div class="chat-head">
+          <div>
+            <strong style="font-size:14px;display:block">Yönetici ile Canlı Satın Alma Sohbeti</strong>
+            <span id="chatSub" style="font-size:11px;color:var(--muted)">Ödeme bilgileri &amp; lisans teslimatı</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button id="btnChatSound" type="button" class="btn ghost sm" onclick="toggleVisitorSound()" title="Mesaj bildirim sesi">Ses: Açık</button>
+            <button id="btnResetChat" class="btn ghost sm hidden" onclick="resetChatSession()">Yeni Sohbet</button>
+          </div>
+        </div>
+
+        <div id="chatStartWrap" class="chat-form" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div id="startErr" class="err"></div>
+          <div class="row-2">
+            <div>
+              <label>Adınız veya Rumuz</label>
+              <input id="vName" placeholder="Örn: Ahmet K." maxlength="60">
+            </div>
+            <div>
+              <label>İletişim (Opsiyonel: Telegram / Discord)</label>
+              <input id="vContact" placeholder="Örn: @kullanıcı" maxlength="80">
+            </div>
+          </div>
+          <label>Satın Almak İstediğiniz Plan</label>
+          <select id="vPlan" onchange="onPlanSelectChange()">
+            <option value="">Henüz karar vermedim / Bilgi almak istiyorum</option>
+          </select>
+          <div id="webCouponStartWrap" class="coupon-box-web">
+            <label style="margin:0 0 6px;color:#7dd3fc">İndirim Kuponu Kodu (Varsa)</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="vCouponInp" placeholder="Örn: SSHPASS20" style="margin:0;flex:1;text-transform:uppercase" onkeydown="if(event.key==='Enter'){event.preventDefault();previewWebCoupon('start');}">
+              <button type="button" class="btn sm" onclick="previewWebCoupon('start')">Uygula</button>
+            </div>
+            <div id="vCouponPrev" class="coupon-prev-web hidden"></div>
+          </div>
+          <label>Mesajınız</label>
+          <div id="selPlanChip" class="hidden" style="margin-bottom:6px;display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;border-radius:6px;padding:3px 9px;font-size:11.5px"></div>
+          <textarea id="vFirstMsg" rows="3" placeholder="Merhaba, paket satın almak veya destek almak istiyorum..."></textarea>
+          <button class="btn green" style="width:100%" onclick="startChat()">Canlı Sohbeti Başlat</button>
+        </div>
+
+        <div id="chatActiveWrap" class="hidden" style="display:flex;flex-direction:column;flex:1">
+          <div id="chatMsgs" class="chat-body"></div>
+          <div class="chat-form">
+            <div id="sendErr" class="err"></div>
+            <div id="webCouponMidWrap" class="coupon-box-web" style="padding:8px 10px;margin-bottom:8px">
+              <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center">
+                <select id="webMidPlanSel" style="margin:0;padding:7px 9px;font-size:12px" onchange="onWebMidChanged()"><option value="">Paket Seçin...</option></select>
+                <input id="webMidCouponInp" placeholder="KUPON KODU" style="margin:0;padding:7px 9px;font-size:12px;text-transform:uppercase" onkeydown="if(event.key==='Enter'){event.preventDefault();previewWebCoupon('mid');}">
+                <button type="button" class="btn sm" onclick="previewWebCoupon('mid')">Uygula</button>
+              </div>
+              <div id="webMidCouponPrev" class="coupon-prev-web hidden"></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end">
+              <textarea id="chatInput" rows="2" style="margin:0;flex:1" placeholder="Mesajınızı yazın... (Göndermek için Enter)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMessage();}"></textarea>
+              <button id="btnSendMsg" class="btn green" style="height:52px" onclick="sendChatMessage()">Gönder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="mirrorsBar" class="mirrors-bar">
+    <span style="font-size:12px;color:var(--muted);font-weight:600">Aktif Erişim Adresleri (Kesintisiz Yedekleme)</span>
+    <div id="mirrorsChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+  <footer>
+    <span>&copy; 2026 SSH Pass &mdash; <span id="footDomain">sshpass</span></span>
+    <span>Yüksek Hızlı Güvenli Tünel &bull; Akıllı Yük Dengeleme &bull; Canlı Destek</span>
+  </footer>
+</div>
+
+<button id="btnBackTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı Çık">&#8593;</button>
+<button class="fab-chat" onclick="document.getElementById('sohbet').scrollIntoView({behavior:'smooth'})">
+  &#128172; Canlı Destek &amp; Satın Al
+</button>
+<div id="webToastStack" class="web-toast-stack"></div>
+
+<script>
+const STORAGE_KEY = 'pass_is_a_dev_chat_v1';
+const BASE_DOC_TITLE = document.title;
+let plansCache = [];
+let lastPlansSig = '';
+let planFilterMode = 'all';
+let chkMode = 'account';
+let chatSess = null; // { chat_id, visitor_token }
+let pollTimer = null;
+let lastMsgCount = -1;
+let lastAdminMsgCount = -1;
+let unreadAdminMsgs = 0;
+let visitorSoundOn = true;
+try { visitorSoundOn = localStorage.getItem('sshpass_chat_sound') !== '0'; } catch (_) {}
+
+function showWebToast(msg) {
+  const st = document.getElementById('webToastStack');
+  if (!st) return;
+  const el = document.createElement('div');
+  el.className = 'web-toast';
+  el.textContent = msg;
+  st.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 2500);
+}
+
+function toggleMobileMenu() {
+  const d = document.getElementById('mobileDrawer');
+  if (d) d.classList.toggle('hidden');
+}
+function closeMobileMenu() {
+  const d = document.getElementById('mobileDrawer');
+  if (d) d.classList.add('hidden');
+}
+
+function switchGuideTab(tab) {
+  ['tun', 'proxy', 'license'].forEach(k => {
+    const cap = k === 'tun' ? 'Tun' : (k === 'proxy' ? 'Proxy' : 'Lic');
+    const p = document.getElementById('guidePane' + cap);
+    const b = document.getElementById('gtBtn' + cap);
+    if (p) p.classList.toggle('hidden', k !== tab);
+    if (b) b.className = (k === tab) ? (k === 'tun' ? 'btn green sm' : k === 'proxy' ? 'btn sm' : 'btn purple sm') : 'btn ghost sm';
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn && btn.closest('.faq-item');
+  if (item) item.classList.toggle('open');
+}
+
+function updateVisitorSoundBtn() {
+  const b = document.getElementById('btnChatSound');
+  if (!b) return;
+  b.textContent = visitorSoundOn ? 'Ses: Açık' : 'Ses: Kapalı';
+}
+function toggleVisitorSound() {
+  visitorSoundOn = !visitorSoundOn;
+  try { localStorage.setItem('sshpass_chat_sound', visitorSoundOn ? '1' : '0'); } catch (_) {}
+  updateVisitorSoundBtn();
+  if (visitorSoundOn) playVisitorBeep();
+}
+function playVisitorBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.23);
+    setTimeout(() => ctx.close().catch(() => {}), 320);
+  } catch (_) {}
+}
+function clearUnreadTitle() {
+  unreadAdminMsgs = 0;
+  document.title = BASE_DOC_TITLE;
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtTime(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+}
+function fmtBytes(b) {
+  if (!b || b <= 0) return '0 MB';
+  const gb = b / (1024 * 1024 * 1024);
+  return gb >= 1 ? gb.toFixed(2) + ' GB' : (b / (1024 * 1024)).toFixed(1) + ' MB';
+}
+function fmtRem(iso) {
+  const diff = new Date(iso).getTime() - Date.now();
+  if (diff <= 0) return 'Doldu';
+  const mins = Math.floor(diff / 60000);
+  const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+  if (d > 0) return `${d} gün ${h} saat ${m} dk`;
+  if (h > 0) return `${h} saat ${m} dk`;
+  return `${Math.max(1, m)} dk`;
+}
+
+const API_MIRRORS = ['https://sshpass.up.railway.app', 'https://sshpass.onrender.com'];
+const IS_STATIC_HOST = /\.github\.io$/i.test(location.hostname) || location.protocol === 'file:';
+let activeApiBase = IS_STATIC_HOST ? API_MIRRORS[0] : '';
+async function apiFetch(path, opts) {
+  if (!IS_STATIC_HOST) return fetch(path, opts);
+  const order = [activeApiBase].concat(API_MIRRORS.filter(x => x !== activeApiBase));
+  let lastErr;
+  for (const base of order) {
+    try {
+      const r = await fetch(base + path, opts);
+      if (r.ok || r.status < 500) {
+        activeApiBase = base;
+        const dl = document.getElementById('btnDlExe');
+        if (dl) dl.href = base + '/download/SSHPass.exe';
+        return r;
+      }
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('API erişilemedi');
+}
+
+async function loadStatus() {
+  try {
+    const res = await apiFetch('/api/public/status', { cache: 'no-store' });
+    if (!res.ok) return;
+    const st = await res.json();
+    const pill = document.getElementById('infraPill');
+    const txt = document.getElementById('infraText');
+    const dot = pill.querySelector('.dot');
+    if (st.emergency_lockdown) {
+      pill.style.borderColor = 'rgba(239,68,68,0.5)';
+      pill.style.color = '#fca5a5';
+      pill.style.background = 'rgba(239,68,68,0.14)';
+      dot.style.background = '#ef4444';
+      dot.style.boxShadow = '0 0 10px #ef4444';
+      txt.textContent = 'Acil Kilit Modu Aktif • Bağlantılar geçici olarak durduruldu';
+    } else if (st.maintenance_active) {
+      pill.style.borderColor = 'rgba(245,158,11,0.45)';
+      pill.style.color = '#fde68a';
+      pill.style.background = 'rgba(245,158,11,0.14)';
+      dot.style.background = '#f59e0b';
+      dot.style.boxShadow = '0 0 10px #f59e0b';
+      txt.textContent = 'Bakım Modu Aktif • ' + (st.maintenance_message || 'Kısa süre sonra tekrar deneyin');
+    } else {
+      pill.style.borderColor = 'rgba(16,185,129,0.3)';
+      pill.style.color = '#6ee7b7';
+      pill.style.background = 'rgba(16,185,129,0.12)';
+      dot.style.background = '#10b981';
+      dot.style.boxShadow = '0 0 10px #10b981';
+      const exitStr = st.exit_nodes_ready ? 'Çıkış Düğümü Hazır' : 'Kontrol Ediliyor';
+      const bannerNote = st.client_banner_text ? (' • ' + st.client_banner_text) : '';
+      txt.textContent = `Altyapı Durumu: Çevrimiçi • ${exitStr} • v${st.client_version || '1.3.0'}${bannerNote}`;
+    }
+
+    const dlSec = document.getElementById('indir');
+    if (dlSec && st.allow_web_downloads === false) {
+      document.getElementById('dlVerBadge').textContent = 'Yönetici Tarafından Kapalı';
+      document.getElementById('btnDlExe').style.pointerEvents = 'none';
+      document.getElementById('btnDlExe').style.opacity = '0.45';
+    } else if (dlSec) {
+      document.getElementById('btnDlExe').style.pointerEvents = '';
+      document.getElementById('btnDlExe').style.opacity = '';
+    }
+    const sorgSec = document.getElementById('sorgula');
+    if (sorgSec) sorgSec.classList.toggle('hidden', st.allow_web_account_checker === false);
+    const sohSec = document.getElementById('sohbet');
+    if (sohSec) sohSec.classList.toggle('hidden', st.allow_web_chat === false);
+    const fabChat = document.querySelector('.fab-chat');
+    if (fabChat) fabChat.classList.toggle('hidden', st.allow_web_chat === false);
+    const commBox = document.getElementById('commissionBannerBox');
+    if (commBox) {
+      commBox.classList.toggle('hidden', st.show_commission_note === false);
+      if (st.commission_note_text) commBox.textContent = 'Önemli Komisyon Bilgisi: ' + st.commission_note_text;
+    }
+    const csWrap = document.getElementById('webCouponStartWrap');
+    if (csWrap) csWrap.classList.toggle('hidden', st.allow_coupons === false);
+    const cmWrap = document.getElementById('webCouponMidWrap');
+    if (cmWrap) cmWrap.classList.toggle('hidden', st.allow_coupons === false);
+
+    const verEl = document.getElementById('dlVerBadge');
+    const metaEl = document.getElementById('dlMeta');
+    const shaEl = document.getElementById('dlSha');
+    if (st.download_ready) {
+      verEl.textContent = `v${st.client_version || '1.3.0'} İndirmeye Hazır`;
+      metaEl.textContent = `v${st.client_version || '1.3.0'} • ${fmtBytes(st.client_size_bytes)}`;
+      shaEl.textContent = st.client_sha256 || '-';
+    } else {
+      verEl.textContent = 'Hazırlanıyor';
+      metaEl.textContent = 'İstemci dosyası sunucuya yükleniyor...';
+    }
+    renderTopPromoBanner(st);
+    renderPaymentMethods(st);
+    const domList = Array.isArray(st.site_domains) && st.site_domains.length > 0 ? st.site_domains : (st.gateway ? [st.gateway] : []);
+    if (domList.length > 0) {
+      const primaryDom = domList[0];
+      const bd = document.getElementById('brandDomain');
+      if (bd) bd.innerHTML = esc(primaryDom) + ' &middot; Encrypted Tunnel Engine';
+      const fd = document.getElementById('footDomain');
+      if (fd) {
+        fd.innerHTML = domList.map(d => {
+          const safe = esc(d);
+          return `<a href="https://${safe}/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,0.28)">${safe}</a>`;
+        }).join(' &bull; ');
+      }
+      renderMirrorsBar(domList);
+    }
+  } catch (_) {}
+}
+
+let _topPromoTimerInt = null;
+function fmtTopBannerLeft(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return d > 0 ? `${d}g ${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+function renderTopPromoBanner(st) {
+  const el = document.getElementById('topPromoBanner');
+  if (!el) return;
+  if (_topPromoTimerInt) { clearInterval(_topPromoTimerInt); _topPromoTimerInt = null; }
+  const text = String(st.top_banner_text || '').trim();
+  if (!st.top_banner_enabled || !text) {
+    el.className = 'top-promo hidden';
+    el.innerHTML = '';
+    return;
+  }
+  const expStr = String(st.top_banner_expires_at || '').trim();
+  let expMs = 0;
+  if (expStr) {
+    const parsed = new Date(expStr).getTime();
+    if (!isNaN(parsed)) {
+      if (parsed <= Date.now()) {
+        el.className = 'top-promo hidden';
+        el.innerHTML = '';
+        return;
+      }
+      expMs = parsed;
+    }
+  }
+  const tone = ['emerald','amber','rose','zinc'].includes(st.top_banner_tone) ? st.top_banner_tone : 'emerald';
+  const badge = String(st.top_banner_badge || '').trim();
+  const linkLabel = String(st.top_banner_link_label || '').trim();
+  const linkUrlRaw = String(st.top_banner_link_url || '').trim();
+  const safeUrl = (linkUrlRaw.startsWith('#') || linkUrlRaw.startsWith('/') || linkUrlRaw.startsWith('https://') || linkUrlRaw.startsWith('http://')) ? linkUrlRaw : '';
+  const isExt = safeUrl.startsWith('https://') || safeUrl.startsWith('http://');
+  el.className = 'top-promo tone-' + tone;
+  el.innerHTML =
+    (badge ? `<span class="top-promo-badge">${esc(badge)}</span>` : '') +
+    `<span style="font-weight:600">${esc(text)}</span>` +
+    (expMs ? `<span id="topPromoCountdown" class="top-promo-timer">${fmtTopBannerLeft(expMs - Date.now())}</span>` : '') +
+    (linkLabel && safeUrl ? `<a class="top-promo-link" href="${esc(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(linkLabel)} &rarr;</a>` : '');
+  if (expMs) {
+    _topPromoTimerInt = setInterval(() => {
+      const rem = expMs - Date.now();
+      if (rem <= 0) {
+        clearInterval(_topPromoTimerInt); _topPromoTimerInt = null;
+        el.className = 'top-promo hidden'; el.innerHTML = '';
+        return;
+      }
+      const cd = document.getElementById('topPromoCountdown');
+      if (cd) cd.textContent = fmtTopBannerLeft(rem);
+    }, 1000);
+  }
+}
+
+function copyPayValue(val, btn) {
+  if (!val || val === '-') return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).catch(() => {});
+  }
+  showWebToast('Panoya kopyalandı!');
+  const old = btn.textContent;
+  btn.textContent = 'Kopyalandı';
+  setTimeout(() => { btn.textContent = old; }, 1200);
+}
+
+function renderPaymentMethods(st) {
+  const box = document.getElementById('paymentBox');
+  const grid = document.getElementById('paymentMethodsGrid');
+  if (!box || !grid) return;
+  const items = [];
+  if (st.papara_no) {
+    items.push(`<div class="card" style="padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px">
+        <div><span class="tag purple">PAPARA</span> <span class="tag green">Komisyonsuz</span></div>
+        <button class="btn ghost sm" onclick='copyPayValue(${JSON.stringify(st.papara_no)}, this)'>Kopyala</button>
+      </div>
+      <div style="font-size:15px;font-weight:700;font-family:monospace;color:#fff">${esc(st.papara_no)}</div>
+      ${st.papara_note ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(st.papara_note)}</div>` : ''}
+    </div>`);
+  }
+  if (st.usdt_address) {
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(st.usdt_address)}`;
+    items.push(`<div class="card" style="padding:14px;display:flex;gap:12px;align-items:center">
+      <img src="${qrSrc}" alt="USDT QR" style="width:76px;height:76px;border-radius:8px;background:#fff;padding:4px;flex-shrink:0" onerror="this.style.display='none'">
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap">
+          <div><span class="tag green">USDT ${st.usdt_network ? '(' + esc(st.usdt_network) + ')' : ''}</span> <span class="tag amber">+30 TL Komisyon</span></div>
+          <button class="btn ghost sm" onclick='copyPayValue(${JSON.stringify(st.usdt_address)}, this)'>Kopyala</button>
+        </div>
+        <div style="font-size:12px;font-weight:700;font-family:monospace;word-break:break-all;color:#fff">${esc(st.usdt_address)}</div>
+        ${st.usdt_note ? `<div style="font-size:11.5px;color:var(--muted);margin-top:4px">${esc(st.usdt_note)}</div>` : ''}
+      </div>
+    </div>`);
+  }
+  if (st.ltc_address || st.xmr_address) {
+    let coins = '<div style="margin-bottom:6px"><span class="tag amber">+30 TL Ek Komisyon</span></div>';
+    if (st.ltc_address) {
+      coins += `<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag blue">Litecoin (LTC)</span><button class="btn ghost sm" onclick='copyPayValue(${JSON.stringify(st.ltc_address)}, this)'>Kopyala</button></div><div style="font-size:12px;font-family:monospace;word-break:break-all;color:#fff;margin-top:3px">${esc(st.ltc_address)}</div></div>`;
+    }
+    if (st.xmr_address) {
+      coins += `<div><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag amber">Monero (XMR)</span><button class="btn ghost sm" onclick='copyPayValue(${JSON.stringify(st.xmr_address)}, this)'>Kopyala</button></div><div style="font-size:12px;font-family:monospace;word-break:break-all;color:#fff;margin-top:3px">${esc(st.xmr_address)}</div></div>`;
+    }
+    if (st.crypto_note) {
+      coins += `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(st.crypto_note)}</div>`;
+    }
+    items.push(`<div class="card" style="padding:14px">${coins}</div>`);
+  }
+  if (st.external_pay_url) {
+    const lbl = st.external_pay_label || 'Harici Ödeme / Mağaza';
+    items.push(`<div class="card" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+      <div>
+        <div><span class="tag info">HARİCİ ÖDEME LİNKİ</span> <span class="tag amber">+30 TL Komisyon</span></div>
+        <div style="font-size:14px;font-weight:700;margin-top:6px;color:#fff">${esc(lbl)}</div>
+        ${st.external_pay_note ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(st.external_pay_note)}</div>` : ''}
+      </div>
+      <a href="${esc(st.external_pay_url)}" target="_blank" rel="noopener noreferrer" class="btn purple sm" style="align-self:flex-start">Ödeme Sayfasına Git</a>
+    </div>`);
+  }
+
+  if (items.length === 0) {
+    box.classList.add('hidden');
+    grid.innerHTML = '';
+  } else {
+    box.classList.remove('hidden');
+    grid.innerHTML = items.join('');
+  }
+}
+
+function switchChkTab(mode) {
+  chkMode = mode;
+  document.getElementById('chkAcctFields').classList.toggle('hidden', mode !== 'account');
+  document.getElementById('chkLicFields').classList.toggle('hidden', mode !== 'license');
+  document.getElementById('chkTabAcct').className = mode === 'account' ? 'btn sm' : 'btn ghost sm';
+  document.getElementById('chkTabLic').className = mode === 'license' ? 'btn purple sm' : 'btn ghost sm';
+  document.getElementById('chkErr').textContent = '';
+}
+
+async function submitAccountCheck() {
+  const errEl = document.getElementById('chkErr');
+  const bodyEl = document.getElementById('chkResultBody');
+  errEl.textContent = '';
+  const payload = chkMode === 'license'
+    ? { license_code: document.getElementById('chkCode').value.trim() }
+    : { username: document.getElementById('chkUser').value.trim(), password: document.getElementById('chkPass').value };
+  try {
+    const res = await apiFetch('/api/public/account-status', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Sorgulama başarısız');
+    if (data.kind === 'license') {
+      bodyEl.innerHTML = `
+        <ul class="plan-specs" style="margin:6px 0 0">
+          <li><span>Lisans Kodu</span><strong>${esc(data.license_code)}</strong></li>
+          <li><span>Bağlı Plan</span><strong>${esc(data.plan_name || '-')}</strong></li>
+          <li><span>Durum</span><strong>${data.license_redeemed ? '<span class="tag red">Kullanılmış</span>' : '<span class="tag green">Aktif / Kullanılabilir</span>'}</strong></li>
+        </ul>`;
+      return;
+    }
+    const statusBadge = data.banned
+      ? `<span class="tag red">BANLI (${esc(data.ban_reason || '-')})</span>`
+      : data.timed_out
+        ? `<span class="tag amber">TIMEOUT (${fmtRem(data.timeout_until)} - ${esc(data.timeout_reason || '-')})</span>`
+        : data.plan_expired
+          ? `<span class="tag amber">Plan Süresi Dolmuş</span>`
+          : `<span class="tag green">Aktif</span>`;
+    const expStr = (data.plan_expires_at && !data.plan_expires_at.startsWith('0001')) ? fmtRem(data.plan_expires_at) : 'Süresiz';
+    const limStr = data.data_limit_bytes > 0 ? `${fmtBytes(data.used_bytes)} / ${fmtBytes(data.data_limit_bytes)}` : `${fmtBytes(data.used_bytes)} / Sınırsız`;
+    const spdStr = data.speed_limit_mbps > 0 ? `${data.speed_limit_mbps} Mbps` : 'Sınırsız';
+    const modeStr = (data.allow_proxy && data.allow_tun) ? 'TUN + Proxy' : (data.allow_tun ? 'Yalnızca TUN' : 'Yalnızca Proxy');
+    const checkedUser = document.getElementById('chkUser').value.trim();
+    let appealBtn = '';
+    if (data.banned) {
+      appealBtn = `<button class="btn red sm" style="margin-top:12px;width:100%" onclick='openAppealChat(${JSON.stringify(checkedUser)}, "Ban İtirazı", ${JSON.stringify(data.ban_reason || "-")})'>Tek Tıkla Ban İtirazı Talebi Aç</button>`;
+    } else if (data.timed_out) {
+      appealBtn = `<button class="btn amber sm" style="margin-top:12px;width:100%" onclick='openAppealChat(${JSON.stringify(checkedUser)}, "HWID / Timeout İtirazı", ${JSON.stringify(data.timeout_reason || "-")})'>Tek Tıkla HWID / Timeout Talebi Aç</button>`;
+    } else if (data.hwid_locked) {
+      appealBtn = `<button class="btn purple sm" style="margin-top:12px;width:100%" onclick='openAppealChat(${JSON.stringify(checkedUser)}, "HWID Sıfırlama Talebi", "Cihaz kilidi sıfırlama")'>Tek Tıkla HWID Sıfırlama Talebi Aç</button>`;
+    }
+    bodyEl.innerHTML = `
+      <ul class="plan-specs" style="margin:6px 0 0">
+        <li><span>Hesap Durumu</span><strong>${statusBadge}</strong></li>
+        <li><span>Aktif Plan</span><strong>${esc(data.plan_name)}</strong></li>
+        <li><span>Kalan Süre</span><strong>${expStr}</strong></li>
+        <li><span>Kullanım / Kota</span><strong>${limStr}</strong></li>
+        <li><span>Hız &amp; Mod</span><strong>${spdStr} &bull; ${modeStr}</strong></li>
+        <li><span>HWID Cihaz Kilidi</span><strong>${data.hwid_locked ? 'Kilitli (Aktif)' : 'Açık'}</strong></li>
+      </ul>${appealBtn}`;
+  } catch (e) { errEl.textContent = e.message; }
+}
+
+function openAppealChat(username, kind, detail) {
+  if (chatSess) resetChatSession();
+  const nEl = document.getElementById('vName');
+  const pEl = document.getElementById('vPlan');
+  const mEl = document.getElementById('vFirstMsg');
+  if (nEl && username) nEl.value = username;
+  if (pEl) pEl.selectedIndex = 0;
+  if (mEl) {
+    mEl.value = `Merhaba, "${username}" kullanıcısı için ${kind} açmak istiyorum.\nDurum Detayı: ${detail}`;
+  }
+  document.getElementById('sohbet').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => { if (mEl) mEl.focus(); }, 450);
+}
+
+async function loadPlans() {
+  try {
+    const res = await apiFetch('/api/public/plans', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Planlar alınamadı');
+    const data = await res.json();
+    const sig = JSON.stringify(data || []);
+    if (sig === lastPlansSig) return;
+    lastPlansSig = sig;
+    plansCache = data || [];
+    renderPlans(plansCache);
+    populatePlanSelect(plansCache);
+  } catch (e) {
+    if (!lastPlansSig) {
+      document.getElementById('plansGrid').innerHTML = '<div class="card">Planlar şu an yüklenemedi, lütfen canlı sohbetten bilgi alın.</div>';
+    }
+  }
+}
+
+function setPlanFilter(mode, btn) {
+  planFilterMode = mode;
+  document.querySelectorAll('.plan-filters button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPlans(plansCache);
+}
+
+function renderPlans(plans) {
+  if (!plans || !plans.length) {
+    document.getElementById('plansGrid').innerHTML = '<div class="card">Henüz yayınlanmış plan yok.</div>';
+    return;
+  }
+  const isResetPlan = p => p.name.toLowerCase().includes('reset hwid') || (!p.allow_tun && !p.allow_proxy);
+  const filtered = plans.filter(p => {
+    const isR = isResetPlan(p);
+    if (planFilterMode === 'service') return isR;
+    if (planFilterMode === 'tun') return !isR && !!p.allow_tun;
+    if (planFilterMode === 'proxy') return !isR && !!p.allow_proxy && !p.allow_tun;
+    return true;
+  });
+  if (!filtered.length) {
+    document.getElementById('plansGrid').innerHTML = '<div class="card" style="color:var(--muted)">Bu filtrede eşleşen plan bulunamadı.</div>';
+    return;
+  }
+  const hasStrictFeatured = filtered.some(p => !isResetPlan(p) && p.allow_tun && p.data_limit_gb === 0 && p.duration_days >= 30);
+  let fallbackFeaturedId = '';
+  if (!hasStrictFeatured) {
+    const cand = filtered.find(p => !isResetPlan(p) && (p.name.toLowerCase().includes('pro') || p.name.toLowerCase().includes('vip')));
+    if (cand) fallbackFeaturedId = cand.id;
+  }
+  document.getElementById('plansGrid').innerHTML = filtered.map(p => {
+    const isReset = isResetPlan(p);
+    const isFeatured = hasStrictFeatured
+      ? (!isReset && p.allow_tun && p.data_limit_gb === 0 && p.duration_days >= 30)
+      : (p.id === fallbackFeaturedId);
+    const dur = p.duration_days > 0 ? p.duration_days + ' Gün' : 'Süresiz';
+    const quota = p.data_limit_gb > 0 ? p.data_limit_gb + ' GB' : 'Sınırsız';
+    const speed = p.speed_limit_mbps > 0 ? p.speed_limit_mbps + ' Mbps' : 'Sınırsız';
+    const modes = isReset ? 'HİZMET / TEK SEFERLİK' : ((p.allow_proxy && p.allow_tun) ? 'TUN + Proxy' : (p.allow_tun ? 'Yalnızca TUN' : 'Yalnızca Proxy'));
+    const specsHTML = isReset
+      ? `<ul class="plan-specs">
+          <li><span>İşlem Türü</span><strong>HWID Cihaz Kilidi Sıfırlama</strong></li>
+          <li><span>Mevcut Paket</span><strong>Süre &amp; Kota Korunur</strong></li>
+          <li><span>Aktivasyon</span><strong>Lisans Kodu / Admin</strong></li>
+        </ul>`
+      : `<ul class="plan-specs">
+          <li><span>Kullanım Süresi</span><strong>${dur}</strong></li>
+          <li><span>Veri Kotası</span><strong>${quota}</strong></li>
+          <li><span>Hız Limiti</span><strong>${speed}</strong></li>
+        </ul>`;
+    const hasLink = p.purchase_url && (p.purchase_url.startsWith('https://') || p.purchase_url.startsWith('http://'));
+    const actionBtn = hasLink
+      ? `<a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${isFeatured ? 'green' : (isReset ? 'purple' : '')}" style="width:100%">Satın Al (Yönlendir)</a>`
+      : `<button class="btn ${isFeatured ? 'green' : (isReset ? 'purple' : '')}" style="width:100%" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Satın Al / Destek Al</button>`;
+    const origPriceHtml = p.original_price_label ? `<span class="plan-orig-price">${esc(p.original_price_label)}</span>` : '';
+    const promoHtml = p.promo_badge ? `<span class="tag green">${esc(p.promo_badge)}</span>` : '';
+    const promoTimerHtml = p.promo_expires_at ? `<span class="tag amber" data-promo-exp="${esc(p.promo_expires_at)}">⏳</span>` : '';
+    // v1.8.0 daily cost & savings calculation
+    const parsePriceNum = (s) => { const m = String(s || '').replace(/\./g,'').replace(',','.').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+    const curNum = parsePriceNum(p.price_label);
+    const origNum = parsePriceNum(p.original_price_label);
+    const saveBadge = (origNum > curNum && curNum > 0) ? `<span class="tag green">%${Math.round(((origNum - curNum) / origNum) * 100)} Tasarruf</span>` : '';
+    const dailyCostHtml = (!isReset && p.duration_days > 0 && curNum > 0) ? `<span style="display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px">Günlük ~${(curNum / p.duration_days).toFixed(1).replace('.',',')} TL</span>` : '';
+    return `<div class="plan-card ${isFeatured ? 'featured' : ''}">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="tag ${isReset ? 'amber' : (p.allow_tun ? 'green' : 'blue')}">${esc(modes)}</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">${saveBadge}${promoHtml}${promoTimerHtml}${isFeatured ? '<span class="tag purple">EN ÇOK TERCİH EDİLEN</span>' : ''}</div>
+        </div>
+        <h3 style="margin:12px 0 4px;font-size:18px">${esc(p.name)}</h3>
+        <div class="plan-price">${origPriceHtml}<span>${esc(p.price_label || 'Özel Fiyat')}</span>${dailyCostHtml}</div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted);min-height:36px">${esc(p.description || '')}</p>
+        ${specsHTML}
+      </div>
+      ${actionBtn}
+    </div>`;
+  }).join('');
+  renderPlanComparison(filtered);
+}
+
+function renderPlanComparison(plans) {
+  const wrap = document.getElementById('planCompareWrap');
+  if (!wrap) return;
+  const regular = (plans || []).filter(p => !isResetPlan(p));
+  if (regular.length < 2) { wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const head = regular.map(p => `<th>${esc(p.name)}<div style="font-size:11px;color:#6ee7b7;font-weight:600">${esc(p.price_label || 'Özel')}</div></th>`).join('');
+  const row = (label, fn) => `<tr><td>${label}</td>${regular.map(p => `<td>${fn(p)}</td>`).join('')}</tr>`;
+  wrap.innerHTML = `<table class="cmp-tbl">
+    <thead><tr><th>Özellik Karşılaştırması</th>${head}</tr></thead>
+    <tbody>
+      ${row('Çalışma Modu', p => (p.allow_proxy && p.allow_tun) ? 'TUN + Proxy' : (p.allow_tun ? 'TUN' : 'Proxy'))}
+      ${row('Kullanım Süresi', p => p.duration_days > 0 ? p.duration_days + ' Gün' : 'Süresiz')}
+      ${row('Veri Kotası', p => p.data_limit_gb > 0 ? p.data_limit_gb + ' GB' : 'Sınırsız')}
+      ${row('Hız Limiti', p => p.speed_limit_mbps > 0 ? p.speed_limit_mbps + ' Mbps' : 'Sınırsız')}
+      ${row('Kill-Switch &amp; Split Tunnel', p => p.allow_tun ? '<span style="color:#34d399">&#10003;</span>' : '<span style="color:var(--muted)">&mdash;</span>')}
+    </tbody>
+  </table>`;
+}
+
+function renderMirrorsBar(domList) {
+  const box = document.getElementById('mirrorsChips');
+  if (!box) return;
+  box.innerHTML = (domList || []).map((d, i) => {
+    const safe = esc(d);
+    const badge = i === 0 ? '<span class="tag green" style="padding:1px 5px;font-size:9.5px">ANA</span>' : '<span class="tag blue" style="padding:1px 5px;font-size:9.5px">YEDEK</span>';
+    return `<span class="mirror-chip">${badge}<a href="https://${safe}/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${safe}</a><button type="button" title="Kopyala" onclick='copyPayValue("https://${safe}/", this)'>Kopyala</button></span>`;
+  }).join('');
+}
+
+function filterFaqList() {
+  const q = (document.getElementById('faqSearchInp')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('.faq-list .faq-item').forEach(el => {
+    const txt = (el.textContent || '').toLowerCase();
+    el.classList.toggle('hidden', !!q && !txt.includes(q));
+  });
+}
+
+// === v2.0.0 Mode Advisor & Selected Plan Chip ===
+function showModeAdvice(kind) {
+  const out = document.getElementById('modeAdvisorOut');
+  if (!out) return;
+  if (kind === 'corp') out.innerHTML = 'Öneri: <strong style="color:#93c5fd">Proxy Modu</strong> — Yönetici izni gerektirmez, tarayıcılar otomatik çalışır.';
+  else if (kind === 'all') out.innerHTML = 'Öneri: <strong style="color:#6ee7b7">Wintun TUN Modu</strong> — Sağ Tık &rarr; Yönetici olarak çalıştırarak tüm uygulama ve DNS trafiğini tüneller.';
+  else out.innerHTML = 'Öneri: <strong style="color:#fde68a">Sistem Proxy Modu</strong> — Hafif ve hızlıdır, Chrome/Edge/Firefox için tek tıkla aktif olur.';
+}
+function updateSelPlanChip() {
+  const sel = document.getElementById('vPlanSel');
+  const chip = document.getElementById('selPlanChip');
+  if (!sel || !chip) return;
+  const txt = sel.value ? (sel.options[sel.selectedIndex]?.text || sel.value) : '';
+  if (!txt) { chip.classList.add('hidden'); chip.innerHTML = ''; return; }
+  chip.classList.remove('hidden');
+  chip.innerHTML = `Seçili Paket: <strong>${esc(txt)}</strong> <button type="button" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:700;padding:0 2px" onclick="document.getElementById('vPlanSel').value='';updateSelPlanChip()">&times;</button>`;
+}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'vPlanSel') updateSelPlanChip(); });
+
+function copyShareLink(btn) {
+  const url = window.location.origin + '/';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  } else {
+    const t = document.createElement('textarea');
+    t.value = url; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(t);
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = 'Bağlantı Kopyalandı ✓';
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  }
+}
+function fmtPromoLeft(iso) {
+  const diff = new Date(iso).getTime() - Date.now();
+  if (!(diff > 0)) return 'Teklif Sona Erdi';
+  const s = Math.floor(diff / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return '⏳ ' + (d > 0 ? d + 'g ' : '') + String(h).padStart(2,'0') + 's ' + String(m).padStart(2,'0') + 'dk ' + String(sec).padStart(2,'0') + 'sn';
+}
+setInterval(() => {
+  document.querySelectorAll('[data-promo-exp]').forEach(el => {
+    el.textContent = fmtPromoLeft(el.getAttribute('data-promo-exp'));
+  });
+}, 1000);
+
+function populatePlanSelect(plans) {
+  const sel = document.getElementById('vPlan');
+  const prevVal = sel.value;
+  const opts = ['<option value="Genel Bilgi / Ödeme" data-plan-id="">Genel Bilgi / Ödeme</option>'].concat(
+    (plans || []).map(p => {
+      const label = `${p.name} (${p.price_label || 'Fiyat sorunuz'})`;
+      return `<option value="${esc(label)}" data-plan-id="${esc(p.id)}">${esc(label)}${p.promo_badge ? ' [' + esc(p.promo_badge) + ']' : ''}</option>`;
+    })
+  );
+  sel.innerHTML = opts.join('');
+  if (prevVal) {
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === prevVal) { sel.selectedIndex = i; break; }
+    }
+  }
+  const midSel = document.getElementById('webMidPlanSel');
+  if (midSel) {
+    const prevMid = midSel.value;
+    midSel.innerHTML = '<option value="">Paket Seçin...</option>' + (plans || []).map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.price_label || '')}</option>`).join('');
+    if (prevMid) midSel.value = prevMid;
+  }
+}
+
+let lastAutoPlanMsg = '';
+
+function buildPlanInquiryMsg(planLabel) {
+  return `Merhaba, "${planLabel}" paketini satın almak istiyorum.`;
+}
+
+function getSelectedStartPlanID() {
+  const sel = document.getElementById('vPlan');
+  if (!sel || sel.selectedIndex <= 0) return '';
+  const opt = sel.options[sel.selectedIndex];
+  return (opt && opt.getAttribute('data-plan-id')) || '';
+}
+
+function onPlanSelectChange() {
+  const sel = document.getElementById('vPlan');
+  const msgEl = document.getElementById('vFirstMsg');
+  if (!sel || !msgEl) return;
+  const val = sel.value;
+  const cur = msgEl.value.trim();
+  if (sel.selectedIndex <= 0) {
+    if (cur === lastAutoPlanMsg) {
+      msgEl.value = '';
+      lastAutoPlanMsg = '';
+    }
+  } else if (!cur || cur === lastAutoPlanMsg) {
+    lastAutoPlanMsg = buildPlanInquiryMsg(val);
+    msgEl.value = lastAutoPlanMsg;
+  }
+  if ((document.getElementById('vCouponInp')?.value || '').trim()) {
+    previewWebCoupon('start');
+  }
+}
+
+function onWebMidChanged() {
+  if ((document.getElementById('webMidCouponInp')?.value || '').trim()) {
+    previewWebCoupon('mid');
+    return;
+  }
+  const pid = document.getElementById('webMidPlanSel')?.value || '';
+  const prevEl = document.getElementById('webMidCouponPrev');
+  if (!prevEl) return;
+  const p = plansCache.find(x => x.id === pid);
+  if (!p) { prevEl.classList.add('hidden'); return; }
+  const orig = p.original_price_label ? `<span style="text-decoration:line-through;color:var(--muted);margin-right:6px">${esc(p.original_price_label)}</span>` : '';
+  prevEl.className = 'coupon-prev-web';
+  prevEl.innerHTML = `<strong>Seçilen Paket:</strong> ${esc(p.name)} &bull; ${orig}<strong style="color:#6ee7b7">${esc(p.price_label || '-')}</strong>`;
+}
+
+async function previewWebCoupon(mode) {
+  const planId = mode === 'start' ? getSelectedStartPlanID() : (document.getElementById('webMidPlanSel')?.value || '');
+  const codeEl = document.getElementById(mode === 'start' ? 'vCouponInp' : 'webMidCouponInp');
+  const prevEl = document.getElementById(mode === 'start' ? 'vCouponPrev' : 'webMidCouponPrev');
+  if (!codeEl || !prevEl) return;
+  const code = codeEl.value.trim().toUpperCase();
+  codeEl.value = code;
+  if (!code) {
+    if (mode === 'mid') onWebMidChanged();
+    else prevEl.classList.add('hidden');
+    return;
+  }
+  prevEl.className = 'coupon-prev-web';
+  prevEl.textContent = 'Kupon doğrulanıyor...';
+  try {
+    const res = await apiFetch('/api/public/coupon/preview', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, plan_id: planId })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.valid || !data.card) throw new Error(data.error || data.message || 'Geçersiz kupon kodu');
+    const c = data.card;
+    prevEl.className = 'coupon-prev-web';
+    prevEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>${esc(c.plan_name)}</strong><span class="tag green">${esc(c.coupon_code)} (-%${c.discount_percent})</span></div>
+      <div style="margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Normal Ücret: <span style="text-decoration:line-through;color:var(--muted)">${esc(c.base_price)}</span></span><span>İndirimli Ücret: <strong style="color:#6ee7b7">${esc(c.final_price)}</strong></span></div>`;
+  } catch (e) {
+    prevEl.className = 'coupon-prev-web err';
+    prevEl.textContent = e.message;
+  }
+}
+
+function choosePlan(planId, planLabel) {
+  const sel = document.getElementById('vPlan');
+  for (let i = 0; i < sel.options.length; i++) {
+    if ((planId && sel.options[i].getAttribute('data-plan-id') === planId) || sel.options[i].value === planLabel) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  const midSel = document.getElementById('webMidPlanSel');
+  if (midSel && planId) midSel.value = planId;
+  const nextMsg = buildPlanInquiryMsg(planLabel);
+  const msgEl = document.getElementById('vFirstMsg');
+  if (msgEl) {
+    const cur = msgEl.value.trim();
+    if (!cur || cur === lastAutoPlanMsg) {
+      msgEl.value = nextMsg;
+    }
+  }
+  const chatInp = document.getElementById('chatInput');
+  if (chatSess && chatInp) {
+    const curChat = chatInp.value.trim();
+    if (!curChat || curChat === lastAutoPlanMsg) {
+      chatInp.value = nextMsg;
+    }
+  }
+  lastAutoPlanMsg = nextMsg;
+  if ((document.getElementById('vCouponInp')?.value || '').trim()) previewWebCoupon('start');
+  if (chatSess) onWebMidChanged();
+  document.getElementById('sohbet').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const target = chatSess ? document.getElementById('chatInput') : document.getElementById('vName');
+    if (target) target.focus();
+  }, 450);
+}
+
+function showActiveChatUI(thread) {
+  document.getElementById('chatStartWrap').classList.add('hidden');
+  document.getElementById('chatActiveWrap').classList.remove('hidden');
+  document.getElementById('btnResetChat').classList.remove('hidden');
+  const sub = document.getElementById('chatSub');
+  if (thread) {
+    sub.textContent = `${thread.visitor_name} • ${thread.plan_name || 'Genel'} • ${thread.status === 'closed' ? 'Sohbet Kapatıldı' : 'Çevrimiçi'}`;
+    renderThread(thread);
+  }
+}
+
+function renderOrderCardWeb(card) {
+  if (!card) return '';
+  const cpn = card.coupon_code ? `<span class="tag green">${esc(card.coupon_code)} (-%${card.discount_percent})</span>` : '<span class="tag blue">Kuponsuz</span>';
+  const orig = card.original_price ? `<span style="text-decoration:line-through;color:var(--muted);margin-right:5px">${esc(card.original_price)}</span>` : '';
+  const base = card.discount_percent ? `<span style="text-decoration:line-through;color:var(--muted)">${esc(card.base_price)}</span>` : esc(card.base_price);
+  return `<div class="order-card-web">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:#6ee7b7;margin-bottom:4px"><span>Paket: ${esc(card.plan_name)}</span>${cpn}</div>
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#e2e8f0"><span>Normal: ${orig}${base}</span><span>Çıkan Ücret: <strong style="color:#6ee7b7">${esc(card.final_price)}</strong></span></div>
+  </div>`;
+}
+
+function renderThread(thread) {
+  const box = document.getElementById('chatMsgs');
+  const msgs = thread.messages || [];
+  const adminCount = msgs.filter(m => m.sender === 'admin').length;
+  if (lastAdminMsgCount >= 0 && adminCount > lastAdminMsgCount) {
+    if (visitorSoundOn) playVisitorBeep();
+    if (document.hidden || !document.hasFocus()) {
+      unreadAdminMsgs += (adminCount - lastAdminMsgCount);
+      document.title = `(${unreadAdminMsgs}) Yeni Mesaj — SSH Pass`;
+    }
+  }
+  lastAdminMsgCount = adminCount;
+  const shouldScroll = msgs.length !== lastMsgCount;
+  lastMsgCount = msgs.length;
+  box.innerHTML = msgs.map(m => `
+    <div class="msg-row ${m.sender === 'admin' ? 'admin' : 'visitor'}">
+      <div class="bubble">${esc(m.text)}${m.order_card ? renderOrderCardWeb(m.order_card) : ''}</div>
+      <div class="msg-meta">${m.sender === 'admin' ? 'Yönetici (Admin)' : esc(thread.visitor_name)} &bull; ${fmtTime(m.created_at)}</div>
+    </div>`).join('');
+  if (thread.status === 'closed') {
+    box.innerHTML += `<div style="text-align:center;font-size:12px;color:var(--muted);padding:8px">Bu sohbet yönetici tarafından kapatıldı. Yeni mesaj için "Yeni Sohbet" butonuna basın.</div>`;
+  }
+  document.getElementById('chatInput').disabled = (thread.status === 'closed');
+  document.getElementById('btnSendMsg').disabled = (thread.status === 'closed');
+  if (shouldScroll) box.scrollTop = box.scrollHeight;
+}
+
+async function startChat() {
+  const errEl = document.getElementById('startErr');
+  errEl.textContent = '';
+  const planId = getSelectedStartPlanID();
+  const couponCode = (document.getElementById('vCouponInp')?.value || '').trim().toUpperCase();
+  let firstMsg = document.getElementById('vFirstMsg').value.trim();
+  if (!firstMsg && (planId || couponCode)) firstMsg = 'Seçili paket ve kupon bilgisi ile sohbet başlatıldı.';
+  const payload = {
+    visitor_name: document.getElementById('vName').value.trim(),
+    visitor_contact: document.getElementById('vContact').value.trim(),
+    plan_name: document.getElementById('vPlan').value,
+    plan_id: planId,
+    coupon_code: couponCode,
+    message: firstMsg
+  };
+  if (!payload.visitor_name) { errEl.textContent = 'Lütfen adınızı veya bir rumuz yazın.'; return; }
+  if (!payload.message) { errEl.textContent = 'Lütfen ilk mesajınızı yazın.'; return; }
+  try {
+    const res = await apiFetch('/api/public/chat/start', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Sohbet başlatılamadı');
+    chatSess = { chat_id: data.chat_id, visitor_token: data.visitor_token };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chatSess));
+    showActiveChatUI(data.thread);
+    startChatPoll();
+  } catch (e) { errEl.textContent = e.message; }
+}
+
+async function pollChat() {
+  if (!chatSess || document.hidden) return;
+  try {
+    const res = await apiFetch(`/api/public/chat/${encodeURIComponent(chatSess.chat_id)}?token=${encodeURIComponent(chatSess.visitor_token)}`);
+    if (res.status === 404 || res.status === 401) {
+      resetChatSession();
+      return;
+    }
+    if (!res.ok) return;
+    const thread = await res.json();
+    showActiveChatUI(thread);
+  } catch (_) {}
+}
+
+function startChatPoll() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(pollChat, 2500);
+}
+
+async function sendChatMessage() {
+  if (!chatSess) return;
+  const errEl = document.getElementById('sendErr');
+  errEl.textContent = '';
+  const input = document.getElementById('chatInput');
+  let txt = input.value.trim();
+  const planId = document.getElementById('webMidPlanSel')?.value || '';
+  const couponCode = (document.getElementById('webMidCouponInp')?.value || '').trim().toUpperCase();
+  if (!txt && (planId || couponCode)) txt = 'Seçili paket ve kupon bilgisi iletildi.';
+  if (!txt) return;
+  try {
+    const res = await apiFetch(`/api/public/chat/${encodeURIComponent(chatSess.chat_id)}/message`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitor_token: chatSess.visitor_token, plan_id: planId, coupon_code: couponCode, message: txt })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Mesaj gönderilemedi');
+    input.value = '';
+    if (document.getElementById('webMidCouponInp')) document.getElementById('webMidCouponInp').value = '';
+    if (document.getElementById('webMidPlanSel')) document.getElementById('webMidPlanSel').value = '';
+    const mPrev = document.getElementById('webMidCouponPrev');
+    if (mPrev) mPrev.classList.add('hidden');
+    renderThread(data);
+  } catch (e) { errEl.textContent = e.message; }
+}
+
+function resetChatSession() {
+  localStorage.removeItem(STORAGE_KEY);
+  chatSess = null;
+  lastMsgCount = -1;
+  lastAdminMsgCount = -1;
+  clearUnreadTitle();
+  if (pollTimer) clearInterval(pollTimer);
+  document.getElementById('chatActiveWrap').classList.add('hidden');
+  document.getElementById('btnResetChat').classList.add('hidden');
+  document.getElementById('chatStartWrap').classList.remove('hidden');
+  document.getElementById('chatSub').textContent = 'Ödeme bilgileri & lisans teslimatı';
+}
+
+(function init() {
+  if (IS_STATIC_HOST) {
+    const dl = document.getElementById('btnDlExe');
+    if (dl) dl.href = activeApiBase + '/download/SSHPass.exe';
+  }
+  try {
+    const h = window.location.host || 'sshpass.com.tr';
+    const bd = document.getElementById('brandDomain');
+    const fd = document.getElementById('footDomain');
+    if (bd) bd.innerHTML = esc(h) + ' &middot; Encrypted Tunnel Engine';
+    if (fd) fd.textContent = h;
+  } catch (_) {}
+  loadPlans();
+  loadStatus();
+  setInterval(() => {
+    if (!document.hidden) {
+      loadPlans();
+      loadStatus();
+    }
+  }, 10000);
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.chat_id && parsed.visitor_token) {
+        chatSess = parsed;
+        pollChat();
+        startChatPoll();
+      }
+    }
+  } catch (_) {}
+  updateVisitorSoundBtn();
+  window.addEventListener('focus', clearUnreadTitle);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      clearUnreadTitle();
+      loadPlans();
+      loadStatus();
+      if (chatSess) pollChat();
+    }
+  });
+
+  // Scroll progress bar, back-to-top button, and active nav spy
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const secEls = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScrollUI() {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const prog = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+    const bar = document.getElementById('scrollProg');
+    if (bar) bar.style.width = prog + '%';
+    const btt = document.getElementById('btnBackTop');
+    if (btt) btt.classList.toggle('show', window.scrollY > 420);
+    const navEl = document.querySelector('header, .top-nav, nav');
+    if (navEl) navEl.style.boxShadow = window.scrollY > 24 ? '0 8px 28px rgba(0,0,0,0.35)' : 'none';
+    let activeId = '';
+    const y = window.scrollY + 130;
+    for (const sec of secEls) {
+      if (sec.offsetTop <= y) activeId = '#' + sec.id;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeId));
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+  onScrollUI();
+
+  // Reveal animations via IntersectionObserver
+  try {
+    const targets = document.querySelectorAll('section, .card, .rule-card');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(ent => { if (ent.isIntersecting) { ent.target.classList.add('in'); io.unobserve(ent.target); } });
+      }, { threshold: 0.06 });
+      targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
