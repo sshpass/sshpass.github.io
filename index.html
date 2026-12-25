@@ -231,6 +231,8 @@
   .plan-specs li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
   .plan-specs li:last-child { border-bottom: none; }
   .plan-specs li span { color: var(--muted); }
+  .plan-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .plan-actions .btn { width: 100%; justify-content: center; text-align: center; }
 
   /* Payment Banner */
   .papara-box {
@@ -1497,9 +1499,11 @@ function renderPlans(plans) {
           <li><span>Hız Limiti</span><strong>${speed}</strong></li>
         </ul>`;
     const hasLink = p.purchase_url && (p.purchase_url.startsWith('https://') || p.purchase_url.startsWith('http://'));
+    const primaryBtnClass = isFeatured ? 'green' : (isReset ? 'purple' : '');
+    const supportBtn = `<button type="button" class="btn ${hasLink ? 'ghost' : primaryBtnClass}" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Desteğe Yönlendir</button>`;
     const actionBtn = hasLink
-      ? `<a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${isFeatured ? 'green' : (isReset ? 'purple' : '')}" style="width:100%">Satın Al (Yönlendir)</a>`
-      : `<button class="btn ${isFeatured ? 'green' : (isReset ? 'purple' : '')}" style="width:100%" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Satın Al / Destek Al</button>`;
+      ? `<div class="plan-actions"><a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${primaryBtnClass}">Shopier Güvencesi ile Satın Al</a>${supportBtn}</div>`
+      : `<div class="plan-actions">${supportBtn}</div>`;
     const origPriceHtml = p.original_price_label ? `<span class="plan-orig-price">${esc(p.original_price_label)}</span>` : '';
     const promoHtml = p.promo_badge ? `<span class="tag green">${esc(p.promo_badge)}</span>` : '';
     const promoTimerHtml = p.promo_expires_at ? `<span class="tag amber" data-promo-exp="${esc(p.promo_expires_at)}">⏳</span>` : '';
