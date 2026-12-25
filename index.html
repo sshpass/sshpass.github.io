@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    color-scheme: dark;
     --bg: #09090b;
     --bg2: #0c0c0f;
     --panel: #111113;
@@ -267,6 +268,8 @@
     font-family: inherit; outline: none; margin-bottom: 10px;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  select, select option { background-color: #111113; color: #fafafa; }
+  select { cursor: pointer; }
   label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .err { color: #f87171; font-size: 12px; min-height: 16px; margin-bottom: 6px; }
@@ -393,8 +396,14 @@
   <div class="wrap nav">
     <a href="#" class="brand">
       <div class="brand-badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#fff"/>
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id="nbShield" x1="16" y1="4" x2="16" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+          </defs>
+          <path d="M16 3L26.5 7V17C26.5 22.8 22.1 27 16 29C9.9 27 5.5 22.8 5.5 17V7L16 3Z" fill="url(#nbShield)"/>
+          <path d="M16 6.2L23.5 9.1V16.7C23.5 21 20.3 24.3 16 25.8C11.7 24.3 8.5 21 8.5 16.7V9.1L16 6.2Z" fill="#090d12"/>
+          <circle cx="16" cy="14.5" r="3" fill="#34d399"/>
+          <path d="M14.5 15.8H17.5L18.2 21.8H13.8L14.5 15.8Z" fill="#34d399"/>
         </svg>
       </div>
       <div>
@@ -404,6 +413,7 @@
     </a>
     <div class="nav-links">
       <a href="#mimari">Güvenlik &amp; Mimari</a>
+      <a href="#guvenlik-dogrulama">VirusTotal &amp; Gizlilik</a>
       <a href="#indir">İndir &amp; Rehber</a>
       <a href="#kurallar">Kurallar</a>
       <a href="#planlar">Planlar</a>
@@ -419,6 +429,7 @@
   </div>
   <div id="mobileDrawer" class="mobile-drawer hidden">
     <a href="#mimari" onclick="closeMobileMenu()">Güvenlik &amp; Mimari</a>
+    <a href="#guvenlik-dogrulama" onclick="closeMobileMenu()">VirusTotal &amp; Gizlilik</a>
     <a href="#indir" onclick="closeMobileMenu()">İndir &amp; Rehber</a>
     <a href="#kurallar" onclick="closeMobileMenu()">Kurallar</a>
     <a href="#planlar" onclick="closeMobileMenu()">Planlar</a>
@@ -567,6 +578,99 @@
   </section>
 
   <!-- Indir & Kurulum Rehberi -->
+  <section id="guvenlik-dogrulama">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">DOĞRULANMIŞ GÜVENLİK &amp; GİZLİLİK</span>
+        <h2>Virüssüz Yapı, VirusTotal Doğrulaması &amp; Sıfır Kayıt (No-Logs)</h2>
+        <p>SSH Pass istemcisi temiz, statik derlenmiş bir Go uygulamasıdır; reklam yazılımı, telemetri veya zararlı kod içermez ve trafik geçmişinizi kesinlikle kayıt altına almaz.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
+        <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/8">
+          <img src="/assets/photo-virustotal.jpg" alt="VirusTotal ve Dosya Bütünlük Doğrulaması" loading="lazy">
+          <div class="photo-cap">
+            <span class="photo-kicker">TEMİZ YAZILIM &amp; SHA-256</span>
+            <strong>VirusTotal ile Herkesçe Doğrulanabilir</strong>
+            <span>İndirdiğiniz <code>SSHPass.exe</code> dosyasının özetini (SHA-256) tek tıkla doğrulayın.</span>
+          </div>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px;flex:1">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="tag green">Temiz Statik Derleme</span>
+            <span class="tag blue">Sıfır Reklam / Sıfır Telemetri</span>
+            <span class="tag amber">Güncel Sürüm Doğrulaması</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.6">
+            Uygulamamız doğrudan kaynak koddan <code>CGO_ENABLED=0</code> ile saf Go ikilisi olarak derlenir; dışarıdan zararlı bileşen veya izleyici yüklemez. Ücretli kurumsal Authenticode sertifikası bulunmadığı için Windows SmartScreen yeni sürümlerde standart <em>"Bilinmeyen Yayımcı"</em> uyarısı gösterebilir; bu uyarı virüs anlamına gelmez ve aşağıdaki SHA-256 özetiyle dosyayı VirusTotal üzerinde bağımsız olarak kontrol edebilirsiniz.
+          </p>
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:12px;font-size:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <strong style="color:#6ee7b7">Canlı Yayınlanan SHA-256 Özeti</strong>
+              <button type="button" class="btn ghost sm" onclick="copyPayValue(document.getElementById('vtShaVal').textContent, this)">SHA-256 Kopyala</button>
+            </div>
+            <div id="vtShaVal" style="font-family:var(--mono);font-size:11.5px;color:#e4e4e7;word-break:break-all">Yükleniyor...</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+            <a id="vtCheckLink" href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer" class="btn green sm" style="flex:1">VirusTotal'da Doğrula</a>
+            <button type="button" class="btn ghost sm" onclick="copyPayValue('Get-FileHash .\\SSHPass.exe -Algorithm SHA256', this)">PowerShell Hash Komutu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
+        <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/8">
+          <img src="/assets/photo-nologs.jpg" alt="Sıfır Loglama ve Uçtan Uca Şifreli Tünel" loading="lazy">
+          <div class="photo-cap">
+            <span class="photo-kicker">SIFIR KAYIT (NO-LOGS) MİMARİSİ</span>
+            <strong>Trafik Geçmişiniz Asla Saklanmaz</strong>
+            <span>Ziyaret ettiğiniz siteler, DNS sorguları ve paket içerikleri diske yazılmaz.</span>
+          </div>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px;flex:1">
+          <svg viewBox="0 0 560 88" width="100%" style="background:#09090b;border:1px solid var(--border);border-radius:9px;padding:6px">
+            <rect x="10" y="18" width="108" height="52" rx="8" fill="#111318" stroke="#3f3f46"/>
+            <text x="64" y="42" fill="#fafafa" font-size="12" font-weight="700" text-anchor="middle">Cihazınız</text>
+            <text x="64" y="57" fill="#a1a1aa" font-size="9.5" text-anchor="middle">Yerel Şifreleme</text>
+            <line x1="118" y1="44" x2="178" y2="44" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="178" y="18" width="142" height="52" rx="8" fill="#0d1f18" stroke="#10b981"/>
+            <text x="249" y="41" fill="#6ee7b7" font-size="11.5" font-weight="700" text-anchor="middle">ChaCha20 / AES-GCM</text>
+            <text x="249" y="57" fill="#a7f3d0" font-size="9.5" text-anchor="middle">RAM İçi Aktarım • 0 Log</text>
+            <line x1="320" y1="44" x2="380" y2="44" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="380" y="18" width="170" height="52" rx="8" fill="#111318" stroke="#3f3f46"/>
+            <text x="465" y="41" fill="#fafafa" font-size="12" font-weight="700" text-anchor="middle">Çıkış Düğümü → İnternet</text>
+            <text x="465" y="57" fill="#a1a1aa" font-size="9.5" text-anchor="middle">URL / DNS / İçerik Tutulmaz</text>
+          </svg>
+          <div class="row-2" style="gap:10px;font-size:12px">
+            <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);border-radius:8px;padding:11px">
+              <strong style="color:#6ee7b7;display:block;margin-bottom:6px">Asla Kaydedilmeyenler</strong>
+              <ul style="margin:0;padding-left:16px;color:var(--text2);line-height:1.65">
+                <li>Ziyaret edilen URL ve siteler</li>
+                <li>DNS çözümleme geçmişi</li>
+                <li>Trafik / paket içerikleri</li>
+                <li>İndirme &amp; tarayıcı geçmişi</li>
+              </ul>
+            </div>
+            <div style="background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:11px">
+              <strong style="color:#e4e4e7;display:block;margin-bottom:6px">Yalnızca Lisans İşleyişi</strong>
+              <ul style="margin:0;padding-left:16px;color:var(--muted);line-height:1.65">
+                <li>Toplam veri kotası sayacı (GB)</li>
+                <li>Paket bitiş tarihi &amp; hız limiti</li>
+                <li>Tek cihaz HWID güvenlik kilidi</li>
+                <li>AES-256-GCM şifreli şifre özeti</li>
+              </ul>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted)">
+            Ortak ağ (okul/ofis/yurt) koruması: hatalı giriş kısıtlamaları asla paylaşılan IP adresine değil yalnızca ilgili hesap/cihaza uygulanır.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="indir">
     <div class="sec-head">
       <div>
@@ -1190,13 +1294,35 @@ async function loadStatus() {
     const cmWrap = document.getElementById('webCouponMidWrap');
     if (cmWrap) cmWrap.classList.toggle('hidden', st.allow_coupons === false);
 
+    const prevFlagsSig = JSON.stringify(window.siteFeatFlags || {});
+    window.siteFeatFlags = {
+      shopier: st.allow_web_shopier_buttons !== false,
+      support: st.allow_web_support_buttons !== false,
+      trust: st.show_security_trust_section !== false,
+      compare: st.allow_web_plan_comparison !== false
+    };
+    const trustSec = document.getElementById('guvenlik-dogrulama');
+    if (trustSec) trustSec.classList.toggle('hidden', !window.siteFeatFlags.trust);
+    const cmpWrap = document.getElementById('planCompareWrap');
+    if (cmpWrap && !window.siteFeatFlags.compare) cmpWrap.classList.add('hidden');
+    if (prevFlagsSig !== JSON.stringify(window.siteFeatFlags) && plansCache.length) {
+      renderPlans(plansCache);
+    }
+
     const verEl = document.getElementById('dlVerBadge');
     const metaEl = document.getElementById('dlMeta');
     const shaEl = document.getElementById('dlSha');
+    const vtSha = document.getElementById('vtShaVal');
+    const vtLink = document.getElementById('vtCheckLink');
     if (st.download_ready) {
-      verEl.textContent = `v${st.client_version || '1.3.0'} İndirmeye Hazır`;
-      metaEl.textContent = `v${st.client_version || '1.3.0'} • ${fmtBytes(st.client_size_bytes)}`;
-      shaEl.textContent = st.client_sha256 || '-';
+      verEl.textContent = `v${st.client_version || '1.6.1'} İndirmeye Hazır`;
+      metaEl.textContent = `v${st.client_version || '1.6.1'} • ${fmtBytes(st.client_size_bytes)}`;
+      const shaStr = st.client_sha256 || '-';
+      shaEl.textContent = shaStr;
+      if (vtSha) vtSha.textContent = shaStr;
+      if (vtLink && st.client_sha256 && /^[a-f0-9]{64}$/i.test(st.client_sha256)) {
+        vtLink.href = 'https://www.virustotal.com/gui/file/' + st.client_sha256.toLowerCase();
+      }
     } else {
       verEl.textContent = 'Hazırlanıyor';
       metaEl.textContent = 'İstemci dosyası sunucuya yükleniyor...';
@@ -1498,12 +1624,17 @@ function renderPlans(plans) {
           <li><span>Veri Kotası</span><strong>${quota}</strong></li>
           <li><span>Hız Limiti</span><strong>${speed}</strong></li>
         </ul>`;
-    const hasLink = p.purchase_url && (p.purchase_url.startsWith('https://') || p.purchase_url.startsWith('http://'));
+    const flags = window.siteFeatFlags || { shopier: true, support: true };
+    const hasLink = flags.shopier && p.purchase_url && (p.purchase_url.startsWith('https://') || p.purchase_url.startsWith('http://'));
     const primaryBtnClass = isFeatured ? 'green' : (isReset ? 'purple' : '');
-    const supportBtn = `<button type="button" class="btn ${hasLink ? 'ghost' : primaryBtnClass}" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Desteğe Yönlendir</button>`;
-    const actionBtn = hasLink
-      ? `<div class="plan-actions"><a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${primaryBtnClass}">Shopier Güvencesi ile Satın Al</a>${supportBtn}</div>`
-      : `<div class="plan-actions">${supportBtn}</div>`;
+    const btns = [];
+    if (hasLink) {
+      btns.push(`<a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${primaryBtnClass}">Shopier Güvencesi ile Satın Al</a>`);
+    }
+    if (flags.support) {
+      btns.push(`<button type="button" class="btn ${hasLink ? 'ghost' : primaryBtnClass}" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Desteğe Yönlendir</button>`);
+    }
+    const actionBtn = btns.length ? `<div class="plan-actions">${btns.join('')}</div>` : '';
     const origPriceHtml = p.original_price_label ? `<span class="plan-orig-price">${esc(p.original_price_label)}</span>` : '';
     const promoHtml = p.promo_badge ? `<span class="tag green">${esc(p.promo_badge)}</span>` : '';
     const promoTimerHtml = p.promo_expires_at ? `<span class="tag amber" data-promo-exp="${esc(p.promo_expires_at)}">⏳</span>` : '';
@@ -1533,6 +1664,7 @@ function renderPlans(plans) {
 function renderPlanComparison(plans) {
   const wrap = document.getElementById('planCompareWrap');
   if (!wrap) return;
+  if (window.siteFeatFlags && window.siteFeatFlags.compare === false) { wrap.classList.add('hidden'); return; }
   const regular = (plans || []).filter(p => !isResetPlan(p));
   if (regular.length < 2) { wrap.classList.add('hidden'); return; }
   wrap.classList.remove('hidden');
@@ -1577,15 +1709,14 @@ function showModeAdvice(kind) {
   else out.innerHTML = 'Öneri: <strong style="color:#fde68a">Sistem Proxy Modu</strong> — Hafif ve hızlıdır, Chrome/Edge/Firefox için tek tıkla aktif olur.';
 }
 function updateSelPlanChip() {
-  const sel = document.getElementById('vPlanSel');
+  const sel = document.getElementById('vPlan');
   const chip = document.getElementById('selPlanChip');
   if (!sel || !chip) return;
-  const txt = sel.value ? (sel.options[sel.selectedIndex]?.text || sel.value) : '';
+  const txt = sel.selectedIndex > 0 ? (sel.options[sel.selectedIndex]?.text || sel.value) : '';
   if (!txt) { chip.classList.add('hidden'); chip.innerHTML = ''; return; }
   chip.classList.remove('hidden');
-  chip.innerHTML = `Seçili Paket: <strong>${esc(txt)}</strong> <button type="button" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:700;padding:0 2px" onclick="document.getElementById('vPlanSel').value='';updateSelPlanChip()">&times;</button>`;
+  chip.innerHTML = `Seçili Paket: <strong>${esc(txt)}</strong> <button type="button" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:700;padding:0 2px" onclick="const s=document.getElementById('vPlan');if(s){s.selectedIndex=0;onPlanSelectChange();}">&times;</button>`;
 }
-document.addEventListener('change', e => { if (e.target && e.target.id === 'vPlanSel') updateSelPlanChip(); });
 
 function copyShareLink(btn) {
   const url = window.location.origin + '/';
@@ -1621,21 +1752,30 @@ setInterval(() => {
 
 function populatePlanSelect(plans) {
   const sel = document.getElementById('vPlan');
-  const prevVal = sel.value;
-  const opts = ['<option value="Genel Bilgi / Ödeme" data-plan-id="">Genel Bilgi / Ödeme</option>'].concat(
-    (plans || []).map(p => {
-      const label = `${p.name} (${p.price_label || 'Fiyat sorunuz'})`;
-      return `<option value="${esc(label)}" data-plan-id="${esc(p.id)}">${esc(label)}${p.promo_badge ? ' [' + esc(p.promo_badge) + ']' : ''}</option>`;
-    })
-  );
-  sel.innerHTML = opts.join('');
-  if (prevVal) {
-    for (let i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === prevVal) { sel.selectedIndex = i; break; }
+  if (sel && document.activeElement !== sel) {
+    const prevId = getSelectedStartPlanID();
+    const prevVal = sel.value;
+    const opts = ['<option value="Genel Bilgi / Ödeme" data-plan-id="">Genel Bilgi / Ödeme</option>'].concat(
+      (plans || []).map(p => {
+        const label = `${p.name} (${p.price_label || 'Fiyat sorunuz'})`;
+        return `<option value="${esc(label)}" data-plan-id="${esc(p.id)}">${esc(label)}${p.promo_badge ? ' [' + esc(p.promo_badge) + ']' : ''}</option>`;
+      })
+    );
+    sel.innerHTML = opts.join('');
+    let matched = false;
+    if (prevId) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].getAttribute('data-plan-id') === prevId) { sel.selectedIndex = i; matched = true; break; }
+      }
+    }
+    if (!matched && prevVal) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === prevVal) { sel.selectedIndex = i; break; }
+      }
     }
   }
   const midSel = document.getElementById('webMidPlanSel');
-  if (midSel) {
+  if (midSel && document.activeElement !== midSel) {
     const prevMid = midSel.value;
     midSel.innerHTML = '<option value="">Paket Seçin...</option>' + (plans || []).map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.price_label || '')}</option>`).join('');
     if (prevMid) midSel.value = prevMid;
@@ -1673,6 +1813,7 @@ function onPlanSelectChange() {
   if ((document.getElementById('vCouponInp')?.value || '').trim()) {
     previewWebCoupon('start');
   }
+  updateSelPlanChip();
 }
 
 function onWebMidChanged() {
@@ -1747,6 +1888,7 @@ function choosePlan(planId, planLabel) {
     }
   }
   lastAutoPlanMsg = nextMsg;
+  updateSelPlanChip();
   if ((document.getElementById('vCouponInp')?.value || '').trim()) previewWebCoupon('start');
   if (chatSess) onWebMidChanged();
   document.getElementById('sohbet').scrollIntoView({ behavior: 'smooth' });
