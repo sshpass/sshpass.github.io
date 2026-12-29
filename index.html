@@ -472,6 +472,105 @@
   footer { background: #0A0D13; border-top: 1px solid var(--border); color: var(--text2); }
   footer a:hover { color: #34D399; }
 </style>
+<style id="plansPremiumV323">
+  /* === v3.2.3 PREMIUM PRICING SHOWCASE === */
+  .plans-trust-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pts-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #10141D; border: 1px solid var(--border); border-radius: 11px;
+    padding: 11px 13px; color: #34D399;
+  }
+  .pts-item svg { flex-shrink: 0; }
+  .pts-item strong { display: block; font-size: 12.5px; color: var(--text); font-weight: 700; line-height: 1.25; }
+  .pts-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .plans-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+  .plan-card {
+    display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+    padding: 0 !important; overflow: hidden !important;
+    background: linear-gradient(180deg, #141924 0%, #10141C 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 16px !important;
+    transition: transform .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease) !important;
+  }
+  .plan-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(16, 185, 129, 0.36) !important;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5) !important;
+  }
+  .plan-card.featured {
+    background: linear-gradient(180deg, #122721 0%, #10151E 48%) !important;
+    border: 1.5px solid rgba(16, 185, 129, 0.55) !important;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(16, 185, 129, 0.14) !important;
+  }
+  .plan-crown-ribbon {
+    background: linear-gradient(90deg, #059669, #10B981);
+    color: #03150E; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0.06em; text-align: center; padding: 7px 12px;
+  }
+  .plan-body { padding: 20px 20px 14px; display: flex; flex-direction: column; flex: 1; }
+  .plan-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .plan-title { margin: 0 0 6px !important; font-family: var(--display); font-size: 20px !important; font-weight: 700 !important; color: var(--text) !important; letter-spacing: -0.02em; }
+  .plan-desc { margin: 0 0 16px !important; font-size: 12.5px; color: var(--text2); line-height: 1.5; min-height: 36px; }
+
+  .plan-price-stage {
+    padding: 14px 0; margin-bottom: 16px;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .plan-price-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .plan-price-big { font-family: var(--display); font-size: 32px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em; line-height: 1; }
+  .plan-orig-price { font-size: 15px; color: var(--muted); text-decoration: line-through; }
+  .plan-save-pill {
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.34);
+  }
+  .plan-daily-pill {
+    display: inline-block; margin-top: 7px; font-family: var(--mono); font-size: 11px;
+    color: var(--text2); background: #0B0E14; border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 6px;
+  }
+
+  /* Visual Capacity Bars */
+  .plan-meters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .pm-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-bottom: 5px; }
+  .pm-head span { color: var(--muted); }
+  .pm-head strong { font-family: var(--mono); font-size: 12px; color: var(--text); }
+  .pm-head strong.is-unlim { color: #34D399; }
+  .pm-track { height: 6px; background: #0A0D13; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+  .pm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #059669, #10B981); }
+  .pm-fill.is-speed { background: linear-gradient(90deg, #0284C7, #38BDF8); }
+  .pm-fill.is-unlim { background: linear-gradient(90deg, #10B981, #38BDF8); }
+
+  /* SVG Checkmark Feature List */
+  .plan-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .plan-check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text2); line-height: 1.4; }
+  .plan-check-list li strong { color: var(--text); font-weight: 600; }
+  .pchk-ic { color: #10B981; flex-shrink: 0; margin-top: 2px; }
+
+  .plan-service-box { background: #0B0E14; border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .psb-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+  .psb-row span { color: var(--muted); }
+  .psb-row strong { color: var(--text); text-align: right; }
+
+  .plan-actions { padding: 0 20px 20px !important; display: flex; flex-direction: column; gap: 8px; }
+  .plan-cta-main, .plan-cta-sub { width: 100%; justify-content: center; padding: 10.5px 14px !important; font-size: 13px !important; }
+
+  @media (max-width: 900px) {
+    .plans-trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .plans-trust-strip { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <div id="scrollProg"></div>
@@ -818,7 +917,7 @@
     <div class="grid-2" style="margin-bottom:18px">
       <div class="card" style="padding:0;overflow:hidden">
         <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/9">
-          <img src="/assets/photo-traffic-shaping.jpg?v=200" alt="Asimetrik Paket Şekillendirme ve Çoklu Akış Mimarisi" loading="lazy">
+          <img src="/assets/photo-traffic-shaping.jpg?v=323" alt="Asimetrik Paket Şekillendirme ve Çoklu Akış Mimarisi" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://sshpass.up.railway.app/assets/photo-traffic-shaping.jpg?v=323';}">
           <div class="photo-cap">
             <span class="photo-kicker">ASİMETRİK ŞEKİLLENDİRME &amp; OTURUM ROTASYONU</span>
             <strong>Tekdüze Tünel Yerine Gerçek Tarayıcı Profili</strong>
@@ -1243,6 +1342,24 @@
         <button type="button" class="btn ghost sm" onclick="showModeAdvice('corp')">Kurum / İzinsiz PC</button>
         <button type="button" class="btn ghost sm" onclick="showModeAdvice('all')">Oyun &amp; Tüm Uygulamalar</button>
         <button type="button" class="btn ghost sm" onclick="showModeAdvice('web')">Sadece Tarayıcı</button>
+      </div>
+    </div>
+        <div class="plans-trust-strip">
+      <div class="pts-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div><strong>Anında Teslimat</strong><span>Onay sonrası dakikalar içinde aktif</span></div>
+      </div>
+      <div class="pts-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        <div><strong>Maks. 3 Kişi / VPS</strong><span>Paylaşımsız yüksek kararlılık</span></div>
+      </div>
+      <div class="pts-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><strong>0 GB Doğal Trafik</strong><span>Arka plan akışı kotadan düşmez</span></div>
+      </div>
+      <div class="pts-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div><strong>Canlı Destek &amp; Kupon</strong><span>Shopier'da tüm indirimler geçerli</span></div>
       </div>
     </div>
     <div id="plansGrid" class="plans-grid">
@@ -2126,56 +2243,90 @@ function renderPlans(plans) {
     const cand = filtered.find(p => !isResetPlan(p) && (p.name.toLowerCase().includes('pro') || p.name.toLowerCase().includes('vip')));
     if (cand) fallbackFeaturedId = cand.id;
   }
+  const chkSvg = '<svg class="pchk-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const parsePriceNum = (str) => { const m = String(str || '').replace(/\./g,'').replace(',','.').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+
   document.getElementById('plansGrid').innerHTML = filtered.map(p => {
     const isReset = isResetPlan(p);
     const isFeatured = hasStrictFeatured
       ? (!isReset && p.allow_tun && p.data_limit_gb === 0 && p.duration_days >= 30)
       : (p.id === fallbackFeaturedId);
     const dur = p.duration_days > 0 ? p.duration_days + ' Gün' : 'Süresiz';
-    const quota = p.data_limit_gb > 0 ? p.data_limit_gb + ' GB' : 'Sınırsız';
-    const speed = p.speed_limit_mbps > 0 ? p.speed_limit_mbps + ' Mbps' : 'Sınırsız';
-    const modes = isReset ? 'HİZMET / TEK SEFERLİK' : ((p.allow_proxy && p.allow_tun) ? 'TUN + Proxy' : (p.allow_tun ? 'Yalnızca TUN' : 'Yalnızca Proxy'));
-    const specsHTML = isReset
-      ? `<ul class="plan-specs">
-          <li><span>İşlem Türü</span><strong>HWID Cihaz Kilidi Sıfırlama</strong></li>
-          <li><span>Mevcut Paket</span><strong>Süre &amp; Kota Korunur</strong></li>
-          <li><span>Aktivasyon</span><strong>Lisans Kodu / Admin</strong></li>
-        </ul>`
-      : `<ul class="plan-specs">
-          <li><span>Kullanım Süresi</span><strong>${dur}</strong></li>
-          <li><span>Veri Kotası</span><strong>${quota}</strong></li>
-          <li><span>Hız Limiti</span><strong>${speed}</strong></li>
+    const isUnlimQuota = !isReset && (!p.data_limit_gb || p.data_limit_gb <= 0);
+    const isUnlimSpeed = !isReset && (!p.speed_limit_mbps || p.speed_limit_mbps <= 0);
+    const quota = isUnlimQuota ? 'Sınırsız' : (p.data_limit_gb + ' GB');
+    const speed = isUnlimSpeed ? 'Sınırsız' : (p.speed_limit_mbps + ' Mbps');
+    const quotaPct = isUnlimQuota ? 100 : Math.min(94, Math.max(18, Math.round((p.data_limit_gb / 12) * 100)));
+    const speedPct = isUnlimSpeed ? 100 : Math.min(94, Math.max(22, Math.round((p.speed_limit_mbps / 12) * 100)));
+    const modes = isReset ? 'EK HİZMET' : ((p.allow_proxy && p.allow_tun) ? 'TUN + PROXY' : (p.allow_tun ? 'YALNIZCA TUN' : 'SİSTEM PROXY'));
+
+    const metersHTML = isReset
+      ? `<div class="plan-service-box">
+          <div class="psb-row"><span>İşlem Kapsamı</span><strong>HWID Cihaz Kilidi Sıfırlama</strong></div>
+          <div class="psb-row"><span>Paket Hakları</span><strong>Mevcut Süre &amp; Kota Korunur</strong></div>
+          <div class="psb-row"><span>Aktivasyon</span><strong>Lisans Kodu / Anında</strong></div>
+        </div>`
+      : `<div class="plan-meters">
+          <div class="pm-row">
+            <div class="pm-head"><span>Veri Kotası</span><strong class="${isUnlimQuota ? 'is-unlim' : ''}">${isUnlimQuota ? '∞ Sınırsız' : quota}</strong></div>
+            <div class="pm-track"><div class="pm-fill ${isUnlimQuota ? 'is-unlim' : ''}" style="width:${quotaPct}%"></div></div>
+          </div>
+          <div class="pm-row">
+            <div class="pm-head"><span>Hız Limiti</span><strong class="${isUnlimSpeed ? 'is-unlim' : ''}">${isUnlimSpeed ? 'Maksimum Hat' : speed}</strong></div>
+            <div class="pm-track"><div class="pm-fill is-speed ${isUnlimSpeed ? 'is-unlim' : ''}" style="width:${speedPct}%"></div></div>
+          </div>
+        </div>
+        <ul class="plan-check-list">
+          <li>${chkSvg}<span><strong>${dur}</strong> kesintisiz erişim süresi</span></li>
+          <li>${chkSvg}<span>${p.allow_tun ? '<strong>Wintun TUN</strong> (Kill-Switch &amp; Split Tunnel)' : 'Yönetici izinsiz <strong>Sistem Proxy</strong>'}</span></li>
+          <li>${chkSvg}<span><strong>0 GB</strong> doğal arka plan trafiği dahil</span></li>
+          <li>${chkSvg}<span>Otomatik yedek çıkış sunucusu geçişi</span></li>
         </ul>`;
+
     const flags = window.siteFeatFlags || { shopier: true, support: true };
     const hasLink = flags.shopier && p.purchase_url && (p.purchase_url.startsWith('https://') || p.purchase_url.startsWith('http://'));
-    const primaryBtnClass = isFeatured ? 'green' : (isReset ? 'purple' : '');
+    const primaryBtnClass = isFeatured ? 'green' : (isReset ? 'purple' : 'green');
     const btns = [];
     if (hasLink) {
-      btns.push(`<a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${primaryBtnClass}">Shopier Güvencesi ile Satın Al</a>`);
+      btns.push(`<a href="${esc(p.purchase_url)}" target="_blank" rel="noopener noreferrer" class="btn ${primaryBtnClass} plan-cta-main">Shopier Güvencesi ile Satın Al</a>`);
     }
     if (flags.support) {
-      btns.push(`<button type="button" class="btn ${hasLink ? 'ghost' : primaryBtnClass}" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Desteğe Yönlendir</button>`);
+      btns.push(`<button type="button" class="btn ${hasLink ? 'ghost' : primaryBtnClass} plan-cta-sub" onclick='choosePlan("${esc(p.id)}", "${esc(p.name)} (${esc(p.price_label || '')})")'>Desteğe Yönlendir</button>`);
     }
     const actionBtn = btns.length ? `<div class="plan-actions">${btns.join('')}</div>` : '';
+
+    const curNum = parsePriceNum(p.price_label);
+    const origNum = parsePriceNum(p.original_price_label);
+    const savePct = (origNum > curNum && curNum > 0) ? Math.round(((origNum - curNum) / origNum) * 100) : 0;
+    const saveBadge = savePct > 0 ? `<span class="plan-save-pill">-%${savePct}</span>` : '';
     const origPriceHtml = p.original_price_label ? `<span class="plan-orig-price">${esc(p.original_price_label)}</span>` : '';
     const promoHtml = p.promo_badge ? `<span class="tag green">${esc(p.promo_badge)}</span>` : '';
     const promoTimerHtml = p.promo_expires_at ? `<span class="tag amber" data-promo-exp="${esc(p.promo_expires_at)}">⏳</span>` : '';
-    // v1.8.0 daily cost & savings calculation
-    const parsePriceNum = (s) => { const m = String(s || '').replace(/\./g,'').replace(',','.').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
-    const curNum = parsePriceNum(p.price_label);
-    const origNum = parsePriceNum(p.original_price_label);
-    const saveBadge = (origNum > curNum && curNum > 0) ? `<span class="tag green">%${Math.round(((origNum - curNum) / origNum) * 100)} Tasarruf</span>` : '';
-    const dailyCostHtml = (!isReset && p.duration_days > 0 && curNum > 0) ? `<span style="display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px">Günlük ~${(curNum / p.duration_days).toFixed(1).replace('.',',')} TL</span>` : '';
+    const dailyCostHtml = (!isReset && p.duration_days > 0 && curNum > 0)
+      ? `<span class="plan-daily-pill">Günlük ~${(curNum / p.duration_days).toFixed(1).replace('.',',')} TL</span>`
+      : '';
+    const ribbonHtml = isFeatured
+      ? '<div class="plan-crown-ribbon">EN ÇOK TERCİH EDİLEN &bull; SINIRSIZ PERFORMANS</div>'
+      : '';
+
     return `<div class="plan-card ${isFeatured ? 'featured' : ''}">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+      ${ribbonHtml}
+      <div class="plan-body">
+        <div class="plan-top-row">
           <span class="tag ${isReset ? 'amber' : (p.allow_tun ? 'green' : 'blue')}">${esc(modes)}</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap">${saveBadge}${promoHtml}${promoTimerHtml}${isFeatured ? '<span class="tag purple">EN ÇOK TERCİH EDİLEN</span>' : ''}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">${promoHtml}${promoTimerHtml}</div>
         </div>
-        <h3 style="margin:12px 0 4px;font-size:18px">${esc(p.name)}</h3>
-        <div class="plan-price">${origPriceHtml}<span>${esc(p.price_label || 'Özel Fiyat')}</span>${dailyCostHtml}</div>
-        <p style="margin:0;font-size:12.5px;color:var(--muted);min-height:36px">${esc(p.description || '')}</p>
-        ${specsHTML}
+        <h3 class="plan-title">${esc(p.name)}</h3>
+        <p class="plan-desc">${esc(p.description || '')}</p>
+        <div class="plan-price-stage">
+          <div class="plan-price-line">
+            <span class="plan-price-big">${esc(p.price_label || 'Özel Fiyat')}</span>
+            ${origPriceHtml}
+            ${saveBadge}
+          </div>
+          ${dailyCostHtml}
+        </div>
+        ${metersHTML}
       </div>
       ${actionBtn}
     </div>`;
