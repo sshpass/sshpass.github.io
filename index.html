@@ -1154,6 +1154,89 @@
     </div>
   </section>
 
+  <!-- İnteraktif Araçlar: Akıllı Plan Hesaplayıcı + Canlı Gecikme & Ayna Testi (Qwen 14B + Obsidian Titanium) -->
+  <section id="interaktif-araclar">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">ETKİLEŞİMLİ ARAÇLAR • ANLIK ÖLÇÜM</span>
+        <h2>İhtiyacını Hesapla &amp; Altyapı Gecikmesini Canlı Ölç</h2>
+        <p>Günlük kullanım alışkanlığına göre ideal paketi saniyeler içinde belirle veya mevcut ağından ana sunucuya gerçek zamanlı gecikme ve ayna erişimini test et.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:18px">
+      <!-- Akıllı Plan & Kota Hesaplayıcı -->
+      <div class="card" id="planHesaplayici">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px">
+          <h3 style="margin:0">Akıllı Plan &amp; Kota Hesaplayıcı</h3>
+          <span class="tag green">0 GB Doğal Trafik</span>
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+            <span style="color:var(--text2)">Günlük Kullanım Süresi</span>
+            <strong class="mono" id="calcHoursLbl" style="color:#6ee7b7">5 saat / gün</strong>
+          </div>
+          <input type="range" id="calcDailyUsage" min="1" max="14" value="5" style="padding:0;height:6px;accent-color:#10b981;margin:0">
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+            <span style="color:var(--text2)">Kullanım Yoğunluğu</span>
+            <strong class="mono" id="calcIntLbl" style="color:var(--text)">HD Video + Ders</strong>
+          </div>
+          <input type="range" id="calcIntensity" min="1" max="3" value="2" style="padding:0;height:6px;accent-color:#10b981;margin:0">
+        </div>
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;cursor:pointer;margin-bottom:14px">
+          <span style="font-size:12.5px;color:var(--text2)">Doğal Arka Plan Trafiği (Yerel Ağ • 0 GB Kota)</span>
+          <input type="checkbox" id="calcCoverToggle" checked style="width:auto;margin:0;accent-color:#10b981">
+        </label>
+        <div style="background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div><div style="font-size:11px;color:var(--muted)">Tahmini Aylık Kota</div><strong id="calcMonthlyQuota" class="mono" style="font-size:18px;color:#6ee7b7">112 GB</strong></div>
+          <div><div style="font-size:11px;color:var(--muted)">Önerilen Paket</div><strong id="calcRecPlan" style="font-size:16px;color:var(--text)">Standart / Pro</strong></div>
+          <div><div style="font-size:11px;color:var(--muted)">Doğal Trafik Etkisi</div><strong id="calcCoverImpact" class="mono" style="font-size:12.5px;color:#6ee7b7">+0 GB (Ücretsiz)</strong></div>
+          <div><div style="font-size:11px;color:var(--muted)">Çıkış İzolasyonu</div><strong class="mono" style="font-size:12.5px;color:var(--text2)">Maks. 3 Kişi / VPS</strong></div>
+        </div>
+        <a href="#planlar" class="btn green sm" style="width:100%">Önerilen Planlara Git</a>
+      </div>
+
+      <!-- Canlı Altyapı & Gecikme Testi -->
+      <div class="card" id="canliGecikmeTesti">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px">
+          <h3 style="margin:0">Canlı Gecikme &amp; Ayna Testi</h3>
+          <span class="tag blue" id="latBadge">Hazır</span>
+        </div>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--text2)">Mevcut internet bağlantından <code>sshpass.com.tr</code> sunucusuna 3 ardışık HTTPS örneği alarak gerçek gecikme (RTT) ve titreşim (jitter) değerini ölç.</p>
+        <button type="button" class="btn green sm" id="btnRunLatTest" onclick="runWebLatencyTest()" style="width:100%;margin-bottom:14px">Canlı Gecikme Testini Başlat</button>
+        <div style="background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-family:var(--mono);color:var(--muted);margin-bottom:7px">
+            <span id="latStatsTxt">Ortalama: — ms • Min: — ms • Jitter: — ms</span>
+            <span id="latPctTxt" style="color:#6ee7b7"></span>
+          </div>
+          <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden">
+            <div id="latBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:99px;transition:width .4s var(--ease)"></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="mono" style="font-size:11px;overflow:hidden;text-overflow:ellipsis">sshpass.com.tr</span>
+            <button type="button" class="btn ghost sm" style="padding:3px 8px;font-size:10.5px" onclick="copyMirrorUrl('https://sshpass.com.tr', this)">Kopyala</button>
+          </div>
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="mono" style="font-size:11px;overflow:hidden;text-overflow:ellipsis">sshpass.github.io</span>
+            <button type="button" class="btn ghost sm" style="padding:3px 8px;font-size:10.5px" onclick="copyMirrorUrl('https://sshpass.github.io', this)">Kopyala</button>
+          </div>
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="mono" style="font-size:11px;overflow:hidden;text-overflow:ellipsis">sshpass.up.railway.app</span>
+            <button type="button" class="btn ghost sm" style="padding:3px 8px;font-size:10.5px" onclick="copyMirrorUrl('https://sshpass.up.railway.app', this)">Kopyala</button>
+          </div>
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="mono" style="font-size:11px;overflow:hidden;text-overflow:ellipsis">sshpass.onrender.com</span>
+            <button type="button" class="btn ghost sm" style="padding:3px 8px;font-size:10.5px" onclick="copyMirrorUrl('https://sshpass.onrender.com', this)">Kopyala</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Planlar -->
   <section id="planlar">
     <div class="sec-head">
@@ -2609,6 +2692,78 @@ function resetChatSession() {
       (i < d.nodes.length - 1 ? '<div class="sim-pipe"></div>' : '')
     ).join('');
     specs.innerHTML = d.specs.map(s => `<div class="sim-spec"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('');
+  };
+
+  // Qwen-powered Plan Calculator & Live Latency Test
+  (function initInteractiveTools() {
+    const hEl = document.getElementById('calcDailyUsage');
+    const iEl = document.getElementById('calcIntensity');
+    const cEl = document.getElementById('calcCoverToggle');
+    function recalc() {
+      if (!hEl || !iEl) return;
+      const hrs = parseInt(hEl.value, 10) || 5;
+      const lvl = parseInt(iEl.value, 10) || 2;
+      const labels = ['Eğitim & Web', 'HD Video + Ders', '4K Medya + Yoğun'];
+      const gbPerHr = [0.35, 0.85, 1.85][lvl - 1];
+      const monthly = Math.round(hrs * 30 * gbPerHr);
+      const hLbl = document.getElementById('calcHoursLbl');
+      const iLbl = document.getElementById('calcIntLbl');
+      const qEl = document.getElementById('calcMonthlyQuota');
+      const rEl = document.getElementById('calcRecPlan');
+      const covEl = document.getElementById('calcCoverImpact');
+      if (hLbl) hLbl.textContent = hrs + ' saat / gün';
+      if (iLbl) iLbl.textContent = labels[lvl - 1];
+      if (qEl) qEl.textContent = monthly + ' GB';
+      if (rEl) rEl.textContent = monthly <= 60 ? 'Başlangıç' : (monthly <= 160 ? 'Standart' : 'Pro / Sınırsız VIP');
+      if (covEl) covEl.textContent = (cEl && cEl.checked) ? '+0 GB (Yerel Ağ)' : 'Kapalı';
+    }
+    if (hEl) hEl.addEventListener('input', recalc);
+    if (iEl) iEl.addEventListener('input', recalc);
+    if (cEl) cEl.addEventListener('change', recalc);
+    recalc();
+  })();
+
+  window.runWebLatencyTest = async function() {
+    const btn = document.getElementById('btnRunLatTest');
+    const txt = document.getElementById('latStatsTxt');
+    const badge = document.getElementById('latBadge');
+    const bar = document.getElementById('latBarFill');
+    if (btn) { btn.disabled = true; btn.textContent = 'Ölçülüyor (3 örnek)...'; }
+    try {
+      const times = [];
+      for (let k = 0; k < 3; k++) {
+        const t0 = performance.now();
+        await fetch('/api/public/status?_t=' + Date.now() + k, { cache: 'no-store' });
+        times.push(Math.max(1, Math.round(performance.now() - t0)));
+      }
+      const minT = Math.min(...times);
+      const maxT = Math.max(...times);
+      const avgT = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+      const jit = maxT - minT;
+      if (txt) txt.textContent = `Ortalama: ${avgT} ms • Min: ${minT} ms • Jitter: ${jit} ms`;
+      const pct = Math.max(12, Math.min(100, Math.round(100 - (avgT / 3.2))));
+      if (bar) bar.style.width = pct + '%';
+      if (badge) {
+        if (avgT < 60) { badge.className = 'tag green'; badge.textContent = 'Mükemmel (' + avgT + ' ms)'; }
+        else if (avgT < 130) { badge.className = 'tag blue'; badge.textContent = 'Çok İyi (' + avgT + ' ms)'; }
+        else { badge.className = 'tag amber'; badge.textContent = 'Normal (' + avgT + ' ms)'; }
+      }
+    } catch (_) {
+      if (txt) txt.textContent = 'Ölçüm tamamlanamadı — bağlantınızı kontrol edin.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Canlı Gecikme Testini Başlat'; }
+    }
+  };
+
+  window.copyMirrorUrl = function(url, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = 'Kopyalandı';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
   };
 
   // Reveal animations via IntersectionObserver
