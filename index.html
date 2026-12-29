@@ -89,8 +89,7 @@
   .mobile-drawer a { padding: 10px 12px; border-radius: 7px; background: var(--panel2); border: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--text); }
 
   #scrollProg { position: fixed; top: 0; left: 0; height: 2.5px; width: 0%; z-index: 60; background: var(--accent); transition: width .08s linear; }
-  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .38s var(--ease), transform .38s var(--ease); }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal, .reveal.in { opacity: 1 !important; transform: none !important; }
 
   /* Swiss Editorial Hero */
   .hero {
@@ -2070,7 +2069,8 @@ function openAppealChat(username, kind, detail) {
   setTimeout(() => { if (mEl) mEl.focus(); }, 450);
 }
 
-async function loadPlans() {
+async function loadPlans(retryCount) {
+  const attempt = retryCount || 0;
   try {
     const res = await apiFetch('/api/public/plans', { cache: 'no-store' });
     if (!res.ok) throw new Error('Planlar alınamadı');
@@ -2082,8 +2082,13 @@ async function loadPlans() {
     populatePlanSelect(plansCache);
     renderPlans(plansCache);
   } catch (e) {
+    if (attempt < 2) {
+      setTimeout(() => loadPlans(attempt + 1), 1500);
+      return;
+    }
     if (!lastPlansSig) {
-      document.getElementById('plansGrid').innerHTML = '<div class="card">Planlar şu an yüklenemedi, lütfen canlı sohbetten bilgi alın.</div>';
+      const g = document.getElementById('plansGrid');
+      if (g) g.innerHTML = '<div class="card">Planlar şu an yüklenemedi. <button type="button" class="btn ghost sm" style="margin-left:8px" onclick="loadPlans(0)">Tekrar Dene</button></div>';
     }
   }
 }
@@ -2710,6 +2715,20 @@ function resetChatSession() {
     recalc();
   })();
 
+  window.sendCustomCalcPlanToChat = function() {
+    const hrs = document.getElementById('calcHoursLbl')?.textContent || '';
+    const lvl = document.getElementById('calcIntLbl')?.textContent || '';
+    const q = document.getElementById('calcMonthlyQuota')?.textContent || '';
+    const rec = document.getElementById('calcRecPlan')?.textContent || '';
+    const msgEl = document.getElementById('vFirstMsg');
+    if (msgEl) {
+      msgEl.value = `Merhaba, site üzerinden özel plan hesapladım:\n• Günlük Kullanım: ${hrs}\n• Profil: ${lvl}\n• Tahmini Aylık Kota: ${q}\n• Önerilen Paket: ${rec}\nBu özelliklere uygun paket hakkında bilgi almak istiyorum.`;
+    }
+    const chatSec = document.getElementById('sohbet');
+    if (chatSec) chatSec.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { if (msgEl) msgEl.focus(); }, 400);
+  };
+
   window.runWebLatencyTest = async function() {
     const btn = document.getElementById('btnRunLatTest');
     const txt = document.getElementById('latStatsTxt');
@@ -2774,16 +2793,7 @@ function resetChatSession() {
     if (btnHash) btnHash.addEventListener('click', () => cp(shaEl.textContent || '', btnHash, 'Hash Kopyala'));
   })();
 
-  // Reveal animations via IntersectionObserver
-  try {
-    const targets = document.querySelectorAll('section, .card, .rule-card');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(ent => { if (ent.isIntersecting) { ent.target.classList.add('in'); io.unobserve(ent.target); } });
-      }, { threshold: 0.06 });
-      targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
-    }
-  } catch (_) {}
+  // All sections remain visible by default (no opacity:0 scroll-hide trap)
 })();
 </script>
 </body>
