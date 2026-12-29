@@ -726,6 +726,23 @@
 
   <!-- Indir & Kurulum Rehberi -->
   <section id="guvenlik-dogrulama">
+    <div id="liveShaVerifyCard" class="card" style="margin-bottom:22px;border-color:rgba(16,185,129,0.34)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div>
+          <span class="tag green">Canlı Bütünlük Doğrulama • SHA-256</span>
+          <h3 style="margin:6px 0 2px">İndirdiğin <code>user_client.exe</code> Dosyasını Anında Doğrula</h3>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="copyHashBtn" class="btn green sm">Hash Kopyala</button>
+          <button type="button" id="copyCommandBtn" class="btn ghost sm">PowerShell Komutu Kopyala</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px 14px">
+        <div><div style="font-size:11px;color:var(--muted)">Canlı Sürüm</div><strong id="verLiveVer" class="mono" style="color:#6ee7b7">Yükleniyor...</strong></div>
+        <div><div style="font-size:11px;color:var(--muted)">İkili Boyut</div><strong id="verLiveSize" class="mono">— MB</strong></div>
+        <div style="grid-column:1 / -1"><div style="font-size:11px;color:var(--muted)">Resmi SHA-256 Özeti</div><code id="verLiveSha" class="mono" style="word-break:break-all;color:var(--text)">Yükleniyor...</code></div>
+      </div>
+    </div>
     <div class="sec-head">
       <div>
         <span class="sec-kicker">DOĞRULANMIŞ GÜVENLİK &amp; GİZLİLİK</span>
@@ -2765,6 +2782,27 @@ function resetChatSession() {
       setTimeout(() => { btn.textContent = old; }, 1400);
     }
   };
+
+  // Qwen-powered Live SHA-256 Integrity Card
+  (function initShaVerifyCard() {
+    const verEl = document.getElementById('verLiveVer');
+    const szEl = document.getElementById('verLiveSize');
+    const shaEl = document.getElementById('verLiveSha');
+    const btnCmd = document.getElementById('copyCommandBtn');
+    const btnHash = document.getElementById('copyHashBtn');
+    if (!verEl || !shaEl) return;
+    fetch('/api/public/status', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      if (d.client_version) verEl.textContent = 'v' + d.client_version;
+      if (d.client_size_bytes) szEl.textContent = (d.client_size_bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      if (d.client_sha256) shaEl.textContent = d.client_sha256;
+    }).catch(() => {});
+    const cp = (txt, btn, label) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+      if (btn) { btn.textContent = 'Kopyalandı'; setTimeout(() => { btn.textContent = label; }, 1600); }
+    };
+    if (btnCmd) btnCmd.addEventListener('click', () => cp('Get-FileHash .\\user_client.exe -Algorithm SHA256', btnCmd, 'PowerShell Komutu Kopyala'));
+    if (btnHash) btnHash.addEventListener('click', () => cp(shaEl.textContent || '', btnHash, 'Hash Kopyala'));
+  })();
 
   // Reveal animations via IntersectionObserver
   try {
