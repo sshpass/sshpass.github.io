@@ -818,96 +818,137 @@
     </div>
   </section>
 
-  <!-- Doğal Arka Plan Trafiği -->
+  <!-- Doğal Arka Plan Trafiği & Akıllı Paket Şekillendirme -->
   <section id="dogal-trafik">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">YENİ NESİL AĞ KAMUFLAJI &amp; ÖZ-ÖĞRENEN KORUMA</span>
-        <h2>Doğal Arka Plan Trafiği (İnsansı Yerel Ağ Profili)</h2>
-        <p>Yalnızca tek bir uzak sunucuya sürekli veri akışı yerine, istemci yerel ağınızdan <strong>0 GB tünel kotası harcayarak</strong> rastgele ve tematik biçimde güvenilir sitelere hafif HTTPS istekleri gönderir. Yerel ağ filtresine takılan adresler tüm istemcilerde kalıcı olarak durdurulur.</p>
+        <span class="sec-kicker">v2.0 AKILLI PAKET ŞEKİLLENDİRME &amp; ADAPTİF AĞ KAMUFLAJI</span>
+        <h2>Doğal Arka Plan Trafiği ve Çift Yönlü Paket Manipülasyonu</h2>
+        <p>Gün boyu süren bağlantılarda dahi tekdüze tünel imzası oluşmaması için; <strong>asimetrik paket boyutu şekillendirme</strong>, <strong>otomatik oturum rotasyonu</strong> ve yerel ağınızdan <strong>0 GB tünel kotası harcayan 3 adaptif paralel tarayıcı sekmesi</strong> bir arada çalışır.</p>
+      </div>
+      <span class="tag green">700+ Temiz Site • 20 Küme</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/9">
+          <img src="/assets/photo-traffic-shaping.jpg?v=200" alt="Asimetrik Paket Şekillendirme ve Çoklu Akış Mimarisi" loading="lazy">
+          <div class="photo-cap">
+            <span class="photo-kicker">ASİMETRİK ŞEKİLLENDİRME &amp; OTURUM ROTASYONU</span>
+            <strong>Tekdüze Tünel Yerine Gerçek Tarayıcı Profili</strong>
+            <span>MTU'ya yakın indirme patlamaları, küçük kontrol çerçeveleri, değişken dolgu ve 16–28 dk'da bir kesintisiz anahtar rotasyonu.</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/9">
+          <img src="/assets/photo-cover-traffic.jpg?v=177" alt="Doğal Arka Plan Trafiği ve Çift Yollu Mimari" loading="lazy">
+          <div class="photo-cap">
+            <span class="photo-kicker">3 ADAPTİF PARALEL SEKME • SIFIR KOTA TÜKETİMİ</span>
+            <strong>Şifreli Tünel + HTTP/2 Yerel HTTPS Akışı</strong>
+            <span>Tünel hızınız arttıkça 2. ve 3. paralel yerel sekmeler otomatik devreye girer; HTTP Range ile gerçekçi hacim üretir.</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
-      <div class="photo-card" style="border:none;border-radius:0;aspect-ratio:16/7;max-height:420px">
-        <img src="/assets/photo-cover-traffic.jpg?v=177" alt="Doğal Arka Plan Trafiği ve Çift Yollu Mimari" loading="lazy">
-        <div class="photo-cap">
-          <span class="photo-kicker">ÇİFT YOLLU MİMARİ • SIFIR KOTA TÜKETİMİ</span>
-          <strong>Şifreli Tünel + Doğal Yerel HTTPS Akışı</strong>
-          <span>Özel trafiğiniz 5 katmanlı tünelde kalırken, masum arka plan istekleri doğrudan yerel ağ kartınızdan çıkar.</span>
+    <!-- Custom SVG Packet Shaping & Adaptive Multi-Tab Graph -->
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div>
+          <h3 style="margin:0 0 3px">Paket Boyutu Dağılımı &amp; Çift Yollu Akış Grafiği</h3>
+          <span style="font-size:12.5px;color:var(--muted)">Standart tekdüze tünellerde paket boyutları sabit kalırken, SSH Pass v2.0 hem tünel içi çerçeveleri hem yerel paralel sekmeleri gerçek tarayıcı istatistiğine göre şekillendirir.</span>
         </div>
+        <span class="tag blue">HTTP/2 • Range • Jitter</span>
       </div>
-      <div style="padding:20px">
-        <svg viewBox="0 0 820 175" width="100%" style="background:#09090b;border:1px solid var(--border);border-radius:10px;padding:8px">
-          <!-- Device -->
-          <rect x="18" y="54" width="138" height="68" rx="10" fill="#111318" stroke="#3f3f46" stroke-width="1.5"/>
-          <text x="87" y="84" fill="#fafafa" font-size="13" font-weight="700" text-anchor="middle">SSH Pass İstemci</text>
-          <text x="87" y="103" fill="#a1a1aa" font-size="10" text-anchor="middle">Varsayılan Açık • Tek Tık</text>
-          <!-- Upper encrypted tunnel path -->
-          <path d="M156 72 C230 72, 240 38, 320 38" fill="none" stroke="#10b981" stroke-width="2.5"/>
-          <rect x="320" y="14" width="230" height="48" rx="9" fill="#0d1f18" stroke="#10b981" stroke-width="1.5"/>
-          <text x="435" y="36" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">Şifreli Özel Tünel (Proxy / TUN)</text>
-          <text x="435" y="52" fill="#a7f3d0" font-size="9.5" text-anchor="middle">Gerçek İnternet Trafiğiniz • 0 Log</text>
-          <path d="M550 38 L645 38" fill="none" stroke="#10b981" stroke-width="2.5"/>
-          <rect x="645" y="16" width="155" height="44" rx="9" fill="#111318" stroke="#10b981"/>
-          <text x="722" y="42" fill="#fafafa" font-size="11.5" font-weight="700" text-anchor="middle">Güvenli Çıkış Düğümü</text>
-          <!-- Lower natural local traffic path -->
-          <path d="M156 104 C230 104, 240 120, 320 120" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <rect x="320" y="92" width="230" height="58" rx="9" fill="#0c1926" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="435" y="114" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">Doğal Arka Plan Trafiği</text>
-          <text x="435" y="130" fill="#bae6fd" font-size="9.5" text-anchor="middle">Doğrudan Yerel Ağ (0 GB Tünel Kotası)</text>
-          <text x="435" y="143" fill="#94a3b8" font-size="9" text-anchor="middle">RAM İçi • Diske Yazılmaz • Rastgele Aralık</text>
-          <path d="M550 112 L645 112" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <rect x="645" y="88" width="155" height="46" rx="9" fill="#111318" stroke="#38bdf8"/>
-          <text x="722" y="108" fill="#fafafa" font-size="11" font-weight="700" text-anchor="middle">500+ Güvenilir Site</text>
-          <text x="722" y="123" fill="#7dd3fc" font-size="9" text-anchor="middle">Google • AI • YT • Akademik</text>
-          <!-- Filter exclusion -->
-          <path d="M435 150 L435 164 L645 164" fill="none" stroke="#f87171" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="540" y="160" fill="#fca5a5" font-size="9" font-weight="700" text-anchor="middle">Ağ Filtresi Engeli → Otomatik Küresel Hariç</text>
-          <rect x="645" y="146" width="155" height="24" rx="6" fill="rgba(239,68,68,0.12)" stroke="#ef4444"/>
-          <text x="722" y="162" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">Tüm İstemcilerde Durdurulur</text>
+      <div class="grid-2" style="gap:14px">
+        <svg viewBox="0 0 420 170" width="100%" style="background:#07090e;border:1px solid var(--border);border-radius:12px;padding:8px">
+          <text x="14" y="20" fill="#f8fafc" font-size="11.5" font-weight="700">SSH Pass Asimetrik Paket Dağılımı (Bayt)</text>
+          <text x="14" y="34" fill="#768399" font-size="9.5">MTU Patlamaları (1160–1390 B) + Kontrol (110–540 B) + Chaff Dolgu</text>
+          <line x1="14" y1="142" x2="406" y2="142" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <rect x="24" y="102" width="16" height="40" rx="4" fill="#10b981" opacity="0.85"/>
+          <rect x="48" y="58" width="16" height="84" rx="4" fill="#34d399"/>
+          <rect x="72" y="118" width="16" height="24" rx="4" fill="#6ee7b7" opacity="0.7"/>
+          <rect x="96" y="48" width="16" height="94" rx="4" fill="#10b981"/>
+          <rect x="120" y="84" width="16" height="58" rx="4" fill="#34d399" opacity="0.85"/>
+          <rect x="144" y="110" width="16" height="32" rx="4" fill="#6ee7b7" opacity="0.75"/>
+          <rect x="168" y="52" width="16" height="90" rx="4" fill="#10b981"/>
+          <rect x="192" y="96" width="16" height="46" rx="4" fill="#34d399" opacity="0.8"/>
+          <rect x="216" y="44" width="16" height="98" rx="4" fill="#10b981"/>
+          <rect x="240" y="122" width="16" height="20" rx="4" fill="#6ee7b7" opacity="0.7"/>
+          <rect x="264" y="64" width="16" height="78" rx="4" fill="#34d399"/>
+          <rect x="288" y="90" width="16" height="52" rx="4" fill="#10b981" opacity="0.85"/>
+          <rect x="312" y="50" width="16" height="92" rx="4" fill="#34d399"/>
+          <rect x="336" y="114" width="16" height="28" rx="4" fill="#6ee7b7" opacity="0.75"/>
+          <rect x="360" y="68" width="16" height="74" rx="4" fill="#10b981"/>
+          <rect x="384" y="98" width="16" height="44" rx="4" fill="#34d399" opacity="0.85"/>
+          <text x="14" y="159" fill="#6ee7b7" font-size="9.5">● 0–255 B Dinamik Dolgu</text>
+          <text x="152" y="159" fill="#93c5fd" font-size="9.5">● 18–42 sn Jitter Keepalive</text>
+          <text x="292" y="159" fill="#fde047" font-size="9.5">● 16–28 dk Oturum Rotasyonu</text>
+        </svg>
+
+        <svg viewBox="0 0 420 170" width="100%" style="background:#07090e;border:1px solid var(--border);border-radius:12px;padding:8px">
+          <text x="14" y="20" fill="#f8fafc" font-size="11.5" font-weight="700">3 Adaptif Paralel Yerel Sekme (0 GB VPS Kotası)</text>
+          <text x="14" y="34" fill="#768399" font-size="9.5">Tünel yoğunluğu arttıkça paralel sekmeler &amp; HTTP Range otomatik ölçeklenir</text>
+          <rect x="14" y="48" width="114" height="32" rx="8" fill="#0d1f18" stroke="#10b981"/>
+          <text x="71" y="62" fill="#6ee7b7" font-size="10" font-weight="700" text-anchor="middle">Sekme 1 (Birincil)</text>
+          <text x="71" y="74" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Pearson &amp; Sözlük (%80)</text>
+          <rect x="14" y="88" width="114" height="32" rx="8" fill="#0c1926" stroke="#38bdf8"/>
+          <text x="71" y="102" fill="#7dd3fc" font-size="10" font-weight="700" text-anchor="middle">Sekme 2 (Paralel)</text>
+          <text x="71" y="114" fill="#bae6fd" font-size="8.5" text-anchor="middle">Üniversite • Google • YT</text>
+          <rect x="14" y="128" width="114" height="32" rx="8" fill="#181529" stroke="#a78bfa"/>
+          <text x="71" y="142" fill="#ddd6fe" font-size="10" font-weight="700" text-anchor="middle">Sekme 3 (Adaptif)</text>
+          <text x="71" y="154" fill="#c4b5fd" font-size="8.5" text-anchor="middle">HTTP/2 Range (140K–1.8M)</text>
+          <path d="M128 64 C168 64, 175 104, 212 104" fill="none" stroke="#10b981" stroke-width="2"/>
+          <path d="M128 104 L212 104" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+          <path d="M128 144 C168 144, 175 104, 212 104" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="212" y="66" width="194" height="76" rx="10" fill="#10131a" stroke="rgba(255,255,255,0.16)"/>
+          <text x="309" y="88" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Fiziksel Ağ Kartı (IP_UNICAST_IF)</text>
+          <text x="309" y="104" fill="#6ee7b7" font-size="9.5" text-anchor="middle">700+ Temiz Site • 20 Tematik Küme</text>
+          <text x="309" y="119" fill="#94a3b8" font-size="9" text-anchor="middle">520 KB/sn Yerel Tavan • 0 Bayt Disk</text>
+          <text x="309" y="133" fill="#fca5a5" font-size="8.8" text-anchor="middle">Engel Tespiti → Küresel Anlık Hariç</text>
         </svg>
       </div>
     </div>
 
-    <div class="grid-2" style="gap:14px">
+    <div class="grid-2" style="gap:16px">
       <div class="card">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span class="tag green">Doğal Profil</span>
-          <h3 style="margin:0;font-size:15.5px">Tek Tip IP Şüphesini Ortadan Kaldırır</h3>
+          <span class="tag green">Şifreleme &amp; Rotasyon</span>
+          <h3 style="margin:0;font-size:15.5px">Oturum Rotasyonu ve Asimetrik Şekillendirme</h3>
         </div>
-        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.6">
-          Ağ günlüklerinde gün boyu yalnızca tek bir sunucu IP adresine bağlantı görünmesi yerine; yerel ağınız üzerinden olağan, günlük kullanım alışkanlıklarına benzeyen güvenilir HTTPS trafiği oluşur. İsterseniz uygulama ayarlarındaki tek anahtarla dilediğiniz an kapatıp açabilirsiniz.
+        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.62">
+          Sabahtan akşama tek bir TCP bağlantısı tutmak yerine, istemci boşta kaldığı ilk anda (<strong>16–28 dk</strong> rastgele aralıklarla) Kill-Switch kilidini bozmadan yeni <code>HKDF-SHA256</code> anahtarı ve taze soketle oturumu yeniler. Keepalive sinyalleri <strong>18–42 sn</strong> arasında rastgeleleştirilir; giden paketler tarayıcı MTU dağılımına göre bölünür.
         </p>
       </div>
 
       <div class="card">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span class="tag blue">500+ Temiz Site</span>
-          <h3 style="margin:0;font-size:15.5px">İnsansı &amp; Tematik Rastgelelik</h3>
+          <span class="tag blue">700+ Temiz Site</span>
+          <h3 style="margin:0;font-size:15.5px">Genişletilmiş Eğitim, Akademik &amp; Günlük Katalog</h3>
         </div>
-        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.6">
-          Sabit saniye döngüleri veya birbiriyle alakasız eş zamanlı istekler yoktur. Google, Pearson, Cambridge One, Gemini, ChatGPT, YouTube, YouTube Music, Hepsiburada, Anadolu Ajansı ve üniversite/bilim kaynakları gibi <strong>15 tematik kümede</strong> insansı oturum süreleri, rastgele duraksamalar ve değişken boyutlu okumalarla çalışır.
+        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.62">
+          Pearson, Cambridge One, Oxford, Macmillan, British Council, 40+ Türk üniversitesi, DergiPark, YÖK Tez, Google servisleri, Ofis/Bulut araçları, resmi kurumlar (e-Devlet, e-Nabız, MGM, TCDD, THY), Anadolu Ajansı ve temiz e-ticaret/kitap sitelerinden oluşan <strong>700+ doğrulanmış host</strong> ve <strong>20 tematik küme</strong> ile doğal insan gezintisi üretir.
         </p>
       </div>
 
       <div class="card">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span class="tag emerald">0 GB Kota</span>
-          <h3 style="margin:0;font-size:15.5px">Tünel Kotanızdan Asla Düşmez</h3>
+          <span class="tag green">Adaptif 3 Sekme</span>
+          <h3 style="margin:0;font-size:15.5px">Tünel Yoğunluğuna Göre Otomatik Ölçekleme</h3>
         </div>
-        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.6">
-          Arka plan istekleri hem <strong>Proxy</strong> hem de <strong>TUN</strong> modunda doğrudan fiziksel ağ kartınızdan (<code>IP_UNICAST_IF</code>) çıkar; VPS üzerinden geçmediği için paket kotanızdan 0 bayt harcar. Yanıtlar anında bellekte imha edilir, diske çerez veya geçmiş dosyası yazılmaz.
+        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.62">
+          Tünel üzerinden aktif veri akışı arttığında 2. ve 3. paralel yerel sekmeler otomatik hızlanır; <strong>HTTP/2 çoklu akış</strong> ve parçalı <code>HTTP Range</code> istekleriyle (140 KB – 1.8 MB) yerel ağda gerçekçi hacim dengesi korunur. Tüm okumalar RAM içinde <code>io.Discard</code> ile yok edilir, yerel Wi-Fi hızınızı boğmamak için <strong>520 KB/sn</strong> nazik tavan uygulanır ve <strong>VPS kotanızdan 0 GB harcar</strong>.
         </p>
       </div>
 
       <div class="card">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span class="tag amber">Öz-Öğrenen Sistem</span>
+          <span class="tag amber">Öz-Öğrenen Koruma</span>
           <h3 style="margin:0;font-size:15.5px">Küresel Akıllı Filtre Hariç Tutma</h3>
         </div>
-        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.6">
-          Herhangi bir kullanıcının ağında bir adres kurumsal güvenlik duvarı veya web filtresine takılırsa istemci bunu sertifika, başlık veya içerik imzasından anında tanır, o siteyi yerel olarak durdurur ve ana sunucuya bildirir. O andan itibaren <strong>hiçbir istemci</strong> o adrese bir daha istek göndermez; tüm kayıtlar şeffaf biçimde izlenir.
+        <p style="margin:0;font-size:13px;color:var(--text2);line-height:1.62">
+          Herhangi bir istemcinin yerel ağında bir adres web filtresine takılırsa istemci bunu sertifika, başlık veya içerik imzasından anında algılar, yerel olarak durdurur ve ana sunucuya bildirir. O andan itibaren <strong>tüm istemcilerde</strong> o adrese bir daha istek gönderilmez.
         </p>
       </div>
     </div>
