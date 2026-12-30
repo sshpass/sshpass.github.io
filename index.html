@@ -1542,7 +1542,90 @@
           <button type="button" class="btn green sm" onclick="shareViral('whatsapp')">WhatsApp'ta Paylaş</button>
           <button type="button" class="btn ghost sm" onclick="shareViral('telegram')">Telegram'da Paylaş</button>
           <button type="button" class="btn ghost sm" onclick="shareViral('copy', this)">Linki Kopyala</button>
+          <button type="button" class="btn purple sm" onclick="downloadViralInviteCard()">PNG Kart İndir</button>
+          <button type="button" class="btn ghost sm" onclick="toggleViralQR()">QR Kod</button>
         </div>
+      </div>
+      <div id="viralQrBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <img id="viralQrImg" alt="Davet QR Kodu" style="width:116px;height:116px;border-radius:10px;background:#fff;padding:6px">
+        <div style="flex:1;min-width:200px">
+          <strong style="display:block;font-size:13.5px;margin-bottom:4px">Arkadaşın Yanındaysa Kamerayla Okutsun!</strong>
+          <p style="margin:0 0 6px;font-size:12px;color:var(--text2)">Bu QR kod doğrudan senin kişisel davet linkini açar ve Canlı Destek kutusuna davet kodunu otomatik yazar.</p>
+          <code id="viralQrUrlTxt" style="font-size:11px;color:#34d399;word-break:break-all"></code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Davet Kazanç & Şans Simülatörü + Canlı Elçi Liderlik Tablosu -->
+    <div class="grid-2" style="gap:16px;margin-top:16px">
+      <div id="refSimCard" class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+            <h3 style="margin:0">Davet Kazanç &amp; Şans Simülatörü</h3>
+            <span class="tag green">Legend Özel</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+            <span style="color:var(--text2)">Davet Ettiğin Legend Arkadaş Sayısı</span>
+            <strong class="mono" id="refSimCntLbl" style="color:#34d399">5 Arkadaş</strong>
+          </div>
+          <input type="range" id="refSimRange" min="1" max="20" value="5" oninput="updateRefSimulator()" style="padding:0;height:6px;accent-color:#10b981;margin:0 0 14px">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div style="background:#0B0E14;border:1px solid var(--border);border-radius:10px;padding:10px">
+              <div style="font-size:10.5px;color:var(--muted)">Bedava Süre</div>
+              <strong id="refSimDaysOut" class="mono" style="font-size:17px;color:#34d399">+30 Gün</strong>
+            </div>
+            <div style="background:#0B0E14;border:1px solid var(--border);border-radius:10px;padding:10px">
+              <div style="font-size:10.5px;color:var(--muted)">Ekstra Kota</div>
+              <strong id="refSimGBOut" class="mono" style="font-size:17px;color:#38bdf8">+10 GB</strong>
+            </div>
+            <div style="background:#0B0E14;border:1px solid var(--border);border-radius:10px;padding:10px">
+              <div style="font-size:10.5px;color:var(--muted)">Kupon Şansı</div>
+              <strong id="refSimProbOut" class="mono" style="font-size:17px;color:#fcd34d">%38</strong>
+            </div>
+          </div>
+        </div>
+        <div id="refSimNote" style="font-size:12px;color:var(--text2);background:#0B0E14;border:1px solid rgba(16,185,129,0.28);border-radius:9px;padding:9px 11px">
+          5 arkadaşını davet ederek <strong>1 aylık ücretsiz Legend süresi</strong> + yüksek ihtimalle <strong>50 TL / 100 TL kupon</strong> kazanabilirsin!
+        </div>
+      </div>
+
+      <div id="publicLbCard" class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+            <h3 style="margin:0">En Çok Davet Eden Elçiler (Top 5)</h3>
+            <span class="tag amber">Anonim &bull; Canlı</span>
+          </div>
+          <div id="publicLbList" style="display:flex;flex-direction:column;gap:7px;font-size:12.5px">
+            <div style="color:var(--muted);font-size:12px">Liderlik tablosu yükleniyor...</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted)">
+          Gizlilik için kullanıcı adları maskelenir. <strong>1+</strong> Bronz &bull; <strong>3+</strong> Gümüş &bull; <strong>6+</strong> Altın &bull; <strong>10+</strong> Efsane Elçi!
+        </div>
+      </div>
+    </div>
+
+    <!-- 4'lü "Arkadaşına 5 Saniyede Göster" Senaryo Vitrini -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px">
+      <div class="card" style="padding:16px">
+        <span class="tag green" style="margin-bottom:8px">YURT &amp; KAMPÜS</span>
+        <h4 style="margin:0 0 4px;font-size:14.5px">Kısıtlı Ağlarda Tek Tık</h4>
+        <p style="margin:0;font-size:12px;color:var(--text2)">Yönetici izni olmadan Sistem Proxy veya yönetici modunda tam Wintun TUN ile anında kesintisiz bağlantı.</p>
+      </div>
+      <div class="card" style="padding:16px">
+        <span class="tag blue" style="margin-bottom:8px">OYUN &amp; YAYIN</span>
+        <h4 style="margin:0 0 4px;font-size:14.5px">Paylaşımsız Düşük Ping</h4>
+        <p style="margin:0;font-size:12px;color:var(--text2)">Çıkış sunucusu başına maks. 3 kullanıcı kuralıyla kalabalık VPN'lerdeki ping sıçramaları yaşanmaz.</p>
+      </div>
+      <div class="card" style="padding:16px">
+        <span class="tag amber" style="margin-bottom:8px">KURULUMSUZ</span>
+        <h4 style="margin:0 0 4px;font-size:14.5px">Tek .exe · 10 Saniyede Hazır</h4>
+        <p style="margin:0;font-size:12px;color:var(--text2)">Ağır kurulum sihirbazı veya arka plan servisi yok; indir, giriş yap, tek tuşla bağlan.</p>
+      </div>
+      <div class="card" style="padding:16px">
+        <span class="tag green" style="margin-bottom:8px">0 GB KOTA</span>
+        <h4 style="margin:0 0 4px;font-size:14.5px">Doğal Arka Plan Akışı</h4>
+        <p style="margin:0;font-size:12px;color:var(--text2)">3 paralel sekme simülasyonu tamamen yerel ağdan RAM üzerinde çalışır, paket kotanızdan 0 GB tüketir.</p>
       </div>
     </div>
   </section>
@@ -1889,6 +1972,14 @@
   &#128172; Canlı Destek &amp; Satın Al
 </button>
 <div id="webToastStack" class="web-toast-stack"></div>
+<div id="socialProofToast" class="hidden" style="position:fixed;left:18px;bottom:18px;z-index:55;max-width:310px;background:rgba(18,22,31,0.95);backdrop-filter:blur(12px);border:1px solid rgba(16,185,129,0.34);border-radius:12px;padding:10px 13px;box-shadow:0 16px 40px rgba(0,0,0,0.55);display:flex;align-items:center;gap:10px;transition:opacity .3s var(--ease),transform .3s var(--ease)">
+  <span style="width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,0.2);flex-shrink:0"></span>
+  <div style="flex:1;min-width:0;font-size:11.5px;line-height:1.35">
+    <strong id="spToastTitle" style="display:block;color:#f1f5f9">Canlı Sistem Aktivitesi</strong>
+    <span id="spToastSub" style="color:#94a3b8">Legend Plan slotları aktif</span>
+  </div>
+  <button type="button" onclick="dismissSocialProof()" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:15px;padding:0 2px" title="Gizle">&times;</button>
+</div>
 
 <script>
 const STORAGE_KEY = 'pass_is_a_dev_chat_v1';
@@ -1918,6 +2009,147 @@ function webQuickTopic(kind) {
   m.focus();
 }
 
+
+
+let webGrowthMeta = { inviterDays: 3, legendDays: 3, inviterGB: 2, inviteeDays: 2, p50: 8, p100: 1, pFree: 0.01, socialProof: true };
+
+function updateRefSimulator() {
+  const n = parseInt(document.getElementById('refSimRange')?.value || '5', 10) || 1;
+  const perDay = (webGrowthMeta.inviterDays || 3) + (webGrowthMeta.legendDays || 3);
+  const totalDays = n * perDay;
+  const totalGB = +(n * (webGrowthMeta.inviterGB || 2)).toFixed(1);
+  const pSingle = Math.min(0.99, ((webGrowthMeta.p50 || 0) + (webGrowthMeta.p100 || 0) + (webGrowthMeta.pFree || 0)) / 100);
+  const probPct = Math.round((1 - Math.pow(1 - pSingle, n)) * 100);
+  const cEl = document.getElementById('refSimCntLbl');
+  const dEl = document.getElementById('refSimDaysOut');
+  const gEl = document.getElementById('refSimGBOut');
+  const pEl = document.getElementById('refSimProbOut');
+  const nEl = document.getElementById('refSimNote');
+  if (cEl) cEl.textContent = n + ' Arkadaş';
+  if (dEl) dEl.textContent = '+' + totalDays + ' Gün';
+  if (gEl) gEl.textContent = '+' + totalGB + ' GB';
+  if (pEl) pEl.textContent = '%' + probPct;
+  if (nEl) nEl.innerHTML = `<strong>${n} Legend arkadaş</strong> davet ettiğinde toplam <strong>+${totalDays} gün bedava süre</strong>, <strong>+${totalGB} GB kota</strong> ve <strong>%${probPct} ihtimalle</strong> şanslı indirim kuponu kazanırsın!`;
+}
+
+function toggleViralQR() {
+  const box = document.getElementById('viralQrBox');
+  const img = document.getElementById('viralQrImg');
+  const txt = document.getElementById('viralQrUrlTxt');
+  if (!box) return;
+  const code = (document.getElementById('viralRefInp')?.value || '').trim().toUpperCase();
+  const url = buildViralShareLink(code);
+  if (img) img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
+  if (txt) txt.textContent = url;
+  box.classList.toggle('hidden');
+}
+
+function downloadViralInviteCard() {
+  const code = (document.getElementById('viralRefInp')?.value || '').trim().toUpperCase() || 'SSH-LEGEND';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080; canvas.height = 560;
+  const ctx = canvas.getContext('2d');
+  // Midnight Slate & Emerald dark poster
+  const bg = ctx.createLinearGradient(0, 0, 1080, 560);
+  bg.addColorStop(0, '#090B0F'); bg.addColorStop(0.6, '#0E171D'); bg.addColorStop(1, '#0A1E19');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 560);
+  // Subtle frame border
+  ctx.strokeStyle = 'rgba(16,185,129,0.45)'; ctx.lineWidth = 3;
+  ctx.strokeRect(24, 24, 1032, 512);
+  // Top badge
+  ctx.fillStyle = 'rgba(16,185,129,0.16)'; ctx.fillRect(64, 58, 340, 42);
+  ctx.fillStyle = '#34D399'; ctx.font = 'bold 19px monospace';
+  ctx.fillText('SSH PASS  •  ÖZEL DAVETİYE', 84, 86);
+  // Headline
+  ctx.fillStyle = '#F1F5F9'; ctx.font = 'bold 46px "Segoe UI", sans-serif';
+  ctx.fillText('Tek Tıkla Yüksek Hızlı', 64, 168);
+  ctx.fillStyle = '#34D399';
+  ctx.fillText('Kesintisiz & Güvenli Erişim', 64, 224);
+  // Code box
+  ctx.fillStyle = '#090B0F'; ctx.fillRect(64, 265, 520, 118);
+  ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.5; ctx.strokeRect(64, 265, 520, 118);
+  ctx.fillStyle = '#94A3B8'; ctx.font = '600 17px "Segoe UI", sans-serif';
+  ctx.fillText('KİŞİSEL DAVET KODUM (LEGEND PLAN)', 92, 302);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 48px monospace';
+  ctx.fillText(code, 92, 360);
+  // Right benefits panel
+  ctx.fillStyle = '#12161F'; ctx.fillRect(620, 130, 396, 330);
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5; ctx.strokeRect(620, 130, 396, 330);
+  ctx.fillStyle = '#34D399'; ctx.font = 'bold 20px "Segoe UI", sans-serif';
+  ctx.fillText('Neden SSH Pass?', 650, 174);
+  const perks = [
+    '✓  Kurulumsuz tek .exe (TUN + Proxy)',
+    '✓  Maks. 3 kişi / VPS (Düşük ping)',
+    '✓  0 GB doğal arka plan trafiği',
+    '✓  Davetle +' + (webGrowthMeta.inviteeDays || 2) + ' gün anında hediye',
+    '✓  %8 50TL • %1 100TL • %0.01 Ücretsiz'
+  ];
+  ctx.fillStyle = '#E2E8F0'; ctx.font = '500 19px "Segoe UI", sans-serif';
+  perks.forEach((line, i) => ctx.fillText(line, 650, 224 + i * 44));
+  // Footer URL
+  ctx.fillStyle = '#94A3B8'; ctx.font = '600 20px monospace';
+  ctx.fillText('sshpass.com.tr/?ref=' + code, 64, 456);
+  ctx.fillStyle = '#64748B'; ctx.font = '16px "Segoe UI", sans-serif';
+  ctx.fillText('Kodu sitedeki Canlı Destek formuna yaz, hediye günlerin otomatik eklensin.', 64, 492);
+  const a = document.createElement('a');
+  a.download = 'SSHPass-Davet-' + code + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showWebToast('PNG Davet Kartı indirildi! WhatsApp/Discord/Story üzerinden paylaşabilirsin.');
+}
+
+async function loadPublicLeaderboard() {
+  const box = document.getElementById('publicLbList');
+  if (!box) return;
+  try {
+    const r = await apiFetch('/api/public/leaderboard', { cache: 'no-store' });
+    if (!r.ok) throw new Error('lb');
+    const items = await r.json();
+    if (!Array.isArray(items) || !items.length) {
+      box.innerHTML = '<div style="background:#0B0E14;border:1px solid var(--border);border-radius:10px;padding:14px;color:var(--text2)">İlk sırayı kapmaya hazır mısın? Davet kodunu paylaşarak <strong>#1 Efsane Elçi</strong> rozetinin ilk sahibi sen ol!</div>';
+      return;
+    }
+    box.innerHTML = items.map(it => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0B0E14;border:1px solid var(--border);border-radius:9px;padding:8px 11px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="tag ${it.rank === 1 ? 'amber' : 'green'}">#${it.rank}</span>
+        <strong class="mono">${esc(it.masked)}</strong>
+        <span class="tag blue" style="font-size:10px">${esc(it.badge)}</span>
+      </div>
+      <span class="mono" style="color:#34d399;font-size:11.5px"><strong>${it.invites}</strong> davet (+ ${it.bonus_days}g)</span>
+    </div>`).join('');
+  } catch (_) {
+    box.innerHTML = '<div style="color:var(--muted);font-size:12px">Liderlik tablosu hazır.</div>';
+  }
+}
+
+let spDismissed = false, spIdx = 0;
+function dismissSocialProof() {
+  spDismissed = true;
+  const el = document.getElementById('socialProofToast');
+  if (el) el.classList.add('hidden');
+}
+function startSocialProofTicker() {
+  const feed = [
+    ['Legend Plan Aktivasyonu', 'Yeni bir kullanıcı tek tıkla TUN moduna bağlandı'],
+    ['Davet Bonusu Tanımlandı', 'Bir Legend üyesi arkadaş davetiyle +3 Gün kazandı'],
+    ['Düşük Gecikme Altyapısı', 'Çıkış VPS slotları maks. 3 kişiyle izole çalışıyor'],
+    ['Şanslı Ödül Çarkı Aktif', 'Her Legend davetinde 50 TL / 100 TL / Ücretsiz KEY şansı'],
+    ['0 GB Doğal Trafik', 'Arka plan akışı yerel ağdan 0 GB kotayla çalışıyor']
+  ];
+  const tick = () => {
+    const el = document.getElementById('socialProofToast');
+    if (!el || spDismissed || !webGrowthMeta.socialProof) return;
+    const [t, sub] = feed[spIdx % feed.length];
+    spIdx++;
+    const te = document.getElementById('spToastTitle');
+    const se = document.getElementById('spToastSub');
+    if (te) te.textContent = t;
+    if (se) se.textContent = sub;
+    el.classList.remove('hidden');
+    setTimeout(() => { if (!spDismissed && el) el.classList.add('hidden'); }, 6500);
+  };
+  setTimeout(() => { tick(); setInterval(tick, 22000); }, 7000);
+}
 
 function buildViralShareLink(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase();
@@ -2962,6 +3194,9 @@ function resetChatSession() {
     if (Array.isArray(cp) && cp.length) { plansCache = cp; populatePlanSelect(cp); renderPlans(cp); }
   } catch (_) {}
   initViralRefCapture();
+  updateRefSimulator();
+  loadPublicLeaderboard();
+  startSocialProofTicker();
   loadPlans();
   loadStatus();
   setInterval(() => {
