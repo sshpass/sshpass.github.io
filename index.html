@@ -344,6 +344,89 @@
   @media (max-width: 960px) { .hero-stage, .chat-shell { grid-template-columns: 1fr; } .arch-flow { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } .nav-burger { display: inline-flex; align-items: center; justify-content: center; } }
   @media (max-width: 780px) { .photo-strip, .setup-steps { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .arch-flow, .hero-metrics { grid-template-columns: 1fr; } .metric { border-right: none; border-bottom: 1px solid var(--border); } .metric:last-child { border-bottom: none; } }
+
+/* === v4.4.1 Competitive Positioning: Premium vs 50 TL Cheap Logging Services === */
+.cmp-danger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 860px) { .cmp-danger-grid { grid-template-columns: 1fr; } }
+.cmp-danger-card {
+  background: linear-gradient(180deg, rgba(244,63,94,0.06), rgba(15,23,42,0.75));
+  border: 1px solid rgba(244,63,94,0.22);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmp-danger-head { display: flex; align-items: center; gap: 10px; }
+.cmp-danger-ico {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.32);
+  color: #fb7185; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.cmp-danger-card h3 { font-size: 14.5px; margin: 0; color: #ffe4e6; }
+.cmp-danger-card p { font-size: 12.5px; line-height: 1.55; color: var(--text2); margin: 0; }
+
+.cmp-xray-box {
+  background: var(--panel);
+  border: 1px solid rgba(16,185,129,0.28);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.cmp-xray-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.cmp-xray-tabs button {
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text2);
+  padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: all .15s ease;
+}
+.cmp-xray-tabs button.active {
+  background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.5); color: #34d399;
+}
+.cmp-xray-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 780px) { .cmp-xray-grid { grid-template-columns: 1fr; } }
+.cmp-side {
+  border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cmp-side.pro { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.34); }
+.cmp-side.cheap { background: rgba(244,63,94,0.06); border: 1px solid rgba(244,63,94,0.24); }
+.cmp-side-title { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.cmp-side.pro .cmp-side-title { color: #34d399; }
+.cmp-side.cheap .cmp-side-title { color: #fb7185; }
+.cmp-meter { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
+.cmp-meter > span { display: block; height: 100%; border-radius: 99px; transition: width .35s ease; }
+
+.cmp-table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+.cmp-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.cmp-table th, .cmp-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; vertical-align: top; }
+.cmp-table thead th { background: rgba(255,255,255,0.025); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.cmp-table thead th.col-pro { color: #34d399; background: rgba(16,185,129,0.10); }
+.cmp-table thead th.col-cheap { color: #fb7185; background: rgba(244,63,94,0.08); }
+.cmp-table tbody tr:last-child td { border-bottom: none; }
+.cmp-table tbody tr:hover td { background: rgba(255,255,255,0.018); }
+.cmp-table td.col-pro { background: rgba(16,185,129,0.04); color: #ecfdf5; font-weight: 500; }
+.cmp-table td.col-cheap { background: rgba(244,63,94,0.025); color: #fda4af; }
+.cmp-ok { color: #34d399; font-weight: 700; margin-right: 6px; }
+.cmp-no { color: #f43f5e; font-weight: 700; margin-right: 6px; }
+
+.cmp-cta-bar {
+  background: linear-gradient(90deg, rgba(16,185,129,0.13), rgba(15,23,42,0.85));
+  border: 1px solid rgba(16,185,129,0.34);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 </style>
 <style id="midnightWebV32">
   /* === v3.2.0 MIDNIGHT SLATE & PRECISION EMERALD === */
@@ -605,6 +688,7 @@
       <a href="#guvenlik-dogrulama">VirusTotal &amp; Gizlilik</a>
       <a href="#indir">İndir &amp; Rehber</a>
       <a href="#kurallar">Kurallar</a>
+      <a href="#karsilastirma">Neden SSH Pass?</a>
       <a href="#planlar">Planlar</a>
       <a href="#iade-kosullari">İade &amp; Koşullar</a>
       <a href="#sorgula">Durum Sorgula</a>
@@ -622,6 +706,7 @@
     <a href="#guvenlik-dogrulama" onclick="closeMobileMenu()">VirusTotal &amp; Gizlilik</a>
     <a href="#indir" onclick="closeMobileMenu()">İndir &amp; Rehber</a>
     <a href="#kurallar" onclick="closeMobileMenu()">Kurallar</a>
+    <a href="#karsilastirma" onclick="closeMobileMenu()">Neden SSH Pass? (50 TL Farkı)</a>
     <a href="#planlar" onclick="closeMobileMenu()">Planlar</a>
     <a href="#iade-kosullari" onclick="closeMobileMenu()">İade &amp; Koşullar</a>
     <a href="#sorgula" onclick="closeMobileMenu()">Durum Sorgula</a>
@@ -644,6 +729,7 @@
       <div class="hero-actions">
         <a href="#indir" class="btn green">Windows İstemciyi İndir (.exe)</a>
         <a href="#planlar" class="btn">Planları İncele</a>
+        <a href="#karsilastirma" class="btn ghost">50 TL Servislerle Kıyasla</a>
         <a href="#sohbet" class="btn ghost">Canlı Sohbet ile Satın Al</a>
         <button type="button" id="btnShareSite" class="btn ghost sm" onclick="copyShareLink(this)" title="Site bağlantısını kopyala">Link Kopyala</button>
       </div>
@@ -1361,11 +1447,173 @@
     </div>
   </section>
 
+
+  <!-- Neden Ucuz Loglayan Servisler Yerine SSH Pass? (v4.4.1) -->
+  <section id="karsilastirma">
+    <div class="sec-head">
+      <div>
+        <span class="tag green" style="margin-bottom:8px;display:inline-block">GERÇEK MALİYET &amp; GİZLİLİK KIYASLAMASI</span>
+        <h2>Neden 50 TL'lik Ucuz Servisler Yerine SSH Pass?</h2>
+        <p>Piyasadaki 50 TL'lik ucuz hizmetlerin ayakta kalmasının iki yolu vardır: <strong>ya aynı sunucuya 50+ kişiyi doldururlar ya da trafik kayıtlarınızı (loglarınızı) tutarlar.</strong> Hızınızı, gizliliğinizi ve paranızı riske atmadan aradaki teknik farkı inceleyin.</p>
+      </div>
+    </div>
+
+    <!-- 3 Hidden Dangers of 50 TL Cheap Services -->
+    <div class="cmp-danger-grid">
+      <div class="cmp-danger-card">
+        <div class="cmp-danger-head">
+          <div class="cmp-danger-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>1. "Hizmet Ucuzsa, Ürün Sensin" (Loglama Riski)</h3>
+        </div>
+        <p>50 TL'ye temiz IP, yüksek bant genişliği ve güvenli sunucu maliyeti kurtarmaz. Ucuz sağlayıcılar girdiğiniz siteleri, DNS sorgularınızı ve IP geçmişinizi kayıt altında tutar. <strong>SSH Pass'te disk loglaması sıfırdır (%0 Log / RAM-Only).</strong></p>
+      </div>
+
+      <div class="cmp-danger-card">
+        <div class="cmp-danger-head">
+          <div class="cmp-danger-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>2. Tek Sunucuda 50+ Kişi = Kara Liste &amp; Çökme</h3>
+        </div>
+        <p>Onlarca kişi aynı paylaşımlı IP'den çıkış yaptığında akşam saatlerinde hız dibe vurur, Google/bankalar sürekli CAPTCHA çıkarır ve ağ filtreleri IP'yi hızla kara listeye alır. <strong>SSH Pass'te çıkış VPS başına maks. 3 kullanıcı kuralı vardır.</strong></p>
+      </div>
+
+      <div class="cmp-danger-card">
+        <div class="cmp-danger-head">
+          <div class="cmp-danger-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>3. Kill Switch Yok = Anlık IP Sızıntısı</h3>
+        </div>
+        <p>Ucuz konfigürasyonlarda bağlantı 1 saniye bile kopsa gerçek yerel IP'niz anında açığa çıkar; tekdüze tünel trafiği hemen tespit edilir. <strong>SSH Pass'te Otomatik Kill Switch, Asimetrik Şekillendirme ve 0 GB Doğal Arka Plan Trafiği yerleşiktir.</strong></p>
+      </div>
+    </div>
+
+    <!-- Interactive Value X-Ray -->
+    <div class="cmp-xray-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <strong style="font-size:14.5px;color:var(--text)">Etkileşimli Teknik Röntgen</strong>
+          <div style="font-size:12px;color:var(--muted)">Bir başlık seçerek SSH Pass ile 50 TL'lik ucuz servislerin somut farkını canlı kıyaslayın.</div>
+        </div>
+        <div class="cmp-xray-tabs" id="cmpXrayTabs">
+          <button type="button" class="active" onclick="setCmpXray('privacy', this)">Gizlilik &amp; Loglama</button>
+          <button type="button" onclick="setCmpXray('density', this)">Hız &amp; Yoğunluk (3 vs 50)</button>
+          <button type="button" onclick="setCmpXray('cost', this)">Akıllı Maliyet &amp; Ödül</button>
+        </div>
+      </div>
+      <div id="cmpXrayBody" class="cmp-xray-grid">
+        <div class="cmp-side pro">
+          <div class="cmp-side-title">SSH Pass Premium • Sıfır Log Mimarisi</div>
+          <div style="font-size:20px;font-weight:800;color:#34d399">0 Bayt Trafik Kaydı</div>
+          <div class="cmp-meter"><span style="width:4%;background:#10b981"></span></div>
+          <p style="font-size:12.5px;color:var(--text2);margin:0">Ziyaret edilen siteler, DNS sorguları ve paket içerikleri hiçbir diske yazılmaz. Oturum kapandığında tüm bellek izleri otomatik temizlenir.</p>
+        </div>
+        <div class="cmp-side cheap">
+          <div class="cmp-side-title">50 TL Ucuz Servisler • Tam Kayıt Riski</div>
+          <div style="font-size:20px;font-weight:800;color:#fb7185">%100 IP + DNS + Geçmiş Logu</div>
+          <div class="cmp-meter"><span style="width:96%;background:#f43f5e"></span></div>
+          <p style="font-size:12.5px;color:#fecdd3;margin:0">Ucuz maliyetin açığını kapatmak için bağlantı geçmişiniz, IP adresiniz ve trafik akışınız sunucuda tutulabilir veya üçüncü taraflarla paylaşılabilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12-Dimension Feature Matrix -->
+    <div class="cmp-table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th style="width:26%">Kriter</th>
+            <th class="col-pro" style="width:39%">SSH Pass (Premium &amp; Sıfır Log)</th>
+            <th class="col-cheap" style="width:35%">50 TL'lik Ucuz Servisler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loglama &amp; Gizlilik</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>%0 Sıfır Log (RAM-Only), disk yazımı ve trafik takibi yok</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Trafik, DNS ve IP kayıtları tutulur — veri gizliliği belirsiz</td>
+          </tr>
+          <tr>
+            <td><strong>Sunucu Yoğunluğu</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Çıkış VPS başına maks. 3 kullanıcı — adanmış hat kararlılığı</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Tek sunucuda 30–100+ kişi — akşam hız çökmesi ve kara liste</td>
+          </tr>
+          <tr>
+            <td><strong>Gelişmiş Ağ Gizliliği</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Asimetrik paket şekillendirme + gerçek tarayıcı profili + 0 GB doğal trafik</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Standart tekdüze tünel — ilk paket incelemesinde tespit ve engel</td>
+          </tr>
+          <tr>
+            <td><strong>IP Sızıntı Koruması</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Otomatik IPv4/IPv6 Kill Switch + Bölünmüş Tünel (Split Tunnel)</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Kill Switch yok — kopma anında gerçek IP doğrudan açığa çıkar</td>
+          </tr>
+          <tr>
+            <td><strong>Bağlantı Motoru</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Wintun TUN (Tüm Sistem &amp; Oyunlar) + Yönetici İzinsiz Sistem Proxy</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Sadece kararsız tarayıcı proxy'si veya karmaşık manuel ayarlar</td>
+          </tr>
+          <tr>
+            <td><strong>Otomatik Sunucu Geçişi</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Anlık otomatik yedek VPS geçişi (Failover) + Kill Switch koruması</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Sunucu düşünce saatlerce/günlerce internet erişimi kesilir</td>
+          </tr>
+          <tr>
+            <td><strong>Şifreleme &amp; Rotasyon</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>AEAD ChaCha20-Poly1305 + 16–28 dk'da bir kesintisiz anahtar rotasyonu</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Statik sabit anahtar, eski şifreleme, değişken dolgu yok</td>
+          </tr>
+          <tr>
+            <td><strong>Güvenlik Doğrulaması</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>VirusTotal doğrulanmış, SHA-256 imzalı tek <code>.exe</code> + antivirüs korumalı VPS</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Kaynak ve güvenlik denetimi yok, güvensiz paylaşımlı dosyalar</td>
+          </tr>
+          <tr>
+            <td><strong>Kurulum &amp; Güncelleme</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Kurulumsuz tek tık <code>.exe</code> + uygulama içi tek tık otomatik güncelleme</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Sürekli bozulan konfig dosyaları, her engelde manuel ayar arayışı</td>
+          </tr>
+          <tr>
+            <td><strong>Teslimat &amp; Destek</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Shopier güvencesiyle anında otomatik teslimat + uygulama içi canlı destek</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Cevapsız mesajlar, sorun çıkınca ortadan kaybolan satıcılar</td>
+          </tr>
+          <tr>
+            <td><strong>Kazandıran Ekosistem</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Legend Davet (+3 gün + bonus GB) + Şans Çarkı (50/100 TL &amp; Ücretsiz Lisans)</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Sıfır sadakat, sıfır bonus, sıfır geri kazanım</td>
+          </tr>
+          <tr>
+            <td><strong>Gerçek Uzun Vadeli Bedel</strong></td>
+            <td class="col-pro"><span class="cmp-ok">&#10003;</span>Kesintisiz tek çözüm + davet ödülleriyle kendi maliyetini çıkarır</td>
+            <td class="col-cheap"><span class="cmp-no">&#10007;</span>Engellenip kapanan ucuz hesaplara defalarca ödenen çöpe gitmiş para</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Viral Share & Conversion Bar -->
+    <div class="cmp-cta-bar">
+      <div>
+        <strong style="font-size:14px;color:#ecfdf5">"50 TL'ye veren var, neden SSH Pass?" diye soran arkadaşına tek tıkla göster</strong>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">Kıyaslama görselini PNG indirip WhatsApp/Discord grubuna atabilir veya hazır özeti kopyalayabilirsin.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn green sm" onclick="downloadCompareCardPNG()">Kıyaslama Kartını PNG İndir</button>
+        <button type="button" class="btn ghost sm" onclick="copyComparePitch(this)">İkna Özetini Kopyala</button>
+        <a href="#planlar" class="btn sm">Güvenli Planları Gör &rarr;</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Planlar -->
   <section id="planlar">
     <div class="sec-head">
       <div>
-        <h2>Güncel Planlar ve Fiyatlandırma</h2>
+        <h2>Güncel Planlar ve Fiyatlandırma <a href="#karsilastirma" class="tag green" style="font-size:11px;vertical-align:middle;margin-left:8px;text-decoration:none">50 TL'lik ucuz servislerle kıyasla &rarr;</a></h2>
         <p>Planlar ana sunucudaki canlı ayarlarla senkronizedir. Size uygun paketi seçip satın alabilir veya canlı destekten kod talep edebilirsiniz.</p>
       </div>
     </div>
@@ -3374,6 +3622,160 @@ function resetChatSession() {
     if (btnCmd) btnCmd.addEventListener('click', () => cp('Get-FileHash .\\user_client.exe -Algorithm SHA256', btnCmd, 'PowerShell Komutu Kopyala'));
     if (btnHash) btnHash.addEventListener('click', () => cp(shaEl.textContent || '', btnHash, 'Hash Kopyala'));
   })();
+
+
+  // === v4.4.1 Competitive Positioning: Interactive X-Ray & PNG Comparison Card ===
+  window.setCmpXray = function(mode, btn) {
+    const tabs = document.querySelectorAll('#cmpXrayTabs button');
+    tabs.forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const box = document.getElementById('cmpXrayBody');
+    if (!box) return;
+    if (mode === 'density') {
+      box.innerHTML =
+        '<div class="cmp-side pro">' +
+          '<div class="cmp-side-title">SSH Pass Premium • Adanmış Slot Limiti</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#34d399">Maks. 3 Kişi / Çıkış VPS</div>' +
+          '<div class="cmp-meter"><span style="width:18%;background:#10b981"></span></div>' +
+          '<p style="font-size:12.5px;color:var(--text2);margin:0">Her çıkış sunucusu en fazla 3 eşzamanlı kullanıcıyla sınırlandırılır. Akşam yoğunluğunda bile ping stabil kalır, IP temizliğini korur.</p>' +
+        '</div>' +
+        '<div class="cmp-side cheap">' +
+          '<div class="cmp-side-title">50 TL Ucuz Servisler • Aşırı Satış (Overselling)</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#fb7185">50 – 100+ Kişi Tek IP Üzerinde</div>' +
+          '<div class="cmp-meter"><span style="width:98%;background:#f43f5e"></span></div>' +
+          '<p style="font-size:12.5px;color:#fecdd3;margin:0">Tek ucuz sunucu onlarca kişiye satılır. Bant genişliği boğulur, oyunlarda yüksek ping/paket kaybı başlar ve IP kısa sürede kara listeye düşer.</p>' +
+        '</div>';
+    } else if (mode === 'cost') {
+      box.innerHTML =
+        '<div class="cmp-side pro">' +
+          '<div class="cmp-side-title">SSH Pass Premium • Kendi Kendini Ödeyen Sistem</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#34d399">+3 Gün + Bonus GB + Şans Çarkı</div>' +
+          '<div class="cmp-meter"><span style="width:88%;background:#10b981"></span></div>' +
+          '<p style="font-size:12.5px;color:var(--text2);margin:0">Legend pakette arkadaş davet ederek sınırsız +3 gün ve şans çarkından 50 TL / 100 TL kupon veya Ücretsiz Lisans kazanırsınız. Tek seferde sorunsuz kalite.</p>' +
+        '</div>' +
+        '<div class="cmp-side cheap">' +
+          '<div class="cmp-side-title">50 TL Ucuz Servisler • Gizli Tekrar Maliyeti</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#fb7185">Engellenen Hesaplar + Sıfır İade</div>' +
+          '<div class="cmp-meter"><span style="width:12%;background:#f43f5e"></span></div>' +
+          '<p style="font-size:12.5px;color:#fecdd3;margin:0">Birkaç gün sonra yavaşlayan veya engellenen ucuz servisler yüzünden ayda 2–3 kez yeniden servis ararsınız — hem zamanınız hem gizliliğiniz gider.</p>' +
+        '</div>';
+    } else {
+      box.innerHTML =
+        '<div class="cmp-side pro">' +
+          '<div class="cmp-side-title">SSH Pass Premium • Sıfır Log Mimarisi</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#34d399">0 Bayt Trafik Kaydı</div>' +
+          '<div class="cmp-meter"><span style="width:4%;background:#10b981"></span></div>' +
+          '<p style="font-size:12.5px;color:var(--text2);margin:0">Ziyaret edilen siteler, DNS sorguları ve paket içerikleri hiçbir diske yazılmaz. Oturum kapandığında tüm bellek izleri otomatik temizlenir.</p>' +
+        '</div>' +
+        '<div class="cmp-side cheap">' +
+          '<div class="cmp-side-title">50 TL Ucuz Servisler • Tam Kayıt Riski</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#fb7185">%100 IP + DNS + Geçmiş Logu</div>' +
+          '<div class="cmp-meter"><span style="width:96%;background:#f43f5e"></span></div>' +
+          '<p style="font-size:12.5px;color:#fecdd3;margin:0">Ucuz maliyetin açığını kapatmak için bağlantı geçmişiniz, IP adresiniz ve trafik akışınız sunucuda tutulabilir veya üçüncü taraflarla paylaşılabilir.</p>' +
+        '</div>';
+    }
+  };
+
+  window.copyComparePitch = function(btn) {
+    const code = (document.getElementById('viralMyCode') && document.getElementById('viralMyCode').value || '').trim().toUpperCase();
+    const link = code ? ('https://sshpass.com.tr/?ref=' + encodeURIComponent(code) + '#karsilastirma') : 'https://sshpass.com.tr/#karsilastirma';
+    const txt =
+      "50 TL'lik loglayan, 50 kişinin doluştuğu ucuz servislerle risk alma! " +
+      "SSH Pass'te %0 Sıfır Log (RAM-Only), çıkış VPS başına maks. 3 kişi, Otomatik Kill Switch, Asimetrik Şekillendirme ve 0 GB Doğal Trafik var. " +
+      "Aradaki farkı kendin gör: " + link;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = 'Kopyalandı!';
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    }
+    if (typeof showWebToast === 'function') showWebToast('Kıyaslama özeti panoya kopyalandı!');
+  };
+
+  window.downloadCompareCardPNG = function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 560;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    // Background
+    const bg = ctx.createLinearGradient(0, 0, 1080, 560);
+    bg.addColorStop(0, '#070b14');
+    bg.addColorStop(0.55, '#0b1220');
+    bg.addColorStop(1, '#061512');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 560);
+
+    // Subtle border
+    ctx.strokeStyle = 'rgba(16,185,129,0.45)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(18, 18, 1044, 524);
+
+    // Header
+    ctx.fillStyle = '#34d399';
+    ctx.font = '700 18px system-ui, Segoe UI, sans-serif';
+    ctx.fillText('SSH PASS  •  GERÇEK KIYASLAMA', 52, 68);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 32px system-ui, Segoe UI, sans-serif';
+    ctx.fillText('50 TL Loglayan Ucuz Servisler  vs.  SSH Pass Premium', 52, 110);
+
+    // Left Box: Cheap
+    ctx.fillStyle = 'rgba(244,63,94,0.10)';
+    ctx.fillRect(52, 138, 468, 336);
+    ctx.strokeStyle = 'rgba(244,63,94,0.45)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(52, 138, 468, 336);
+    ctx.fillStyle = '#fb7185';
+    ctx.font = '800 20px system-ui, Segoe UI, sans-serif';
+    ctx.fillText('50 TL Ucuz Servisler', 76, 178);
+    const bad = [
+      'X  Trafik, IP ve DNS loglaması yapar',
+      'X  Tek sunucuya 50-100+ kişi doldurur',
+      'X  Kill Switch yok (kopunca gerçek IP sızar)',
+      'X  Ağ taramasında kolayca tespit edilir',
+      'X  Sadece kararsız proxy / sık kesinti',
+      'X  Sorun çıkınca cevapsız destek'
+    ];
+    ctx.fillStyle = '#fecdd3';
+    ctx.font = '500 17px system-ui, Segoe UI, sans-serif';
+    bad.forEach((line, i) => ctx.fillText(line, 76, 222 + i * 40));
+
+    // Right Box: SSH Pass
+    ctx.fillStyle = 'rgba(16,185,129,0.12)';
+    ctx.fillRect(558, 138, 470, 336);
+    ctx.strokeStyle = 'rgba(16,185,129,0.65)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(558, 138, 470, 336);
+    ctx.fillStyle = '#34d399';
+    ctx.font = '800 20px system-ui, Segoe UI, sans-serif';
+    ctx.fillText('SSH Pass Premium', 582, 178);
+    const good = [
+      '✓  %0 Sıfır Log (RAM-Only, disk yazımı yok)',
+      '✓  Çıkış VPS başına maks. 3 kullanıcı',
+      '✓  Otomatik Kill Switch + Split Tunnel',
+      '✓  Asimetrik şekillendirme + 0 GB doğal trafik',
+      '✓  TUN + Proxy çift motor + otomatik failover',
+      '✓  Legend Davet (+3 gün) + Şans Çarkı ödülleri'
+    ];
+    ctx.fillStyle = '#ecfdf5';
+    ctx.font = '600 17px system-ui, Segoe UI, sans-serif';
+    good.forEach((line, i) => ctx.fillText(line, 582, 222 + i * 40));
+
+    // Footer
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 16px system-ui, Segoe UI, sans-serif';
+    ctx.fillText('https://sshpass.com.tr/#karsilastirma  •  %0 Log  •  VirusTotal Temiz Tek .exe', 52, 514);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'SSHPass-Neden-50TL-Degil-Kiyaslama.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (typeof showWebToast === 'function') showWebToast('Kıyaslama PNG kartı indirildi! WhatsApp veya Discord grubunda paylaşabilirsin.');
+  };
 
   // All sections remain visible by default (no opacity:0 scroll-hide trap)
 })();
