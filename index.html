@@ -1378,7 +1378,14 @@
         <button type="button" class="btn ghost sm" onclick="showModeAdvice('web')">Sadece Tarayıcı</button>
       </div>
     </div>
-        <div class="plans-trust-strip">
+        <div id="urgencyRibbon" class="card hidden" style="margin-bottom:14px;padding:10px 14px;border-color:rgba(16,185,129,0.38);background:linear-gradient(90deg,rgba(16,185,129,0.10),rgba(56,189,248,0.06));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#ecfdf5">
+        <span class="tag green">CANLI KAPASİTE</span>
+        <strong id="urgencyRibbonTxt">Çıkış VPS başına maks. 3 kullanıcı — yüksek hızlı slotlar sınırlıdır.</strong>
+      </div>
+      <span id="socialProofBadge" class="tag blue hidden">Aktif Yük Dengeleme • 7/24 Kesintisiz</span>
+    </div>
+    <div class="plans-trust-strip">
       <div class="pts-item">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <div><strong>Anında Teslimat</strong><span>Onay sonrası dakikalar içinde aktif</span></div>
@@ -1437,6 +1444,34 @@
         </div>
       </div>
       <div id="paymentMethodsGrid" class="grid-2" style="gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- Arkadaşını Davet Et & Ücretsiz Gün Kazan (Admin Panelden Yönetilebilir) -->
+  <section id="davet">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">DAVET ET &amp; KAZAN &bull; OTOMATİK ÖDÜL</span>
+        <h2>Arkadaşını Davet Et, Ücretsiz Süre &amp; Kota Kazan</h2>
+        <p>Her SSH Pass kullanıcısının kendine özel <code>SSH-XXXXXX</code> davet kodu vardır. Davet kodunuzla kayıt olan her arkadaşınızda hem siz hem arkadaşınız otomatik bonus kazanır.</p>
+      </div>
+    </div>
+    <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+      <div class="card">
+        <div class="icon-box">01 &bull; KODUNU PAYLAŞ</div>
+        <h3>Uygulamadan Tek Tıkla Kopyala</h3>
+        <p>Windows uygulamasındaki <strong>Ayarlar</strong> sekmesinden kendi <code>SSH-XXXXXX</code> davet kodunuzu kopyalayıp arkadaşınıza gönderin.</p>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,0.4)">
+        <div class="icon-box">02 &bull; SENİN ÖDÜLÜN</div>
+        <h3>Her Davette <span id="refInviterDaysVal">+3</span> Gün &amp; <span id="refInviterGBVal">+2</span> GB</h3>
+        <p>Arkadaşınız lisans kodu ile kayıt olurken sizin davet kodunuzu girdiğinde mevcut sürenize ve kotanıza otomatik eklenir.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">03 &bull; ARKADAŞININ ÖDÜLÜ</div>
+        <h3>Yeni Kayıtta <span id="refInviteeDaysVal">+2</span> Gün Hediye</h3>
+        <p>Davet koduyla katılan arkadaşınızın paket süresine anında ekstra kullanım günü eklenir; üstelik davet sınırı yoktur.</p>
+      </div>
     </div>
   </section>
 
