@@ -1447,30 +1447,80 @@
     </div>
   </section>
 
-  <!-- Arkadaşını Davet Et & Ücretsiz Gün Kazan (Admin Panelden Yönetilebilir) -->
+    <!-- Arkadaşını Davet Et, Legend Bonusu & Şanslı Ödül Çarkı (Admin Panelden Yönetilebilir) -->
   <section id="davet">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">DAVET ET &amp; KAZAN &bull; OTOMATİK ÖDÜL</span>
-        <h2>Arkadaşını Davet Et, Ücretsiz Süre &amp; Kota Kazan</h2>
-        <p>Her SSH Pass kullanıcısının kendine özel <code>SSH-XXXXXX</code> davet kodu vardır. Davet kodunuzla kayıt olan her arkadaşınızda hem siz hem arkadaşınız otomatik bonus kazanır.</p>
+        <span class="sec-kicker">DAVET ET &amp; KAZAN &bull; OTOMATİK ŞANSLI ÖDÜL ÇARKI</span>
+        <h2>Arkadaşını Davet Et: Ek Süre, Kota ve Şanslı Kuponlar Kazan</h2>
+        <p>Her kullanıcının kendine özel <code>SSH-XXXXXX</code> davet kodu vardır. Arkadaşınız ister lisans kaydında ister <strong>Shopier sipariş notunda</strong> kodunuzu yazdığında ödülleriniz otomatik tanımlanır ve uygulamaya anında bildirim düşer.</p>
       </div>
     </div>
-    <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+
+    <div class="editorial-banner" style="min-height:190px;margin-bottom:18px">
+      <img src="/assets/photo-workspace.jpg" alt="SSH Pass Davet Et ve Kazan Otomasyonu" loading="lazy">
+      <div class="editorial-banner-content">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:3px">TAM OTOMATİK ÖDÜL &amp; BİLDİRİM MOTORU</span>
+          <h3>Uygulama Kapalı Olsa Bile Ödülünüz ve Kodunuz Anında Tanımlanır</h3>
+          <p>Davet ettiğiniz kişi kayıt olduğunda veya Shopier siparişini tamamladığında sistem hem size hem arkadaşınıza otomatik kalıcı mesaj gönderir; uygulamayı açtığınız anda kazandığınız süre, kota veya şanslı kod ekranınızda görünür.</p>
+        </div>
+        <span class="tag green">7/24 Otomatik</span>
+      </div>
+    </div>
+
+    <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:18px">
       <div class="card">
         <div class="icon-box">01 &bull; KODUNU PAYLAŞ</div>
-        <h3>Uygulamadan Tek Tıkla Kopyala</h3>
-        <p>Windows uygulamasındaki <strong>Ayarlar</strong> sekmesinden kendi <code>SSH-XXXXXX</code> davet kodunuzu kopyalayıp arkadaşınıza gönderin.</p>
+        <h3>Uygulama &amp; Shopier Uyumlu</h3>
+        <p>Uygulamadaki <strong>Ayarlar</strong> sekmesinden <code>SSH-XXXXXX</code> kodunuzu kopyalayın. Arkadaşınız lisans kaydına veya Shopier sipariş notuna <code>kullaniciadi SSH-XXXXXX</code> yazsın.</p>
       </div>
-      <div class="card" style="border-color:rgba(16,185,129,0.4)">
+      <div class="card" style="border-color:rgba(16,185,129,0.42)">
         <div class="icon-box">02 &bull; SENİN ÖDÜLÜN</div>
         <h3>Her Davette <span id="refInviterDaysVal">+3</span> Gün &amp; <span id="refInviterGBVal">+2</span> GB</h3>
-        <p>Arkadaşınız lisans kodu ile kayıt olurken sizin davet kodunuzu girdiğinde mevcut sürenize ve kotanıza otomatik eklenir.</p>
+        <p>Üstelik <strong>Legend Paket</strong> sahibiyseniz ve davet ettiğiniz kişi de <strong>Legend Paket</strong> alırsa hesabınıza ekstra <strong id="refLegendDaysVal">+3 Gün</strong> Legend bonusu otomatik eklenir!</p>
       </div>
       <div class="card">
         <div class="icon-box">03 &bull; ARKADAŞININ ÖDÜLÜ</div>
         <h3>Yeni Kayıtta <span id="refInviteeDaysVal">+2</span> Gün Hediye</h3>
-        <p>Davet koduyla katılan arkadaşınızın paket süresine anında ekstra kullanım günü eklenir; üstelik davet sınırı yoktur.</p>
+        <p>Davet kodunuzla katılan arkadaşınızın süresine anında ekstra gün eklenir; davet sayısında hiçbir üst sınır yoktur.</p>
+      </div>
+    </div>
+
+    <!-- Şanslı Ödül Çarkı Kartı -->
+    <div id="luckyWheelCard" class="card" style="border-color:rgba(16,185,129,0.34);background:linear-gradient(135deg,#101a1b 0%,#12161f 65%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <span class="tag green" style="margin-bottom:5px">HER DAVETTE OTOMATİK ÇEKİLİŞ</span>
+          <h3 style="margin:2px 0 2px">Rastgele Şanslı Ödül Çarkı (Kodlar <span id="luckyValidDaysVal">3</span> Gün Geçerlidir)</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--text2)">Her başarılı davette standart bonusunuza ek olarak sistem otomatik şanslı ödül çekilişi yapar ve kazandığınız kodu doğrudan uygulamanıza mesaj olarak gönderir:</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <div style="background:#0B0E14;border:1px solid rgba(16,185,129,0.32);border-radius:11px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="tag green" id="lucky50PctVal">%8 İhtimal</span>
+            <strong class="mono" style="color:#34d399;font-size:16px">50 TL</strong>
+          </div>
+          <strong style="display:block;font-size:13.5px;margin-bottom:3px">50 TL İndirim Kuponu</strong>
+          <span style="font-size:12px;color:var(--muted)">Tek kullanımlık otomatik kupon kodu üretilir, 3 gün boyunca site ve Shopier'da geçerlidir.</span>
+        </div>
+        <div style="background:#0B0E14;border:1px solid rgba(56,189,248,0.34);border-radius:11px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="tag blue" id="lucky100PctVal">%1 İhtimal</span>
+            <strong class="mono" style="color:#38bdf8;font-size:16px">100 TL</strong>
+          </div>
+          <strong style="display:block;font-size:13.5px;margin-bottom:3px">100 TL İndirim Kuponu</strong>
+          <span style="font-size:12px;color:var(--muted)">Yüksek tutarlı 100 TL indirim kodu anında oluşturulup uygulamanıza iletilir.</span>
+        </div>
+        <div style="background:#0B0E14;border:1px solid rgba(245,158,11,0.42);border-radius:11px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="tag amber" id="luckyFreePctVal">%0.01 İhtimal</span>
+            <strong class="mono" style="color:#fcd34d;font-size:16px">ÜCRETSİZ</strong>
+          </div>
+          <strong style="display:block;font-size:13.5px;margin-bottom:3px">Ücretsiz Lisans Kodu (KEY)</strong>
+          <span style="font-size:12px;color:var(--muted)">Büyük ödül! Doğrudan aktif edebileceğiniz tek kullanımlık ücretsiz lisans anahtarı gönderilir.</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1933,16 +1983,36 @@ function fmtRem(iso) {
   return `${Math.max(1, m)} dk`;
 }
 
-const API_MIRRORS = ['https://sshpass.up.railway.app', 'https://sshpass.onrender.com'];
+const API_MIRRORS = ['https://sshpass.com.tr', 'https://sshpass.up.railway.app', 'https://sshpass.onrender.com'];
 const IS_STATIC_HOST = /\.github\.io$/i.test(location.hostname) || location.protocol === 'file:';
 let activeApiBase = IS_STATIC_HOST ? API_MIRRORS[0] : '';
+function fetchWithTimeout(url, opts, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  const merged = Object.assign({}, opts || {}, ctrl ? { signal: ctrl.signal } : {});
+  return fetch(url, merged).finally(() => { if (tid) clearTimeout(tid); });
+}
 async function apiFetch(path, opts) {
-  if (!IS_STATIC_HOST) return fetch(path, opts);
+  if (!IS_STATIC_HOST) return fetchWithTimeout(path, opts, 8000);
+  const isGet = !opts || !opts.method || String(opts.method).toUpperCase() === 'GET';
+  if (isGet && typeof Promise.any === 'function') {
+    try {
+      const win = await Promise.any(API_MIRRORS.map(async (base) => {
+        const r = await fetchWithTimeout(base + path, opts, 4500);
+        if (!r.ok && r.status >= 500) throw new Error('HTTP ' + r.status);
+        return { base, r };
+      }));
+      activeApiBase = win.base;
+      const dl = document.getElementById('btnDlExe');
+      if (dl) dl.href = win.base + '/download/SSHPass.exe';
+      return win.r;
+    } catch (_) {}
+  }
   const order = [activeApiBase].concat(API_MIRRORS.filter(x => x !== activeApiBase));
   let lastErr;
   for (const base of order) {
     try {
-      const r = await fetch(base + path, opts);
+      const r = await fetchWithTimeout(base + path, opts, 6000);
       if (r.ok || r.status < 500) {
         activeApiBase = base;
         const dl = document.getElementById('btnDlExe');
@@ -2284,6 +2354,7 @@ async function loadPlans(retryCount) {
     if (sig === lastPlansSig) return;
     lastPlansSig = sig;
     plansCache = data || [];
+    try { localStorage.setItem('sshpass_cached_plans_v4', JSON.stringify(plansCache)); } catch (_) {}
     populatePlanSelect(plansCache);
     renderPlans(plansCache);
   } catch (e) {
@@ -2810,6 +2881,10 @@ function resetChatSession() {
     const fd = document.getElementById('footDomain');
     if (bd) bd.innerHTML = esc(h) + ' &middot; Encrypted Tunnel Engine';
     if (fd) fd.textContent = h;
+  } catch (_) {}
+  try {
+    const cp = JSON.parse(localStorage.getItem('sshpass_cached_plans_v4') || '[]');
+    if (Array.isArray(cp) && cp.length) { plansCache = cp; populatePlanSelect(cp); renderPlans(cp); }
   } catch (_) {}
   loadPlans();
   loadStatus();
