@@ -575,6 +575,11 @@
 <body>
 <div id="scrollProg"></div>
 <div id="topPromoBanner" class="top-promo hidden"></div>
+<div id="refWelcomeBar" class="hidden" style="background:linear-gradient(90deg,#09261d,#0e292d);border-bottom:1px solid rgba(16,185,129,0.4);padding:10px 16px;text-align:center;font-size:12.5px;color:#ecfdf5;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">
+  <span class="tag green">ARKADAŞ DAVETİ AKTİF</span>
+  <span id="refWelcomeTxt">Davet kodunuz otomatik uygulandı! Legend Plan alımında ekstra hediye gün kazanın.</span>
+  <a href="#planlar" class="btn green sm" style="padding:4px 10px;font-size:11.5px">Legend Planı Gör &rarr;</a>
+</div>
 
 <div class="nav-wrap">
   <div class="wrap nav">
@@ -1523,6 +1528,23 @@
         </div>
       </div>
     </div>
+  
+    <!-- Viral Paylaşım Barı (1 Tıkla WhatsApp / Telegram / Davet Linki) -->
+    <div id="viralShareBox" class="card" style="margin-top:16px;border-color:rgba(56,189,248,0.32);background:linear-gradient(135deg,#0f1724 0%,#12161f 70%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <span class="tag blue" style="margin-bottom:5px">1 TIKLA ARKADAŞINA TANIT</span>
+          <h3 style="margin:2px 0 4px">Kişisel Davet Linkini Oluştur &amp; Hemen Paylaş</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--text2)">Davet kodunu yaz, sana özel davet linkini tek tıkla WhatsApp veya Telegram'dan gönder. Linke tıklayan arkadaşının davet kutusu <strong>otomatik dolar!</strong></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="viralRefInp" placeholder="SSH-XXXXXX (Opsiyonel)" maxlength="24" style="margin:0;width:165px;text-transform:uppercase;font-family:var(--mono);font-size:12px;padding:8px 10px">
+          <button type="button" class="btn green sm" onclick="shareViral('whatsapp')">WhatsApp'ta Paylaş</button>
+          <button type="button" class="btn ghost sm" onclick="shareViral('telegram')">Telegram'da Paylaş</button>
+          <button type="button" class="btn ghost sm" onclick="shareViral('copy', this)">Linki Kopyala</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- İade Politikası, Mesafeli Satış & Kullanım Koşulları -->
@@ -1894,6 +1916,55 @@ function webQuickTopic(kind) {
   };
   m.value = presets[kind] || '';
   m.focus();
+}
+
+
+function buildViralShareLink(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  const base = 'https://sshpass.com.tr/';
+  return code ? (base + '?ref=' + encodeURIComponent(code) + '#davet') : (base + '#planlar');
+}
+
+function shareViral(channel, btn) {
+  const code = (document.getElementById('viralRefInp')?.value || '').trim().toUpperCase();
+  const url = buildViralShareLink(code);
+  const text = code
+    ? `SSH Pass kullanıyorum, tek tıkla kesintisiz yüksek hız! Legend Plan alırken davet kodumu (${code}) canlı desteğe yaz, anında hediye gün kazan: ${url}`
+    : `SSH Pass — kurulumsuz tek .exe ile yüksek hızlı güvenli bağlantı! İncele: ${url}`;
+  if (channel === 'whatsapp') {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (channel === 'telegram') {
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  }
+  showWebToast('Davet linki panoya kopyalandı!');
+  if (btn) { const o = btn.textContent; btn.textContent = 'Kopyalandı!'; setTimeout(() => { btn.textContent = o; }, 1500); }
+}
+
+function initViralRefCapture() {
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    let ref = (params.get('ref') || params.get('davet') || '').trim().toUpperCase();
+    if (ref && ref.length >= 4 && ref.length <= 24) {
+      try { localStorage.setItem('sshpass_incoming_ref', ref); } catch (_) {}
+    } else {
+      try { ref = (localStorage.getItem('sshpass_incoming_ref') || '').trim().toUpperCase(); } catch (_) {}
+    }
+    if (!ref) return;
+    const bar = document.getElementById('refWelcomeBar');
+    const txt = document.getElementById('refWelcomeTxt');
+    const vRef = document.getElementById('vRefCode');
+    if (vRef && !vRef.value) vRef.value = ref;
+    if (bar) {
+      bar.classList.remove('hidden');
+      if (txt) txt.innerHTML = `<strong>${esc(ref)}</strong> arkadaş davetiyle geldiniz! Kod Canlı Destek kutusuna otomatik işlendi — <strong>Legend Plan</strong> alımında ekstra hediye gün kazanın.`;
+    }
+  } catch (_) {}
 }
 
 function showWebToast(msg) {
@@ -2890,6 +2961,7 @@ function resetChatSession() {
     const cp = JSON.parse(localStorage.getItem('sshpass_cached_plans_v4') || '[]');
     if (Array.isArray(cp) && cp.length) { plansCache = cp; populatePlanSelect(cp); renderPlans(cp); }
   } catch (_) {}
+  initViralRefCapture();
   loadPlans();
   loadStatus();
   setInterval(() => {
