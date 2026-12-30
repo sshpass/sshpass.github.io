@@ -1420,7 +1420,7 @@
     <div class="card" style="margin-top:12px;padding:12px 16px;border-color:rgba(16,185,129,0.38);background:rgba(16,185,129,0.07);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:240px;font-size:12.5px;color:var(--text2);line-height:1.5">
         <span class="tag green" style="margin-right:6px">SHOPIER &amp; KUPONLAR</span>
-        Tüm indirim kuponları ve süreleri Shopier'da da geçerlidir. Sipariş notuna kullanıcı adınızı yazıp ödeme sonrası aynı kullanıcı adıyla Canlı Desteğe yazın; hesabınız otomatik teslim edilir.
+        <strong>Nasıl Satın Alınır?</strong> 1) Shopier sipariş notuna <strong>yalnızca kullanıcı adınızı</strong> yazın (kupon kodları Shopier'da da geçerlidir). 2) Ödeme sonrası aynı kullanıcı adıyla aşağıdaki <strong>Canlı Desteğe</strong> yazın; <strong>Legend Plan</strong> aldıysanız arkadaşınızın davet kodunu (<code>SSH-XXXXXX</code>) canlı destek formuna girin. Hesabınız ve Legend davet ödülleriniz otomatik tanımlanır.
       </div>
       <a href="#sohbet" class="btn green sm">Canlı Destek</a>
     </div>
@@ -1453,7 +1453,7 @@
       <div>
         <span class="sec-kicker">DAVET ET &amp; KAZAN &bull; OTOMATİK ŞANSLI ÖDÜL ÇARKI</span>
         <h2>Arkadaşını Davet Et: Ek Süre, Kota ve Şanslı Kuponlar Kazan</h2>
-        <p>Her kullanıcının kendine özel <code>SSH-XXXXXX</code> davet kodu vardır. Arkadaşınız ister lisans kaydında ister <strong>Shopier sipariş notunda</strong> kodunuzu yazdığında ödülleriniz otomatik tanımlanır ve uygulamaya anında bildirim düşer.</p>
+        <p>Her kullanıcının kendine özel <code>SSH-XXXXXX</code> davet kodu vardır. <strong>Önemli:</strong> Davet ve Şanslı Ödül sistemi <strong>yalnızca Legend Plan</strong> alımlarında ve <strong>Legend Plan sahipleri</strong> için geçerlidir. Shopier sipariş notuna yalnızca kullanıcı adınızı yazın; arkadaşınızın davet kodunu sitedeki <strong>Canlı Destek</strong> bölümüne girin, sistem otomatik uygulasın!</p>
       </div>
     </div>
 
@@ -1472,8 +1472,8 @@
     <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:18px">
       <div class="card">
         <div class="icon-box">01 &bull; KODUNU PAYLAŞ</div>
-        <h3>Uygulama &amp; Shopier Uyumlu</h3>
-        <p>Uygulamadaki <strong>Ayarlar</strong> sekmesinden <code>SSH-XXXXXX</code> kodunuzu kopyalayın. Arkadaşınız lisans kaydına veya Shopier sipariş notuna <code>kullaniciadi SSH-XXXXXX</code> yazsın.</p>
+        <h3>Canlı Destek &amp; Uygulama Entegre</h3>
+        <p><strong>Legend Plan</strong> hesabınızdaki <strong>Ayarlar</strong> sekmesinden <code>SSH-XXXXXX</code> kodunuzu kopyalayın. Arkadaşınız Shopier notuna yalnızca kullanıcı adını yazsın, davet kodunu ise sitedeki <strong>Canlı Destek</strong> formundaki Davet Kodu alanına girsin.</p>
       </div>
       <div class="card" style="border-color:rgba(16,185,129,0.42)">
         <div class="icon-box">02 &bull; SENİN ÖDÜLÜN</div>
@@ -1497,7 +1497,7 @@
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-        <div style="background:#0B0E14;border:1px solid rgba(16,185,129,0.32);border-radius:11px;padding:14px">
+        <div id="luckyTier50Box" style="background:#0B0E14;border:1px solid rgba(16,185,129,0.32);border-radius:11px;padding:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <span class="tag green" id="lucky50PctVal">%8 İhtimal</span>
             <strong class="mono" style="color:#34d399;font-size:16px">50 TL</strong>
@@ -1505,7 +1505,7 @@
           <strong style="display:block;font-size:13.5px;margin-bottom:3px">50 TL İndirim Kuponu</strong>
           <span style="font-size:12px;color:var(--muted)">Tek kullanımlık otomatik kupon kodu üretilir, 3 gün boyunca site ve Shopier'da geçerlidir.</span>
         </div>
-        <div style="background:#0B0E14;border:1px solid rgba(56,189,248,0.34);border-radius:11px;padding:14px">
+        <div id="luckyTier100Box" style="background:#0B0E14;border:1px solid rgba(56,189,248,0.34);border-radius:11px;padding:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <span class="tag blue" id="lucky100PctVal">%1 İhtimal</span>
             <strong class="mono" style="color:#38bdf8;font-size:16px">100 TL</strong>
@@ -1513,7 +1513,7 @@
           <strong style="display:block;font-size:13.5px;margin-bottom:3px">100 TL İndirim Kuponu</strong>
           <span style="font-size:12px;color:var(--muted)">Yüksek tutarlı 100 TL indirim kodu anında oluşturulup uygulamanıza iletilir.</span>
         </div>
-        <div style="background:#0B0E14;border:1px solid rgba(245,158,11,0.42);border-radius:11px;padding:14px">
+        <div id="luckyTierFreeBox" style="background:#0B0E14;border:1px solid rgba(245,158,11,0.42);border-radius:11px;padding:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <span class="tag amber" id="luckyFreePctVal">%0.01 İhtimal</span>
             <strong class="mono" style="color:#fcd34d;font-size:16px">ÜCRETSİZ</strong>
@@ -1813,6 +1813,10 @@
               <button type="button" class="btn sm" onclick="previewWebCoupon('start')">Uygula</button>
             </div>
             <div id="vCouponPrev" class="coupon-prev-web hidden"></div>
+          </div>
+          <div style="margin-bottom:10px">
+            <label style="color:#34d399">Davet Kodu (Opsiyonel &bull; Yalnızca Legend Plan İçin)</label>
+            <input id="vRefCode" placeholder="Örn: SSH-A1B2C3 (Varsa yazın, sistem otomatik uygular)" maxlength="24" style="text-transform:uppercase;margin-bottom:0">
           </div>
           <label>Mesajınız</label>
           <div id="selPlanChip" class="hidden" style="margin-bottom:6px;display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;border-radius:6px;padding:3px 9px;font-size:11.5px"></div>
